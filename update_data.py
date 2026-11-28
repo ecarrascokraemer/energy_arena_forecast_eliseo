@@ -29,10 +29,11 @@ from pathlib import Path
 
 import pandas as pd
 
-from data_pipeline import commodities, entsoe_data, icon_d2, mosmix, openmeteo_runs
+from data_pipeline import backup_sources, commodities, entsoe_data, icon_d2, mosmix, openmeteo_runs
 from data_pipeline.config import DATA_ROOT, icon_dir, mosmix_dir
 
-ALL_SOURCES = ("icon", "icon_om", "ecmwf", "mosmix", "load", "prices", "commodities")
+ENTSOE_KINDS = ("load", "prices", "res_forecast", "generation", "load_actual")
+ALL_SOURCES = ("icon", "icon_om", "ecmwf", "mosmix", *ENTSOE_KINDS, "energy_charts", "smard", "commodities")
 OPENMETEO_PRIORITY = ("icon_om", "ecmwf")   # backlog order
 
 
@@ -75,8 +76,12 @@ def status() -> None:
                   f"{describe(path, 'issue_time', lambda f, h=hour: f['issue_time'].dt.hour == h)}")
         print(f"    backlog: {openmeteo_runs.backlog(model)} runs missing since {spec.history_start}")
     print(f"  {'MOSMIX_S (issue)':34s} {describe(mosmix_dir(5) / 'u10.parquet', 'issue_time')}")
-    print(f"  {'Load forecast DA':34s} {describe(entsoe_data.LOAD_PATH, 'timestamp')}")
-    print(f"  {'Prices DA':34s} {describe(entsoe_data.PRICE_PATH, 'timestamp')}")
+    for kind, label in (("load", "ENTSO-E load forecast DA"), ("load_actual", "ENTSO-E load actual"),
+                        ("prices", "ENTSO-E prices DA"), ("res_forecast", "ENTSO-E wind/solar forecast DA"),
+                        ("generation", "ENTSO-E generation actual")):
+        print(f"  {label:34s} {describe(entsoe_data.path_for(kind), 'timestamp')}")
+    print(f"  {'Energy-Charts prices DA':34s} {describe(backup_sources.EC_PATH, 'timestamp')}")
+    print(f"  {'SMARD forecasts/actuals':34s} {describe(backup_sources.SMARD_PATH, 'timestamp')}")
     print(f"  {'TTF / EUA (date)':34s} {describe(commodities.PATH, 'date')}")
 
 
@@ -126,10 +131,16 @@ def main(argv: list[str] | None = None) -> int:
     for model in OPENMETEO_PRIORITY:
         if model in sources:
             ok &= _run(f"{model}: recent runs", openmeteo_runs.update, model)[0]
-    for kind in ("load", "prices"):
+    for kind in ENTSOE_KINDS:
         if kind in sources:
             start = args.start or (entsoe_data.HISTORY_START if args.backfill else None)
             ok &= _run(f"ENTSO-E {kind}", entsoe_data.update, kind, start=start)[0]
+    if "energy_charts" in sources:
+        start = args.start or (backup_sources.HISTORY_START if args.backfill else None)
+        ok &= _run("Energy-Charts price", backup_sources.update_energy_charts, start=start)[0]
+    if "smard" in sources:
+        start = args.start or (backup_sources.HISTORY_START if args.backfill else None)
+        ok &= _run("SMARD", backup_sources.update_smard, start=start)[0]
     if "commodities" in sources:
         ok &= _run("TTF / EUA", commodities.update, full=args.backfill)[0]
 

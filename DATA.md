@@ -14,9 +14,24 @@ Energy Arena.
 | MOSMIX_S | DWD opendata | u10, v10 (FF/DD), GHI (Rad1h) | hourly issues, 120 h, 1 h | only from 2026-11-26 18Z on | `data/weather/mosmix_s/c*/` |
 | Load forecast DA | ENTSO-E A65 | total load DE-LU [MW] | 15 min | from 2023 | `data/market/load_forecast_da.parquet` |
 | Prices DA | ENTSO-E A44 | DE-LU [EUR/MWh] (target) | 60 min until 2025-09, then 15 min | from 2023 | `data/market/prices_da.parquet` |
+| Load actual | ENTSO-E A65/A16 | total load DE-LU [MW] | 15 min | from 2023 | `data/market/load_actual.parquet` |
+| Wind/solar forecast DA (official TSO) | ENTSO-E A69 | solar, wind offshore, wind onshore [MW] | 15 min | from 2023 | `data/market/res_forecast_da.parquet` |
+| Generation actual | ENTSO-E A75 | all production types [MW] | 15 min | from 2023 | `data/market/generation_actual.parquet` |
+| Prices DA (backup) | Energy-Charts (Fraunhofer ISE, CC BY 4.0) | DE-LU [EUR/MWh] | 15 min | from 2023 | `data/market/backup/prices_da_energy_charts.parquet` |
+| Forecasts + actuals (backup) | SMARD (Bundesnetzagentur) | load, wind on/offshore, PV forecast + actual, price | 15 min | from 2023 | `data/market/backup/smard.parquet` |
 | TTF / EUA | Yahoo (`TTF=F`, `CO2.L`) | daily OHLC | daily | 2017 / 2021 | `data/market/commodities_daily.parquet` |
 
 All timestamps are UTC and label the **start** of the interval.
+
+**Target prices**: use `data_pipeline.backup_sources.load_prices()` – ENTSO-E,
+with days missing at ENTSO-E (e.g. 2026-11-21) filled from Energy-Charts.
+
+**Official wind/solar forecasts** (ENTSO-E A69, SMARD) are published only in the
+afternoon/evening of D-1 (legal deadline 18:00) – after the 12:00 cut-off. Use
+them as a benchmark and as training targets, not as live features. Every update
+logs future forecast values with their download time in
+`data/market/vintages/` (`fetched_at`), so the real publication time becomes
+measurable from now on.
 
 ### Weather: same variables and clusters as Eiser
 - Clusters: Eiser's fixed KMeans clusters of the ICON-D2 grid in Germany + 50 km
