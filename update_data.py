@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Build and update the local input-data store (``data/``).
+
+Examples
+--------
+Regular update (the scheduler runs this every 3 h):
+    python update_data.py
+    -> new ICON-D2 runs (DWD, 00/03/06/09Z), MOSMIX_S issues, recent ECMWF and
+       ICON (Open-Meteo) runs, ENTSO-E load forecast + prices, TTF/EUA, plus a
+       chunk of the Open-Meteo history backlog (--history-chunk runs).
+
+Large history download in one go (stops cleanly at the daily API limit):
+    python update_data.py --sources icon_om,ecmwf --backfill
+
+Coverage overview:
+    python update_data.py --status
+
+Nothing here submits anything to the Energy Arena.
+"""
+
+from __future__ import annotations
+
+import argparse
+import fcntl
+import sys
+import traceback
+from datetime import date, datetime
+from pathlib import Path
+
+import pandas as pd
+
+from data_pipeline import commodities, entsoe_data, icon_d2, mosmix, openmeteo_runs
+from data_pipeline.config import DATA_ROOT, icon_dir, mosmix_dir
+
+ALL_SOURCES = ("icon", "icon_om", "ecmwf", "mosmix", "load", "prices", "commodities")
+OPENMETEO_PRIORITY = ("icon_om", "ecmwf")   # backlog order
+
+
+def _run(name: str, func, *args, **kwargs):
+    print(f"\n=== {name} ===", flush=True)
+    try:
+        result = func(*args, **kwargs)
+        if isinstance(result, list):
+            print(f"  new: {len(result)}" + (f" ({result[0]} .. {result[-1]})" if result else ""), flush=True)
+        return True, result
+    except Exception:  # keep the other sources running
+        traceback.print_exc()
+        return False, None
+
+
+def status() -> None:
+    def describe(path: Path, key: str, mask=None) -> str:
+        if not path.is_file():
+            return "-"
+        frame = pd.read_parquet(path)
+        if mask is not None:
+            frame = frame[mask(frame)]
+        if frame.empty:
+            return "-"
+        values = frame[key]
+        first, last = values.min(), values.max()
+        if isinstance(first, pd.Timestamp):
+            first, last = f"{first:%Y-%m-%d %H:%M}", f"{last:%Y-%m-%d %H:%M}"
+        return f"{first} .. {last}  ({values.nunique()} unique)"
+
+    print("Data store coverage")
+    for hour in icon_d2.RUN_HOURS:
+        print(f"  {'ICON-D2 DWD ' + hour + 'Z (delivery)':34s} "
+              f"{describe(icon_dir(5) / 'u10.parquet', 'delivery_date', lambda f, h=hour: f['run_hour'] == h)}")
+    for model, label in (("icon_om", "ICON-D2 Open-Meteo"), ("ecmwf", "ECMWF IFS Open-Meteo")):
+        spec = openmeteo_runs.MODELS[model]
+        path = spec.directory(5) / "u10.parquet"
+        for hour in spec.run_hours:
+            print(f"  {label + f' {hour:02d}Z (issue)':34s} "
+                  f"{describe(path, 'issue_time', lambda f, h=hour: f['issue_time'].dt.hour == h)}")
+        print(f"    backlog: {openmeteo_runs.backlog(model)} runs missing since {spec.history_start}")
+    print(f"  {'MOSMIX_S (issue)':34s} {describe(mosmix_dir(5) / 'u10.parquet', 'issue_time')}")
+    print(f"  {'Load forecast DA':34s} {describe(entsoe_data.LOAD_PATH, 'timestamp')}")
+    print(f"  {'Prices DA':34s} {describe(entsoe_data.PRICE_PATH, 'timestamp')}")
+    print(f"  {'TTF / EUA (date)':34s} {describe(commodities.PATH, 'date')}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--sources", default=",".join(ALL_SOURCES),
+                        help=f"comma list out of {','.join(ALL_SOURCES)}")
+    parser.add_argument("--backfill", action="store_true",
+                        help="full history: Open-Meteo until the API limit, ENTSO-E from 2023, Yahoo max")
+    parser.add_argument("--history-chunk", type=int, default=45,
+                        help="Open-Meteo backlog runs fetched per regular call (default 45, ~14 min; "
+                             "8 calls/day stay below the 10,000 calls/day API limit)")
+    parser.add_argument("--start", type=date.fromisoformat, help="override history start date")
+    parser.add_argument("--import-eiser", type=Path, metavar="EISER_REPO",
+                        help="copy Eiser's ICON-D2 history (data/icon/c*) and exit")
+    parser.add_argument("--status", action="store_true", help="print data coverage and exit")
+    args = parser.parse_args(argv)
+
+    if args.status:
+        status()
+        return 0
+    if args.import_eiser:
+        icon_d2.import_eiser_history(args.import_eiser)
+        status()
+        return 0
+
+    sources = [s.strip() for s in args.sources.split(",") if s.strip()]
+    unknown = set(sources) - set(ALL_SOURCES)
+    if unknown:
+        parser.error(f"unknown sources: {sorted(unknown)}")
+
+    DATA_ROOT.mkdir(parents=True, exist_ok=True)
+    lock = open(DATA_ROOT / ".update.lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print("another update_data.py is still running - skipping this call")
+        return 0
+    print(f"update_data.py started {datetime.now():%Y-%m-%d %H:%M:%S}", flush=True)
+
+    ok = True
+    # 1) time-critical live data first
+    if "icon" in sources:
+        ok &= _run("ICON-D2 DWD grid (00/03/06/09Z)", icon_d2.update)[0]
+    if "mosmix" in sources:
+        ok &= _run("MOSMIX_S", mosmix.update)[0]
+    for model in OPENMETEO_PRIORITY:
+        if model in sources:
+            ok &= _run(f"{model}: recent runs", openmeteo_runs.update, model)[0]
+    for kind in ("load", "prices"):
+        if kind in sources:
+            start = args.start or (entsoe_data.HISTORY_START if args.backfill else None)
+            ok &= _run(f"ENTSO-E {kind}", entsoe_data.update, kind, start=start)[0]
+    if "commodities" in sources:
+        ok &= _run("TTF / EUA", commodities.update, full=args.backfill)[0]
+
+    # 2) Open-Meteo history backlog (shared API budget; newest runs first)
+    budget = None if args.backfill else args.history_chunk
+    for model in OPENMETEO_PRIORITY:
+        if model not in sources or budget == 0:
+            continue
+        spec = openmeteo_runs.MODELS[model]
+        success, done = _run(f"{model}: history backlog", openmeteo_runs.update, model,
+                             start=args.start or spec.history_start, max_runs=budget)
+        ok &= success
+        if budget is not None:
+            budget = max(0, budget - len(done or []))
+
+    print()
+    status()
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

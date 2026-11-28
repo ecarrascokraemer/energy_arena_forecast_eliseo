@@ -3,3 +3,9 @@ pandas>=2.0.0
 numpy>=1.24.0
 entsoe-py>=0.7.0
 tzdata>=2024.1
+# data pipeline (update_data.py)
+pyarrow>=14
+yfinance>=0.2.40
+xarray>=2023.1
+cfgrib>=0.9.10
+eccodes>=2.37

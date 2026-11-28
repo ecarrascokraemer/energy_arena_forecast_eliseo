@@ -7,3 +7,7 @@ __pycache__/
 *.pyo
 logs/
 submitted_payloads/
+
+# local data store (Yahoo data must not be redistributed)
+data/
+.DS_Store

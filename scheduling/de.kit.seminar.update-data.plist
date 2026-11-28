@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- macOS launchd job: run_update_data.sh every 3 h, shortly after each ICON-D2 run
+     reaches DWD (00Z ~02:30, 03Z ~05:30, 06Z ~08:30, 09Z ~11:30 local).
+     Install:   cp scheduling/de.kit.seminar.update-data.plist ~/Library/LaunchAgents/
+                launchctl load ~/Library/LaunchAgents/de.kit.seminar.update-data.plist
+     Uninstall: launchctl unload ~/Library/LaunchAgents/de.kit.seminar.update-data.plist
+     A job missed while the Mac sleeps runs once after wake-up.
+     Paths are absolute: adjust them if the repository moves. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>de.kit.seminar.update-data</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/run_update_data.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>2</integer><key>Minute</key><integer>50</integer></dict>
+    <dict><key>Hour</key><integer>5</integer><key>Minute</key><integer>50</integer></dict>
+    <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>50</integer></dict>
+    <dict><key>Hour</key><integer>11</integer><key>Minute</key><integer>40</integer></dict>
+    <dict><key>Hour</key><integer>14</integer><key>Minute</key><integer>50</integer></dict>
+    <dict><key>Hour</key><integer>17</integer><key>Minute</key><integer>50</integer></dict>
+    <dict><key>Hour</key><integer>20</integer><key>Minute</key><integer>50</integer></dict>
+    <dict><key>Hour</key><integer>23</integer><key>Minute</key><integer>50</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/logs/launchd_update_data.out</string>
+  <key>StandardErrorPath</key><string>/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/logs/launchd_update_data.err</string>
+</dict>
+</plist>

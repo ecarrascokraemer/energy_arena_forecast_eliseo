@@ -1,0 +1,224 @@
+"""Weather model runs as issued (no look-ahead) from the Open-Meteo Single Runs API,
+aggregated to Eiser's clusters.
+
+The Single Runs API returns one specific model run (``run=YYYY-MM-DDTHH:00``)
+exactly as it was issued.  This is leak-free, unlike the Historical Forecast /
+Previous Runs APIs, which stitch together the newest runs.
+
+Models
+------
+``ecmwf``    ECMWF IFS, 00 UTC runs, stored from 2025-10-01 (15-min MTU era), 102 h
+             (one run serves the D-1, D-2 and D-3 cut-offs).
+``icon_om``  DWD ICON-D2, 00/03/06/09 UTC runs (every 3 h before the 12:00
+             cut-off), archive from 2026-04, 48 h horizon.  This is the
+             *history* for the intraday ICON updates: the DWD-grid store in
+             ``icon_d2.py`` only has the 06 UTC run before 2026-11-28.
+
+Variables (as Eiser et al.): ``u10``, ``v10`` [m/s], ``ASWDIR_S`` (direct),
+``ASWDIFD_S`` (diffuse) shortwave radiation [W/m2].  Open-Meteo radiation is
+the mean over the *preceding* hour; it is relabelled to the interval start.
+
+Spatial sampling: one representative point per Eiser C=25 cluster (the API
+rate limit makes full grids infeasible); C=5 and C=1 are area-weighted
+averages of these 25 points.
+
+Output ``data/weather/<model>/c*/<field>.parquet``:
+``issue_time (UTC run time), timestamp (UTC), cluster_0..``.
+
+Rate limits (free tier): 600 calls/min, 5,000/h, 10,000/day; every location
+counts as one call, so one run = 25 calls.  Backfills are resumable and capped
+per invocation (``max_runs``) so live updates never hit the daily limit.
+"""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from typing import Callable
+
+import numpy as np
+import pandas as pd
+import requests
+
+from data_pipeline.clusters import aggregate_from_source, cluster_columns, representative_points
+from data_pipeline.config import CLUSTERS, WEATHER_DIR
+from data_pipeline.store import existing_keys, upsert
+
+URL = "https://single-runs-api.open-meteo.com/v1/forecast"
+HOURLY = {
+    "wind_u_component_10m": "u10",
+    "wind_v_component_10m": "v10",
+    "direct_radiation": "ASWDIR_S",
+    "diffuse_radiation": "ASWDIFD_S",
+}
+SOLAR = {"ASWDIR_S", "ASWDIFD_S"}
+SECONDS_BETWEEN_REQUESTS = 18.5   # 25 calls/request -> < 5,000 calls/hour
+KEYS = ["issue_time", "timestamp"]
+
+
+@dataclass(frozen=True)
+class ModelSpec:
+    api_model: str
+    folder: str
+    forecast_hours: int
+    history_start: date
+    run_hours: tuple[int, ...]
+    publish_lag_hours: float      # run time -> available at Open-Meteo (approx.)
+
+    def directory(self, n_clusters: int) -> Path:
+        return WEATHER_DIR / self.folder / f"c{n_clusters}"
+
+
+MODELS = {
+    "ecmwf": ModelSpec("ecmwf_ifs", "ecmwf_ifs", 102, date(2025, 10, 1), (0,), 6.5),
+    "icon_om": ModelSpec("icon_d2", "icon_d2_openmeteo", 48, date(2026, 4, 1), (0, 3, 6, 9), 2.5),
+}
+
+
+class RateLimited(RuntimeError):
+    pass
+
+
+def fetch_run(spec: ModelSpec, run: pd.Timestamp,
+              session: requests.Session | None = None) -> dict[int, dict[str, pd.DataFrame]] | None:
+    """Fetch one run; ``None`` if Open-Meteo does not have it (yet)."""
+    points = representative_points(25)
+    params = {
+        "latitude": ",".join(f"{v:.2f}" for v in points["lat"]),
+        "longitude": ",".join(f"{v:.2f}" for v in points["lon"]),
+        "hourly": ",".join(HOURLY),
+        "models": spec.api_model,
+        "run": f"{run:%Y-%m-%dT%H:%M}",
+        "forecast_hours": spec.forecast_hours,
+        "wind_speed_unit": "ms",
+        "timezone": "GMT",
+    }
+    response = (session or requests).get(URL, params=params, timeout=120)
+    if response.status_code == 429:
+        raise RateLimited(response.text[:200])
+    payload = response.json()
+    if isinstance(payload, dict) and payload.get("error"):
+        if "not available" in str(payload.get("reason", "")):
+            return None
+        raise RuntimeError(f"Open-Meteo error {spec.api_model} {run}: {payload.get('reason')}")
+    if isinstance(payload, dict):
+        payload = [payload]
+    stamps = pd.DatetimeIndex(pd.to_datetime(payload[0]["hourly"]["time"], utc=True))
+    result: dict[int, dict[str, pd.DataFrame]] = {n: {} for n in CLUSTERS}
+    for api_name, field in HOURLY.items():
+        fine = np.column_stack([
+            np.array(location["hourly"][api_name], dtype=float) for location in payload
+        ])  # (time x 25)
+        if np.isnan(fine).all():
+            return None          # run listed but not filled yet
+        # A fresh run with gaps may still be uploading: do not store it, the
+        # next call retries.  Old runs keep their (rare) archive gaps.
+        recent = run > pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=3)
+        check = fine[1:] if field in SOLAR else fine
+        if recent and np.isnan(check).any():
+            return None
+        field_stamps = stamps
+        if field in SOLAR:      # preceding-hour mean -> interval start; first value undefined
+            fine, field_stamps = fine[1:], stamps[1:] - pd.Timedelta(hours=1)
+        for n in CLUSTERS:
+            matrix = fine if n == 25 else aggregate_from_source(fine, 25, n)
+            frame = pd.DataFrame(matrix.astype("float32"), columns=cluster_columns(n))
+            frame.insert(0, "timestamp", field_stamps)
+            frame.insert(0, "issue_time", run)
+            result[n][field] = frame
+    return result
+
+
+def _flush(spec: ModelSpec, buffer: list) -> None:
+    if not buffer:
+        return
+    for n in CLUSTERS:
+        for field in buffer[0][n]:
+            frame = pd.concat([r[n][field] for r in buffer], ignore_index=True)
+            upsert(spec.directory(n) / f"{field}.parquet", frame, KEYS)
+    buffer.clear()
+
+
+def _unavailable_file(spec: ModelSpec) -> Path:
+    return WEATHER_DIR / spec.folder / "unavailable_runs.txt"
+
+
+def known_unavailable(spec: ModelSpec) -> set[pd.Timestamp]:
+    path = _unavailable_file(spec)
+    if not path.is_file():
+        return set()
+    return {pd.Timestamp(line.strip()) for line in path.read_text().splitlines() if line.strip()}
+
+
+def _remember_unavailable(spec: ModelSpec, runs: list[pd.Timestamp]) -> None:
+    """Runs older than 3 days that Open-Meteo lacks are not retried."""
+    cutoff = pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=3)
+    old = sorted(known_unavailable(spec) | {r for r in runs if r < cutoff})
+    if old:
+        path = _unavailable_file(spec)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(t.isoformat() for t in old) + "\n")
+
+
+def stored_runs(spec: ModelSpec) -> set[pd.Timestamp]:
+    return {pd.Timestamp(t) for t in existing_keys(spec.directory(25) / "u10.parquet", "issue_time")}
+
+
+def missing_runs(spec: ModelSpec, start: date, run_hours=None) -> list[pd.Timestamp]:
+    """Runs between ``start`` and now that should exist but are not stored, newest first."""
+    now = pd.Timestamp.now(tz="UTC")
+    hours = run_hours or spec.run_hours
+    runs = [
+        pd.Timestamp(datetime(d.year, d.month, d.day, h, tzinfo=timezone.utc))
+        for d in pd.date_range(start, now.date(), freq="D").date
+        for h in hours
+    ]
+    runs = [r for r in runs if r + pd.Timedelta(hours=spec.publish_lag_hours) <= now]
+    have = stored_runs(spec) | known_unavailable(spec)
+    return sorted((r for r in runs if r not in have), reverse=True)
+
+
+def update(model: str, *, start: date | None = None, run_hours=None, max_runs: int | None = None,
+           log: Callable[[str], None] = print) -> list[str]:
+    """Fetch missing runs (newest first).  Without ``start`` only the last 3 days."""
+    spec = MODELS[model]
+    start = max(start or (datetime.now(timezone.utc).date() - timedelta(days=3)), spec.history_start)
+    todo = missing_runs(spec, start, run_hours)
+    if max_runs is not None:
+        todo = todo[:max_runs]
+    log(f"{spec.api_model}: {len(todo)} run(s) to fetch")
+    done, unavailable, buffer, skipped = [], [], [], []
+    session = requests.Session()
+    try:
+        for i, run in enumerate(todo):
+            began = time.monotonic()
+            try:
+                result = fetch_run(spec, run, session)
+            except RateLimited as exc:
+                log(f"  rate limit reached ({exc}); rerun later to continue")
+                break
+            if result is None:
+                unavailable.append(f"{run:%Y-%m-%d %H}Z")
+                skipped.append(run)
+            else:
+                buffer.append(result)
+                done.append(f"{run:%Y-%m-%d %H}Z")
+            if len(buffer) >= 20:
+                _flush(spec, buffer)
+                log(f"  {len(done)} runs stored (last {done[-1]})")
+            if i < len(todo) - 1:
+                time.sleep(max(0.0, SECONDS_BETWEEN_REQUESTS - (time.monotonic() - began)))
+    finally:
+        _flush(spec, buffer)
+        _remember_unavailable(spec, skipped)
+    if unavailable:
+        log(f"  not available at Open-Meteo: {', '.join(unavailable[:8])}"
+            f"{' ...' if len(unavailable) > 8 else ''} ({len(unavailable)} runs)")
+    return done
+
+
+def backlog(model: str) -> int:
+    spec = MODELS[model]
+    return len(missing_runs(spec, spec.history_start))
