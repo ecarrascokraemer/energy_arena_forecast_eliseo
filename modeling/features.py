@@ -10,11 +10,14 @@ weather    newest ICON-D2 run (Open-Meteo, D-1 cut-offs only) and newest ECMWF
            plus area means (wind, wind^3, radiation) and daily means.
            D-2 / D-3 use ECMWF only.  Missing ICON -> ECMWF values.
 prices     day D-k (newest known day), D-k-1 and D-7: same MTU, full 96-MTU
-           vectors (LEAR, as Eiser) and daily mean / min / max / std.
+           vectors (LEAR, as Eiser) and daily mean / min / max / std; mean and
+           std of the same MTU over the 7 newest known days.
 load       ENTSO-E day-ahead load forecast for D at D-1 11:00 / 12:00 (published
            <= 10:00); otherwise actual load of D-7 (always known).
 fuel       TTF and EUA close of the last trading day before the cut-off day,
-           gas marginal cost TTF/0.55 + 0.37*EUA.
+           gas marginal cost TTF/0.55 + 0.37*EUA, TTF change over 7 days.
+targets    ``y`` (price) and ``gen_*`` (actual wind/PV, first LightGBM stage);
+           these columns are never used as features.
 calendar   weekday, weekend, national holiday, share of states with holiday.
 
 ``build(cutoff, n_clusters)`` returns ``rows`` (long), ``days`` (one row per
@@ -93,6 +96,17 @@ def _load_forecast_matrix() -> pd.DataFrame:
 def _load_actual_matrix() -> pd.DataFrame:
     frame = read_parquet(entsoe_data.path_for("load_actual")).set_index("timestamp")["load_actual_mw"]
     return daily_matrix(frame)
+
+
+GEN_TARGETS = {"wind_onshore_mw": "gen_wind_onshore", "wind_offshore_mw": "gen_wind_offshore",
+               "solar_mw": "gen_solar"}
+
+
+@lru_cache(maxsize=None)
+def _generation_matrices() -> dict:
+    """Actual wind / PV generation (training targets of the first LightGBM stage only)."""
+    frame = read_parquet(entsoe_data.path_for("generation")).set_index("timestamp")
+    return {short: daily_matrix(frame[col]) for col, short in GEN_TARGETS.items()}
 
 
 @lru_cache(maxsize=None)
@@ -229,12 +243,21 @@ def build(cutoff: Cutoff, n_clusters: int, start, end) -> FeatureSet:
             load = load_act.loc[week].to_numpy() if week in load_act.index else np.full(MTUS, np.nan)
             record["load_source"] = "actual_D-7"
         block["load"] = load[mtu]
+        # rolling statistics over the 7 newest known days (D-k-6 .. D-k), same MTU
+        known = [last_known - pd.Timedelta(days=i) for i in range(7)]
+        window = pmat.reindex(known).to_numpy()[:, mtu]
+        block["p_roll7_mean"] = np.nanmean(window, axis=0)
+        block["p_roll7_std"] = np.nanstd(window, axis=0)
+        for short, matrix in _generation_matrices().items():   # targets, never features
+            block[short] = matrix.loc[day].to_numpy()[mtu] if day in matrix.index else np.nan
         block["load_daily_mean"] = np.nanmean(load)
 
         fuel_day = cutoff.at(day).tz_localize(None).normalize() - pd.Timedelta(days=1)
         record["fuel_date"] = fuel_day
         ttf, eua = fuel.loc[fuel_day, ["ttf_close", "eua_close"]] if fuel_day in fuel.index else (np.nan, np.nan)
-        day_feats = {"ttf": ttf, "eua": eua, "gas_cost": ttf / 0.55 + 0.37 * eua}
+        week_ago = fuel_day - pd.Timedelta(days=7)
+        ttf_week = fuel.loc[week_ago, "ttf_close"] if week_ago in fuel.index else np.nan
+        day_feats = {"ttf": ttf, "eua": eua, "gas_cost": ttf / 0.55 + 0.37 * eua, "ttf_chg7": ttf - ttf_week}
         last_vec = pmat.loc[last_known] if last_known in pmat.index else pd.Series(np.nan, index=range(MTUS))
         day_feats.update({"p_last_mean": last_vec.mean(), "p_last_min": last_vec.min(),
                           "p_last_max": last_vec.max(), "p_last_std": last_vec.std()})

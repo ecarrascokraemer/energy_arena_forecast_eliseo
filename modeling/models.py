@@ -20,7 +20,7 @@ import pandas as pd
 from joblib import Parallel, delayed
 
 Z_075 = 0.6744897501960817
-EXCLUDE = {"y", "day"}
+EXCLUDE = {"y", "day", "gen_wind_onshore", "gen_wind_offshore", "gen_solar"}
 # Both models predict the deviation from the mean price of the newest known
 # day (D-k): carries the current price level into periods (e.g. autumn) whose
 # level the training window has not seen.
@@ -85,7 +85,12 @@ class _MtuLasso:
 
 
 class Lear:
+    """``anchor=False`` is Eiser's setup (target = price); ``anchor=True`` models
+    the deviation from the newest known day's mean price."""
     name = "lear"
+
+    def __init__(self, anchor: bool = False):
+        self.anchor = anchor
 
     def _matrix(self, rows: pd.DataFrame, days: pd.DataFrame, mtu: int) -> pd.DataFrame:
         part = rows[rows["mtu"] == mtu]
@@ -99,7 +104,7 @@ class Lear:
             part = rows[rows["mtu"] == m]
             ok = part["y"].notna().to_numpy()
             X = self._matrix(rows, days, m)[ok]
-            target = (part["y"] - part[ANCHOR]).to_numpy()[ok]
+            target = (part["y"] - (part[ANCHOR] if self.anchor else 0.0)).to_numpy()[ok]
             return m, _MtuLasso().fit(X, target)
 
         self.models = dict(Parallel(n_jobs=-1)(delayed(one)(m) for m in sorted(rows["mtu"].unique())))
@@ -111,7 +116,8 @@ class Lear:
             mask = rows["mtu"] == m
             if mask.any():
                 part = rows[mask]
-                out[mask.to_numpy()] = model.predict(self._matrix(rows, days, m)) + part[ANCHOR].to_numpy()
+                level = part[ANCHOR].to_numpy() if self.anchor else 0.0
+                out[mask.to_numpy()] = model.predict(self._matrix(rows, days, m)) + level
         return out
 
 
@@ -145,5 +151,86 @@ class LightGBM:
         return pd.Series(self.model.predict(rows[self.columns]) + rows[ANCHOR].to_numpy(), index=rows.index)
 
     def importance(self, top: int = 15) -> pd.Series:
+        gain = self.model.booster_.feature_importance("gain")
+        return pd.Series(gain / gain.sum(), index=self.columns).sort_values(ascending=False).head(top)
+
+
+# --------------------------------------------------------------------------
+# Two-stage LightGBM (common practice in day-ahead price forecasting, e.g. the
+# fundamental "weather -> renewables -> residual load -> price" chain)
+# --------------------------------------------------------------------------
+GEN = ("gen_wind_onshore", "gen_wind_offshore", "gen_solar")
+WEATHER_PREFIXES = ("ws_", "dir_", "dif_", "ec_", "rad_mean", "ws3_mean", "ws_mean", "run_age_h")
+
+
+class LightGBM2Stage:
+    """Stage 1: weather forecast -> wind onshore / offshore / PV generation [MW]
+    (one LightGBM each, trained on ENTSO-E actual generation).  Stage 2: price
+    from the predicted renewables, residual load, load, price lags and rolling
+    statistics, gas / EUA and calendar, pooled over all quarter hours.
+
+    No target transform (trees are scale invariant), fixed untuned
+    hyperparameters (no early stopping on tiny validation sets), strong
+    regularisation for ~50 training days.  Stage-2 training uses out-of-fold
+    stage-1 predictions (5 folds by day), so the price model sees renewables
+    forecasts with realistic errors instead of in-sample fits.
+    """
+
+    name = "lightgbm_2stage"
+    stage1_params = dict(objective="regression", learning_rate=0.05, n_estimators=300, num_leaves=15,
+                         min_child_samples=100, colsample_bytree=0.7, subsample=0.8, subsample_freq=1,
+                         reg_lambda=1.0, verbose=-1, random_state=0)
+    stage2_params = dict(objective="regression", learning_rate=0.03, n_estimators=500, num_leaves=15,
+                         min_child_samples=50, colsample_bytree=0.8, subsample=0.8, subsample_freq=1,
+                         reg_lambda=1.0, verbose=-1, random_state=0)
+
+    @staticmethod
+    def _weather_columns(rows):
+        return [c for c in rows.columns if c.startswith(WEATHER_PREFIXES)] + ["mtu", "hour"]
+
+    def _stage1(self, rows, oof: bool) -> pd.DataFrame:
+        import lightgbm as lgb
+
+        out = pd.DataFrame(index=rows.index)
+        for target in GEN:
+            if oof:
+                pred = pd.Series(np.nan, index=rows.index)
+                days = np.sort(rows["day"].unique())
+                for fold in np.array_split(days, 5):
+                    hold = rows["day"].isin(fold).to_numpy()
+                    fit = rows[~hold & rows[target].notna().to_numpy()]
+                    model = lgb.LGBMRegressor(**self.stage1_params).fit(fit[self.weather], fit[target])
+                    pred[hold] = model.predict(rows.loc[hold, self.weather])
+            else:
+                pred = pd.Series(self.stage1[target].predict(rows[self.weather]), index=rows.index)
+            out[f"fc_{target[4:]}"] = pred.clip(lower=0).to_numpy()
+        out["fc_res"] = out.sum(axis=1)
+        out["residual_load"] = rows["load"].to_numpy() - out["fc_res"].to_numpy()
+        return out
+
+    def _stage2_frame(self, rows, stage1):
+        keep = [c for c in row_columns(rows) if c not in self.weather or c in ("mtu", "hour")]
+        keep += ["ws_mean", "rad_mean"]
+        return pd.concat([rows[keep], stage1], axis=1)
+
+    def fit(self, rows, days):
+        import lightgbm as lgb
+
+        self.weather = self._weather_columns(rows)
+        self.stage1 = {}
+        for target in GEN:
+            fit = rows[rows[target].notna()]
+            self.stage1[target] = lgb.LGBMRegressor(**self.stage1_params).fit(fit[self.weather], fit[target])
+        rows = rows[rows["y"].notna()]
+        X = self._stage2_frame(rows, self._stage1(rows, oof=True))
+        self.columns = list(X.columns)
+        self.model = lgb.LGBMRegressor(**self.stage2_params).fit(X, rows["y"])
+        return self
+
+    def predict(self, rows, days) -> pd.Series:
+        X = self._stage2_frame(rows, self._stage1(rows, oof=False))[self.columns]
+        return pd.Series(self.model.predict(X), index=rows.index)
+
+    def importance(self, top: int = 10) -> pd.Series:
         gain = self.model.booster_.feature_importance("gain")
         return pd.Series(gain / gain.sum(), index=self.columns).sort_values(ascending=False).head(top)
