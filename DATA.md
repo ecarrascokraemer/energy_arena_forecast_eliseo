@@ -77,11 +77,13 @@ ICON-D2 only reaches 48 h → no ICON for D-2 / D-3; use ECMWF there.
 .venv/bin/python update_data.py --status
 ```
 
-Open-Meteo backlog: ~950 ICON + ~270 ECMWF runs at 25 calls each; the free
-limit is 10,000 calls/day (≈ 400 runs). Each regular call fetches 45 backlog
-runs (8 calls/day → ~360 runs/day), ICON first, so the history completes
-automatically within about a week. Runs Open-Meteo lacks are remembered in
-`data/weather/<model>/unavailable_runs.txt` and not retried.
+Open-Meteo backlog: ICON + ECMWF runs at 25 calls each; the free limit is
+10,000 calls/day (≈ 400 runs). Both models share **one queue sorted newest run
+first**, so recent gaps are always closed before older history. Each regular
+call fetches 45 backlog runs (8 calls/day → ~360 runs/day); a `--backfill`
+call runs until the API limit and resumes where it stopped. Runs Open-Meteo
+lacks are remembered in `data/weather/<model>/unavailable_runs.txt` and not
+retried.
 
 ## Schedule: every 3 h (required)
 

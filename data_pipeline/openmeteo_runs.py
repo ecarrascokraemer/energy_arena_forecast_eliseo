@@ -183,36 +183,56 @@ def missing_runs(spec: ModelSpec, start: date, run_hours=None) -> list[pd.Timest
 def update(model: str, *, start: date | None = None, run_hours=None, max_runs: int | None = None,
            log: Callable[[str], None] = print) -> list[str]:
     """Fetch missing runs (newest first).  Without ``start`` only the last 3 days."""
-    spec = MODELS[model]
-    start = max(start or (datetime.now(timezone.utc).date() - timedelta(days=3)), spec.history_start)
-    todo = missing_runs(spec, start, run_hours)
+    return update_many([model], start=start, run_hours=run_hours, max_runs=max_runs, log=log)
+
+
+def update_many(models, *, start: date | None = None, run_hours=None, max_runs: int | None = None,
+                log: Callable[[str], None] = print) -> list[str]:
+    """Fetch missing runs of several models in one queue, newest run first.
+
+    ``start=None`` -> only the last 3 days; otherwise from ``max(start, history_start)``
+    of each model.  Recent gaps of all models are thus closed before older history.
+    """
+    default = datetime.now(timezone.utc).date() - timedelta(days=3)
+    todo = []
+    for model in models:
+        spec = MODELS[model]
+        begin = max(start or default, spec.history_start)
+        todo += [(run, model) for run in missing_runs(spec, begin, run_hours)]
+    todo.sort(key=lambda item: (item[0], item[1]), reverse=True)
     if max_runs is not None:
         todo = todo[:max_runs]
-    log(f"{spec.api_model}: {len(todo)} run(s) to fetch")
-    done, unavailable, buffer, skipped = [], [], [], []
+    log(f"{'+'.join(MODELS[m].api_model for m in models)}: {len(todo)} run(s) to fetch")
+    done, unavailable = [], []
+    buffers = {m: [] for m in models}
+    skipped = {m: [] for m in models}
     session = requests.Session()
     try:
-        for i, run in enumerate(todo):
+        for i, (run, model) in enumerate(todo):
+            spec = MODELS[model]
             began = time.monotonic()
             try:
                 result = fetch_run(spec, run, session)
             except RateLimited as exc:
                 log(f"  rate limit reached ({exc}); rerun later to continue")
                 break
+            label = f"{model} {run:%Y-%m-%d %H}Z"
             if result is None:
-                unavailable.append(f"{run:%Y-%m-%d %H}Z")
-                skipped.append(run)
+                unavailable.append(label)
+                skipped[model].append(run)
             else:
-                buffer.append(result)
-                done.append(f"{run:%Y-%m-%d %H}Z")
-            if len(buffer) >= 20:
-                _flush(spec, buffer)
+                buffers[model].append(result)
+                done.append(label)
+            if sum(len(b) for b in buffers.values()) >= 20:
+                for m, buffer in buffers.items():
+                    _flush(MODELS[m], buffer)
                 log(f"  {len(done)} runs stored (last {done[-1]})")
             if i < len(todo) - 1:
                 time.sleep(max(0.0, SECONDS_BETWEEN_REQUESTS - (time.monotonic() - began)))
     finally:
-        _flush(spec, buffer)
-        _remember_unavailable(spec, skipped)
+        for m in models:
+            _flush(MODELS[m], buffers[m])
+            _remember_unavailable(MODELS[m], skipped[m])
     if unavailable:
         log(f"  not available at Open-Meteo: {', '.join(unavailable[:8])}"
             f"{' ...' if len(unavailable) > 8 else ''} ({len(unavailable)} runs)")

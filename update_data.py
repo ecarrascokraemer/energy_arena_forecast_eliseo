@@ -144,17 +144,13 @@ def main(argv: list[str] | None = None) -> int:
     if "commodities" in sources:
         ok &= _run("TTF / EUA", commodities.update, full=args.backfill)[0]
 
-    # 2) Open-Meteo history backlog (shared API budget; newest runs first)
+    # 2) Open-Meteo history backlog: one queue over both models, newest runs
+    #    first (shared API budget), so recent gaps close before old history
+    models = [m for m in OPENMETEO_PRIORITY if m in sources]
     budget = None if args.backfill else args.history_chunk
-    for model in OPENMETEO_PRIORITY:
-        if model not in sources or budget == 0:
-            continue
-        spec = openmeteo_runs.MODELS[model]
-        success, done = _run(f"{model}: history backlog", openmeteo_runs.update, model,
-                             start=args.start or spec.history_start, max_runs=budget)
-        ok &= success
-        if budget is not None:
-            budget = max(0, budget - len(done or []))
+    if models and budget != 0:
+        ok &= _run("Open-Meteo history backlog (newest first)", openmeteo_runs.update_many, models,
+                   start=args.start or date(2000, 1, 1), max_runs=budget)[0]
 
     print()
     status()
