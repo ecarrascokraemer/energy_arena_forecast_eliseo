@@ -9,3 +9,6 @@ yfinance>=0.2.40
 xarray>=2023.1
 cfgrib>=0.9.10
 eccodes>=2.37
+lightgbm
+scikit-learn
+holidays

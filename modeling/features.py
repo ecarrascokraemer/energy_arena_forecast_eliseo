@@ -1,0 +1,282 @@
+"""As-of feature table for one cut-off (no look-ahead).
+
+One row per delivery quarter hour of day D (UTC timestamp, local MTU 0..95).
+For every row only information published before the cut-off is used:
+
+weather    newest ICON-D2 run (Open-Meteo, D-1 cut-offs only) and newest ECMWF
+           IFS 00Z run available at the cut-off, Eiser's clusters: wind speed
+           sqrt(u^2+v^2) per cluster (hourly -> 15 min linear), direct and
+           diffuse shortwave radiation per cluster (hourly mean -> its 4 QH),
+           plus area means (wind, wind^3, radiation) and daily means.
+           D-2 / D-3 use ECMWF only.  Missing ICON -> ECMWF values.
+prices     day D-k (newest known day), D-k-1 and D-7: same MTU, full 96-MTU
+           vectors (LEAR, as Eiser) and daily mean / min / max / std.
+load       ENTSO-E day-ahead load forecast for D at D-1 11:00 / 12:00 (published
+           <= 10:00); otherwise actual load of D-7 (always known).
+fuel       TTF and EUA close of the last trading day before the cut-off day,
+           gas marginal cost TTF/0.55 + 0.37*EUA.
+calendar   weekday, weekend, national holiday, share of states with holiday.
+
+``build(cutoff, n_clusters)`` returns ``rows`` (long), ``days`` (one row per
+delivery day, incl. price vectors) and ``meta`` (which source time was used,
+checked by ``check_no_lookahead``).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from functools import lru_cache
+
+import holidays
+import numpy as np
+import pandas as pd
+
+from data_pipeline import backup_sources, commodities, entsoe_data, openmeteo_runs
+from data_pipeline.clusters import cluster_columns
+from data_pipeline.config import TIMEZONE
+from data_pipeline.store import read_parquet
+from modeling.cutoffs import WEATHER_LAG, Cutoff
+
+MTUS = 96
+STATES = ["BB", "BE", "BW", "BY", "HB", "HE", "HH", "MV", "NI", "NW", "RP", "SH", "SL", "SN", "ST", "TH"]
+
+
+@dataclass
+class FeatureSet:
+    rows: pd.DataFrame      # index: timestamp (UTC); columns incl. day, mtu, y
+    days: pd.DataFrame      # index: delivery day (naive date)
+    meta: pd.DataFrame      # index: delivery day; source times used
+
+
+# --------------------------------------------------------------------------
+# helpers
+# --------------------------------------------------------------------------
+def quarter_hours(day: pd.Timestamp) -> pd.DatetimeIndex:
+    start = pd.Timestamp(day).tz_localize(TIMEZONE)
+    end = (pd.Timestamp(day) + pd.Timedelta(days=1)).tz_localize(TIMEZONE)
+    return pd.date_range(start, end, freq="15min", inclusive="left").tz_convert("UTC")
+
+
+def _local_day_mtu(index: pd.DatetimeIndex):
+    local = index.tz_convert(TIMEZONE)
+    return local.tz_localize(None).normalize(), local.hour * 4 + local.minute // 15
+
+
+def daily_matrix(series: pd.Series) -> pd.DataFrame:
+    """Day x 96 MTU matrix by local clock (autumn duplicate averaged, spring gap interpolated)."""
+    day, mtu = _local_day_mtu(series.index)
+    frame = pd.DataFrame({"day": day, "mtu": mtu, "v": series.to_numpy()})
+    matrix = frame.pivot_table(index="day", columns="mtu", values="v", aggfunc="mean")
+    matrix = matrix.reindex(columns=range(MTUS)).interpolate(axis=1, limit=4, limit_area="inside")
+    full = pd.date_range(matrix.index.min(), matrix.index.max(), freq="D")
+    return matrix.reindex(full)
+
+
+@lru_cache(maxsize=None)
+def _prices() -> pd.Series:
+    frame = backup_sources.load_prices()
+    return frame.set_index("timestamp")["price_eur_mwh"].sort_index()
+
+
+@lru_cache(maxsize=None)
+def _price_matrix() -> pd.DataFrame:
+    return daily_matrix(_prices())
+
+
+@lru_cache(maxsize=None)
+def _load_forecast_matrix() -> pd.DataFrame:
+    frame = read_parquet(entsoe_data.LOAD_PATH).set_index("timestamp")["load_forecast_mw"]
+    return daily_matrix(frame)
+
+
+@lru_cache(maxsize=None)
+def _load_actual_matrix() -> pd.DataFrame:
+    frame = read_parquet(entsoe_data.path_for("load_actual")).set_index("timestamp")["load_actual_mw"]
+    return daily_matrix(frame)
+
+
+@lru_cache(maxsize=None)
+def _commodities() -> pd.DataFrame:
+    frame = read_parquet(commodities.PATH)
+    frame["date"] = pd.to_datetime(frame["date"])
+    frame = frame.set_index("date")[["ttf_close", "eua_close"]].sort_index()
+    full = pd.date_range(frame.index.min(), frame.index.max() + pd.Timedelta(days=7), freq="D")
+    return frame.reindex(full).ffill()
+
+
+@lru_cache(maxsize=None)
+def _weather(model: str, n_clusters: int, field: str) -> dict:
+    """{issue_time: frame indexed by timestamp} for one model / field."""
+    path = openmeteo_runs.MODELS[model].directory(n_clusters) / f"{field}.parquet"
+    frame = read_parquet(path)
+    return {issue: part.set_index("timestamp").drop(columns="issue_time").sort_index()
+            for issue, part in frame.groupby("issue_time")}
+
+
+def _pick_run(model: str, n_clusters: int, info_time: pd.Timestamp, stamps: pd.DatetimeIndex):
+    """Newest run available at ``info_time`` whose horizon covers ``stamps``."""
+    runs = _weather(model, n_clusters, "u10")
+    lag = WEATHER_LAG[model]
+    hour_start, hour_end = stamps[0].floor("h"), stamps[-1].floor("h")
+    for issue in sorted((r for r in runs if r + lag <= info_time), reverse=True)[:3]:
+        index = runs[issue].index
+        if index.min() <= hour_start and index.max() >= hour_end:
+            return issue
+    return None
+
+
+def _weather_block(model: str, n_clusters: int, issue, stamps: pd.DatetimeIndex) -> pd.DataFrame:
+    """Wind speed and radiation per cluster on the 15-min ``stamps``."""
+    clusters = cluster_columns(n_clusters)
+    hourly = pd.date_range(stamps[0].floor("h"), stamps[-1].floor("h") + pd.Timedelta(hours=1), freq="h")
+    get = lambda field: _weather(model, n_clusters, field)[issue].reindex(hourly)[clusters]  # noqa: E731
+    speed = np.sqrt(get("u10") ** 2 + get("v10") ** 2)
+    speed_qh = speed.reindex(hourly.union(stamps)).interpolate(method="time", limit_area="inside").reindex(stamps)
+    out = {}
+    for c in clusters:
+        out[f"ws_{c}"] = speed_qh[c].to_numpy()
+    for field, short in (("ASWDIR_S", "dir"), ("ASWDIFD_S", "dif")):
+        values = get(field).reindex(stamps, method="ffill")   # hourly mean -> its quarter hours
+        for c in clusters:
+            out[f"{short}_{c}"] = values[c].to_numpy()
+    return pd.DataFrame(out, index=stamps)
+
+
+def _add_weather_aggregates(block: pd.DataFrame, n_clusters: int, prefix: str) -> pd.DataFrame:
+    clusters = cluster_columns(n_clusters)
+    ws = block[[f"ws_{c}" for c in clusters]]
+    rad = block[[f"dir_{c}" for c in clusters]].to_numpy() + block[[f"dif_{c}" for c in clusters]].to_numpy()
+    block[f"{prefix}ws_mean"] = ws.mean(axis=1)
+    block[f"{prefix}ws3_mean"] = (ws.clip(upper=25) ** 3).mean(axis=1)
+    block[f"{prefix}rad_mean"] = np.nanmean(rad, axis=1)
+    return block
+
+
+@lru_cache(maxsize=None)
+def _holiday_tables(years: tuple[int, ...]):
+    national = holidays.Germany(years=years)
+    states = [holidays.Germany(subdiv=s, years=years) for s in STATES]
+    return national, states
+
+
+def calendar_features(days: pd.DatetimeIndex) -> pd.DataFrame:
+    national, states = _holiday_tables(tuple(sorted(set(days.year))))
+    out = pd.DataFrame(index=days)
+    for wd in range(7):
+        out[f"weekday_{wd}"] = (days.weekday == wd).astype(int)
+    out["is_weekend"] = (days.weekday >= 5).astype(int)
+    out["is_holiday"] = [int(d.date() in national) for d in days]
+    out["holiday_share"] = [np.mean([d.date() in s for s in states]) for d in days]
+    return out
+
+
+# --------------------------------------------------------------------------
+# main entry
+# --------------------------------------------------------------------------
+def build(cutoff: Cutoff, n_clusters: int, start, end) -> FeatureSet:
+    """Feature table for delivery days ``start`` .. ``end`` (inclusive, local dates)."""
+    days = pd.date_range(pd.Timestamp(start), pd.Timestamp(end), freq="D")
+    k = cutoff.days_ahead
+    prices, pmat = _prices(), _price_matrix()
+    load_fc, load_act = _load_forecast_matrix(), _load_actual_matrix()
+    fuel = _commodities()
+    clusters = cluster_columns(n_clusters)
+
+    row_parts, meta_records, day_records = [], [], []
+    for day in days:
+        stamps = quarter_hours(day)
+        info = cutoff.information_time(day).tz_convert("UTC")
+        record = {"day": day, "cutoff": cutoff.at(day), "information_time": info}
+
+        # ---- weather --------------------------------------------------------
+        ec_issue = _pick_run("ecmwf", n_clusters, info, stamps)
+        record["ecmwf_issue"] = ec_issue
+        if ec_issue is None:
+            ecmwf = pd.DataFrame(np.nan, index=stamps,
+                                 columns=[f"{p}_{c}" for p in ("ws", "dir", "dif") for c in clusters])
+        else:
+            ecmwf = _weather_block("ecmwf", n_clusters, ec_issue, stamps)
+        primary = ecmwf.copy()
+        record["icon_issue"] = None
+        if cutoff.uses_icon:
+            icon_issue = _pick_run("icon_om", n_clusters, info, stamps)
+            record["icon_issue"] = icon_issue
+            if icon_issue is not None:
+                primary = _weather_block("icon_om", n_clusters, icon_issue, stamps).combine_first(ecmwf)
+        block = _add_weather_aggregates(primary, n_clusters, "")
+        if cutoff.uses_icon:       # ECMWF area means as a second opinion
+            ec_agg = _add_weather_aggregates(ecmwf.copy(), n_clusters, "ec_")
+            block = block.join(ec_agg[["ec_ws_mean", "ec_ws3_mean", "ec_rad_mean"]])
+        newest = record["icon_issue"] or ec_issue
+        block["run_age_h"] = ((stamps - newest).total_seconds() / 3600) if newest is not None else np.nan
+
+        # ---- prices, load, fuel --------------------------------------------
+        _, mtu = _local_day_mtu(stamps)
+        block["mtu"] = mtu
+        block["hour"] = mtu // 4
+        last_known = day - pd.Timedelta(days=k)
+        record["price_last_day"] = last_known
+        lag_days = {"p_last": last_known, "p_last2": last_known - pd.Timedelta(days=1),
+                    "p_week": day - pd.Timedelta(days=7)}
+        for name, lag_day in lag_days.items():
+            vector = pmat.loc[lag_day].to_numpy() if lag_day in pmat.index else np.full(MTUS, np.nan)
+            block[name] = vector[mtu]
+        if cutoff.has_load_forecast and day in load_fc.index:
+            load = load_fc.loc[day].to_numpy()
+            record["load_source"] = "forecast_D"
+        else:
+            week = day - pd.Timedelta(days=7)
+            load = load_act.loc[week].to_numpy() if week in load_act.index else np.full(MTUS, np.nan)
+            record["load_source"] = "actual_D-7"
+        block["load"] = load[mtu]
+        block["load_daily_mean"] = np.nanmean(load)
+
+        fuel_day = cutoff.at(day).tz_localize(None).normalize() - pd.Timedelta(days=1)
+        record["fuel_date"] = fuel_day
+        ttf, eua = fuel.loc[fuel_day, ["ttf_close", "eua_close"]] if fuel_day in fuel.index else (np.nan, np.nan)
+        day_feats = {"ttf": ttf, "eua": eua, "gas_cost": ttf / 0.55 + 0.37 * eua}
+        last_vec = pmat.loc[last_known] if last_known in pmat.index else pd.Series(np.nan, index=range(MTUS))
+        day_feats.update({"p_last_mean": last_vec.mean(), "p_last_min": last_vec.min(),
+                          "p_last_max": last_vec.max(), "p_last_std": last_vec.std()})
+        for name, lag_day in lag_days.items():
+            vector = pmat.loc[lag_day] if lag_day in pmat.index else pd.Series(np.nan, index=range(MTUS))
+            for m in range(MTUS):
+                day_feats[f"{name}_vec_{m:02d}"] = vector.iloc[m]
+        for col in ("ws_mean", "ws3_mean", "rad_mean"):
+            day_feats[f"day_{col}"] = block[col].mean()
+        day_records.append({"day": day, **day_feats})
+
+        block["day"] = day
+        block["y"] = prices.reindex(stamps).to_numpy()
+        row_parts.append(block)
+        meta_records.append(record)
+
+    rows = pd.concat(row_parts).rename_axis("timestamp")
+    day_table = pd.DataFrame(day_records).set_index("day").join(calendar_features(days))
+    meta = pd.DataFrame(meta_records).set_index("day")
+    # day-level scalars that the row models use
+    scalar = [c for c in day_table.columns if "_vec_" not in c]
+    rows = rows.join(day_table[scalar], on="day")
+    return FeatureSet(rows=rows, days=day_table, meta=meta)
+
+
+def check_no_lookahead(features: FeatureSet, cutoff: Cutoff) -> None:
+    """Raise if any source used for a day was published after the cut-off."""
+    meta = features.meta
+    info = meta["information_time"]
+    for model, column in (("ecmwf", "ecmwf_issue"), ("icon_om", "icon_issue")):
+        used = meta[column].dropna()
+        if len(used):
+            published = pd.to_datetime(used, utc=True) + WEATHER_LAG[model]
+            bad = published > info.loc[used.index]
+            assert not bad.any(), f"{cutoff.name}: {model} run after cut-off on {list(used.index[bad])[:3]}"
+    if not cutoff.uses_icon:
+        assert meta["icon_issue"].isna().all(), f"{cutoff.name}: ICON used beyond 48 h"
+    cutoff_day = pd.to_datetime(meta["cutoff"].map(lambda t: t.tz_localize(None).normalize()))
+    # prices of day X are published on X-1 ~13:00 -> known up to the cut-off day
+    assert (meta["price_last_day"] <= cutoff_day).all(), f"{cutoff.name}: unknown price day used"
+    assert (meta["fuel_date"] < cutoff_day).all(), f"{cutoff.name}: same-day fuel close used"
+    if not cutoff.has_load_forecast:
+        assert (meta["load_source"] != "forecast_D").all(), f"{cutoff.name}: load forecast before publication"
+    p_week = features.days.index - pd.Timedelta(days=7)
+    assert (p_week <= cutoff_day.reindex(features.days.index)).all()
