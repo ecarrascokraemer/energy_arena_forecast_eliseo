@@ -21,6 +21,7 @@ Energy Arena.
 | Forecasts + actuals (backup) | SMARD (Bundesnetzagentur) | load, wind on/offshore, PV forecast + actual, price | 15 min | from 2023 | `data/market/backup/smard.parquet` |
 | Control reserve capacity | regelleistung.net | FCR, aFRR, mFRR (DE): avg / marginal capacity price [EUR/MW/h], volume, per 4-h block + direction; `fetched_at` = first download | daily auctions on D-1 | from 2025-10 (`--start` for older, data from 2023) | `data/market/balancing/capacity.parquet` |
 | Balancing energy | regelleistung.net | aFRR, mFRR (DE): min / avg / marginal energy price [EUR/MWh], offered MW | 15 min, after delivery | from 2025-10 | `data/market/balancing/energy.parquet` |
+| EXAA day-ahead auction | exaa.at (public JSON of the trading-results page) | 10:15 auction (grey; green = green-power premium) and 12:00 market coupling, DE + AT, 15 min / 60 min / blocks [EUR/MWh]; `fetched_at` = first download | D-1 ~10:20 local -> feature for D-1 11:00/12:00; every update run + extra EXAA-only runs 10:25/10:40 (`scheduling/de.kit.seminar.update-exaa.plist`) | only the 2 newest delivery days are public -> collected from 2026-12-01 on; older history only paid (Wiener Börse sFTP) | `data/market/exaa.parquet`, `exaa_blocks.parquet` |
 | TTF / EUA | Yahoo (`TTF=F`, `CO2.L`) | daily OHLC | daily | 2017 / 2021 | `data/market/commodities_daily.parquet` |
 
 All timestamps are UTC and label the **start** of the interval.

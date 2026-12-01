@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- macOS launchd job: fetch the EXAA 10:15 auction results right after publication
+     (10:25 and 10:40 local), so they are stored before the D-1 11:00 cut-off even when
+     a long full update is running (EXAA-only calls use their own lock).
+     Install:   cp scheduling/de.kit.seminar.update-exaa.plist ~/Library/LaunchAgents/
+                launchctl load ~/Library/LaunchAgents/de.kit.seminar.update-exaa.plist
+     Uninstall: launchctl unload ~/Library/LaunchAgents/de.kit.seminar.update-exaa.plist
+     Paths are absolute: adjust them if the repository moves. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>de.kit.seminar.update-exaa</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/run_update_data.sh</string>
+    <string>--sources</string>
+    <string>exaa</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>25</integer></dict>
+    <dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>40</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/logs/launchd_update_exaa.out</string>
+  <key>StandardErrorPath</key><string>/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/logs/launchd_update_exaa.err</string>
+</dict>
+</plist>

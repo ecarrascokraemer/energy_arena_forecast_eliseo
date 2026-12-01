@@ -30,11 +30,11 @@ from pathlib import Path
 
 import pandas as pd
 
-from data_pipeline import backup_sources, balancing, commodities, entsoe_data, icon_d2, mosmix, openmeteo_runs
+from data_pipeline import backup_sources, balancing, commodities, entsoe_data, exaa, icon_d2, mosmix, openmeteo_runs
 from data_pipeline.config import DATA_ROOT, icon_dir, mosmix_dir
 
 ENTSOE_KINDS = ("load", "prices", "res_forecast", "generation", "load_actual")
-ALL_SOURCES = ("icon", "icon_om", "ecmwf", "mosmix", *ENTSOE_KINDS, "energy_charts", "smard", "balancing", "commodities")
+ALL_SOURCES = ("exaa", "icon", "icon_om", "ecmwf", "mosmix", *ENTSOE_KINDS, "energy_charts", "smard", "balancing", "commodities")
 OPENMETEO_PRIORITY = ("icon_om", "ecmwf")   # backlog order
 
 
@@ -103,6 +103,8 @@ def status() -> None:
     print(f"  {'Regelleistung capacity (day)':34s} {describe(balancing.CAPACITY_PATH, 'date')}")
     print(f"  {'Regelleistung energy (day)':34s} {describe(balancing.ENERGY_PATH, 'date')}")
     print(f"  {'TTF / EUA (date)':34s} {describe(commodities.PATH, 'date')}")
+    print(f"  {'EXAA 10:15 DE (delivery day)':34s} "
+          f"{describe(exaa.PATH, 'date', lambda f: (f['auction'] == 'grey') & (f['market'] == 'DE'))}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -134,7 +136,9 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(f"unknown sources: {sorted(unknown)}")
 
     DATA_ROOT.mkdir(parents=True, exist_ok=True)
-    lock = open(DATA_ROOT / ".update.lock", "w")
+    # an EXAA-only call (scheduled shortly after the 10:15 auction) must not be
+    # blocked by a long full run; exaa.update() serialises its own writes
+    lock = open(DATA_ROOT / (".exaa_only.lock" if sources == ["exaa"] else ".update.lock"), "w")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
@@ -144,6 +148,8 @@ def main(argv: list[str] | None = None) -> int:
 
     ok = True
     # 1) time-critical live data first
+    if "exaa" in sources:
+        ok &= _run("EXAA 10:15 auction (exaa.at, newest 2 delivery days)", exaa.update, time_limit=5 * 60)[0]
     if "icon" in sources:
         ok &= _run("ICON-D2 DWD grid (00/03/06/09Z)", icon_d2.update)[0]
     if "mosmix" in sources:
