@@ -12,3 +12,5 @@ eccodes>=2.37
 lightgbm
 scikit-learn
 holidays
+openpyxl
+torch

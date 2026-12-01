@@ -19,6 +19,8 @@ Energy Arena.
 | Generation actual | ENTSO-E A75 | all production types [MW] | 15 min | from 2023 | `data/market/generation_actual.parquet` |
 | Prices DA (backup) | Energy-Charts (Fraunhofer ISE, CC BY 4.0) | DE-LU [EUR/MWh] | 15 min | from 2023 | `data/market/backup/prices_da_energy_charts.parquet` |
 | Forecasts + actuals (backup) | SMARD (Bundesnetzagentur) | load, wind on/offshore, PV forecast + actual, price | 15 min | from 2023 | `data/market/backup/smard.parquet` |
+| Control reserve capacity | regelleistung.net | FCR, aFRR, mFRR (DE): avg / marginal capacity price [EUR/MW/h], volume, per 4-h block + direction; `fetched_at` = first download | daily auctions on D-1 | from 2025-10 (`--start` for older, data from 2023) | `data/market/balancing/capacity.parquet` |
+| Balancing energy | regelleistung.net | aFRR, mFRR (DE): min / avg / marginal energy price [EUR/MWh], offered MW | 15 min, after delivery | from 2025-10 | `data/market/balancing/energy.parquet` |
 | TTF / EUA | Yahoo (`TTF=F`, `CO2.L`) | daily OHLC | daily | 2017 / 2021 | `data/market/commodities_daily.parquet` |
 
 All timestamps are UTC and label the **start** of the interval.
@@ -62,6 +64,7 @@ measurable from now on.
 | ICON-D2 06Z | ~08:30 | D-1 09:00 … 12:00 |
 | ENTSO-E load forecast for D | ~10:00 (not guaranteed) | D-1 11:00, 12:00 |
 | ICON-D2 09Z | ~11:30 | D-1 12:00 |
+| Control reserve capacity results for D | D-1 morning (FCR auction 08:00, aFRR 09:00, mFRR 10:00; exact publication time logged in `fetched_at`) | later D-1 cut-offs (to be verified) |
 | TTF / EUA close of D-2 | evening D-2 | all |
 
 ICON-D2 runs 12–21Z of D-1 are issued after the cut-off and not stored.
@@ -90,7 +93,10 @@ retried.
 DWD keeps **only the newest** ICON-D2 run per run hour and ~48 h of MOSMIX;
 missed runs cannot be downloaded later. `run_update_data.sh` runs
 `update_data.py` and logs to `logs/update_data_YYYYMMDD.log`. A lock file
-prevents overlapping runs.
+prevents overlapping runs. Every source has a time limit (25 min; ENTSO-E
+requests time out after 90 s), so a connection that hangs after sleep or a
+network loss can no longer block the lock and all later runs (happened
+2026-11-30 17:50 → 2026-12-01 19:15).
 
 macOS (launchd, 02:50, 05:50, 08:50, 11:40, 14:50, 17:50, 20:50, 23:50):
 ```bash

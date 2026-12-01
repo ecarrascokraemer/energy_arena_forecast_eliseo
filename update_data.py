@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import signal
 import sys
 import traceback
 from datetime import date, datetime
@@ -29,16 +30,31 @@ from pathlib import Path
 
 import pandas as pd
 
-from data_pipeline import backup_sources, commodities, entsoe_data, icon_d2, mosmix, openmeteo_runs
+from data_pipeline import backup_sources, balancing, commodities, entsoe_data, icon_d2, mosmix, openmeteo_runs
 from data_pipeline.config import DATA_ROOT, icon_dir, mosmix_dir
 
 ENTSOE_KINDS = ("load", "prices", "res_forecast", "generation", "load_actual")
-ALL_SOURCES = ("icon", "icon_om", "ecmwf", "mosmix", *ENTSOE_KINDS, "energy_charts", "smard", "commodities")
+ALL_SOURCES = ("icon", "icon_om", "ecmwf", "mosmix", *ENTSOE_KINDS, "energy_charts", "smard", "balancing", "commodities")
 OPENMETEO_PRIORITY = ("icon_om", "ecmwf")   # backlog order
 
 
-def _run(name: str, func, *args, **kwargs):
+SOURCE_TIME_LIMIT = 25 * 60     # seconds per source (live data)
+
+
+class SourceTimeout(RuntimeError):
+    pass
+
+
+def _alarm(signum, frame):
+    raise SourceTimeout("time limit exceeded (hanging connection?)")
+
+
+def _run(name: str, func, *args, time_limit: int | None = SOURCE_TIME_LIMIT, **kwargs):
+    """Run one source; a hanging download is aborted after ``time_limit`` so the
+    lock is released and the next scheduled call can run."""
     print(f"\n=== {name} ===", flush=True)
+    signal.signal(signal.SIGALRM, _alarm)
+    signal.alarm(time_limit or 0)
     try:
         result = func(*args, **kwargs)
         if isinstance(result, list):
@@ -47,6 +63,8 @@ def _run(name: str, func, *args, **kwargs):
     except Exception:  # keep the other sources running
         traceback.print_exc()
         return False, None
+    finally:
+        signal.alarm(0)
 
 
 def status() -> None:
@@ -82,6 +100,8 @@ def status() -> None:
         print(f"  {label:34s} {describe(entsoe_data.path_for(kind), 'timestamp')}")
     print(f"  {'Energy-Charts prices DA':34s} {describe(backup_sources.EC_PATH, 'timestamp')}")
     print(f"  {'SMARD forecasts/actuals':34s} {describe(backup_sources.SMARD_PATH, 'timestamp')}")
+    print(f"  {'Regelleistung capacity (day)':34s} {describe(balancing.CAPACITY_PATH, 'date')}")
+    print(f"  {'Regelleistung energy (day)':34s} {describe(balancing.ENERGY_PATH, 'date')}")
     print(f"  {'TTF / EUA (date)':34s} {describe(commodities.PATH, 'date')}")
 
 
@@ -141,6 +161,10 @@ def main(argv: list[str] | None = None) -> int:
     if "smard" in sources:
         start = args.start or (backup_sources.HISTORY_START if args.backfill else None)
         ok &= _run("SMARD", backup_sources.update_smard, start=start)[0]
+    if "balancing" in sources:
+        start = args.start or (balancing.HISTORY_START if args.backfill else None)
+        ok &= _run("Regelleistung (regelleistung.net)", balancing.update, start=start,
+                   time_limit=None if args.backfill else SOURCE_TIME_LIMIT)[0]
     if "commodities" in sources:
         ok &= _run("TTF / EUA", commodities.update, full=args.backfill)[0]
 
@@ -149,8 +173,10 @@ def main(argv: list[str] | None = None) -> int:
     models = [m for m in OPENMETEO_PRIORITY if m in sources]
     budget = None if args.backfill else args.history_chunk
     if models and budget != 0:
+        # 45 runs x 18.5 s ~ 14 min; a full --backfill may run for hours
+        limit = None if budget is None else int(budget * 40)
         ok &= _run("Open-Meteo history backlog (newest first)", openmeteo_runs.update_many, models,
-                   start=args.start or date(2000, 1, 1), max_runs=budget)[0]
+                   start=args.start or date(2000, 1, 1), max_runs=budget, time_limit=limit)[0]
 
     print()
     status()

@@ -56,7 +56,7 @@ def _client():
     key = env_value("ENTSOE_API_KEY")
     if not key:
         raise RuntimeError("ENTSOE_API_KEY missing in .env")
-    return EntsoePandasClient(api_key=key)
+    return EntsoePandasClient(api_key=key, timeout=90, retry_count=3, retry_delay=10)
 
 
 def _snake(name) -> str:

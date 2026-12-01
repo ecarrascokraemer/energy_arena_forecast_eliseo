@@ -27,10 +27,11 @@ import pandas as pd
 from data_pipeline.config import DATA_ROOT
 from modeling import features
 from modeling.cutoffs import CUTOFFS
+from modeling.lstm import LSTMForecaster
 from modeling.models import GEN, Lear, LightGBM2Stage
 
 OUT = DATA_ROOT / "backtest"
-MODELS = ("naive_last", "lear", "lightgbm_2stage", "ensemble")
+FACTORIES = {"lear": Lear, "lightgbm_2stage": LightGBM2Stage, "lstm": LSTMForecaster}
 
 
 def rmse(e) -> float:
@@ -44,7 +45,11 @@ def main() -> None:
     parser.add_argument("--window", type=int, default=50, help="training days")
     parser.add_argument("--clusters", type=int, default=5)
     parser.add_argument("--cutoffs", default=",".join(c.name for c in CUTOFFS))
+    parser.add_argument("--models", default="lear,lightgbm_2stage", help=",".join(FACTORIES))
+    parser.add_argument("--tag", default="", help="suffix for the output files")
     args = parser.parse_args()
+    chosen = args.models.split(",")
+    MODELS = ["naive_last", *chosen, "ensemble"]
     OUT.mkdir(parents=True, exist_ok=True)
 
     test_days = pd.date_range(args.test_start, args.test_end, freq="D")
@@ -65,10 +70,11 @@ def main() -> None:
             test = rows[rows["day"] == day]
 
             pred = pd.DataFrame({"cutoff": cutoff.name, "day": day, "y": test["y"], "naive_last": test["p_last"]})
-            pred["lear"] = Lear().fit(train, fs.days).predict(test, fs.days)
-            lgbm = LightGBM2Stage().fit(train, fs.days)
-            pred["lightgbm_2stage"] = lgbm.predict(test, fs.days)
-            pred["ensemble"] = pred[["lear", "lightgbm_2stage"]].mean(axis=1)
+            fitted = {}
+            for name in chosen:
+                fitted[name] = FACTORIES[name]().fit(train, fs.days)
+                pred[name] = fitted[name].predict(test, fs.days).reindex(test.index)
+            pred["ensemble"] = pred[chosen].mean(axis=1)
             predictions.append(pred)
 
             meta = fs.meta.loc[day]
@@ -83,17 +89,18 @@ def main() -> None:
         part = pd.concat([p for p in predictions if p["cutoff"].iloc[0] == cutoff.name])
         scores = "  ".join(f"{m} {rmse(part[m] - part['y']):6.2f}" for m in MODELS)
         print(f"{cutoff.name}  RMSE  {scores}   ({time.time() - began:4.0f} s)", flush=True)
-        print("   top 2-stage features (last day):",
-              ", ".join(f"{name} {share:.0%}" for name, share in lgbm.importance(6).items()), flush=True)
+        if "lightgbm_2stage" in fitted:
+            print("   top 2-stage features (last day):", ", ".join(
+                f"{name} {share:.0%}" for name, share in fitted["lightgbm_2stage"].importance(6).items()), flush=True)
 
     result = pd.concat(predictions)
-    result.to_parquet(OUT / "rolling_predictions.parquet")
-    pd.DataFrame(availability).to_csv(OUT / "rolling_availability.csv", index=False)
+    result.to_parquet(OUT / f"rolling_predictions{args.tag}.parquet")
+    pd.DataFrame(availability).to_csv(OUT / f"rolling_availability{args.tag}.csv", index=False)
     table = pd.DataFrame({
-        m: result.groupby("cutoff").apply(lambda d, m=m: rmse(d[m] - d["y"])) for m in MODELS
+        m: result.groupby("cutoff")[["y", m]].apply(lambda d, m=m: rmse(d[m] - d["y"])) for m in MODELS
     })
     table.loc["mean"] = table.mean()
-    table.to_csv(OUT / "rolling_metrics.csv")
+    table.to_csv(OUT / f"rolling_metrics{args.tag}.csv")
     print(f"\nTest RMSE [EUR/MWh], test days {test_days[0].date()} .. {test_days[-1].date()}, "
           f"window {args.window} days, C={args.clusters}")
     print(table.round(2).to_string())
