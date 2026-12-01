@@ -25,13 +25,40 @@ PATH = MARKET_DIR / "commodities_daily.parquet"
 TICKERS = {"ttf": "TTF=F", "eua": "CO2.L"}
 
 
-def _download(ticker: str, period: str) -> pd.DataFrame:
-    import yfinance as yf
+CHART_URL = "https://query2.finance.yahoo.com/v8/finance/chart/{ticker}"
 
-    history = yf.Ticker(ticker).history(period=period, interval="1d", auto_adjust=False)
+
+def _download_direct(ticker: str, period: str) -> pd.DataFrame:
+    """Yahoo chart API without yfinance's cookie/crumb step (fallback)."""
+    import requests
+
+    response = requests.get(CHART_URL.format(ticker=ticker), params={"range": period, "interval": "1d"},
+                            headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
+    response.raise_for_status()
+    result = response.json()["chart"]["result"][0]
+    quote = result["indicators"]["quote"][0]
+    index = (pd.to_datetime(result["timestamp"], unit="s", utc=True)
+             .tz_convert(result["meta"]["exchangeTimezoneName"]).tz_localize(None).normalize())
+    frame = pd.DataFrame({"Open": quote["open"], "High": quote["high"], "Low": quote["low"],
+                          "Close": quote["close"]}, index=index, dtype="float64").dropna(how="all")
+    return frame[~frame.index.duplicated(keep="last")]
+
+
+def _download(ticker: str, period: str) -> pd.DataFrame:
+    try:
+        import yfinance as yf
+
+        history = yf.Ticker(ticker).history(period=period, interval="1d", auto_adjust=False)
+    except Exception:  # noqa: BLE001 - yfinance breaks regularly on Yahoo changes
+        history = pd.DataFrame()
+    if history.empty:
+        history = _download_direct(ticker, period)
     if history.empty:
         raise RuntimeError(f"no data from Yahoo for {ticker}")
-    history.index = pd.to_datetime(history.index).tz_localize(None).normalize()
+    history.index = pd.to_datetime(history.index)
+    if history.index.tz is not None:
+        history.index = history.index.tz_localize(None)
+    history.index = history.index.normalize()
     return history[["Open", "High", "Low", "Close"]]
 
 
