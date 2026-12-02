@@ -9,8 +9,9 @@ Energy Arena.
 | Dataset | Source | Variables | Runs / resolution | History | Path |
 |---|---|---|---|---|---|
 | ICON-D2 grid (Eiser method) | DWD opendata | u10, v10, ASWDIR_S, ASWDIFD_S | runs 00/03/06/09Z of D-1; 1 h wind, 15 min solar | 06Z: 2026-05-23 (Eiser); 00/03/09Z: from 2026-11-29 | `data/weather/icon_d2/c*/` |
-| ICON-D2 points | Open-Meteo Single Runs | u10, v10, ASWDIR_S, ASWDIFD_S | runs 00/03/06/09Z, 48 h, 1 h | from 2026-04 (backfill running) | `data/weather/icon_d2_openmeteo/c*/` |
-| ECMWF IFS | Open-Meteo Single Runs | u10, v10, ASWDIR_S, ASWDIFD_S | 00Z runs, 102 h, 1 h | from 2025-10-01 (backfill running; Open-Meteo has 2024-03+) | `data/weather/ecmwf_ifs/c*/` |
+| ICON-D2 points | Open-Meteo Single Runs | u10, v10, ASWDIR_S, ASWDIFD_S; hub height u120, v120 (120 m) | runs 00/03/06/09Z, 48 h, 1 h | from 2026-04 (earliest run Open-Meteo has); hub height: new runs + backlog `icon_om_hub` (03Z/06Z only) | `data/weather/icon_d2_openmeteo/c*/` |
+| ICON-D2 day-before proxy | Open-Meteo Previous Runs (`*_previous_day1`) | u10, v10, u120, v120 (from speed + direction), ASWDIR_S, ASWDIFD_S | stitched series, ~24-27 h lead per valid hour, 1 h | from 2025-10-01 (winter 2025/26 without single runs); D-1 proxy only, see `openmeteo_prevday.py` caveat | `data/weather/icon_d2_prevday1/c*/` |
+| ECMWF IFS | Open-Meteo Single Runs | u10, v10, ASWDIR_S, ASWDIFD_S; hub height u100, v100 (100 m) | 00Z runs, 102 h, 1 h | from 2025-10-01, complete (Open-Meteo has 2024-03+); hub height: new runs + backlog `ecmwf_hub` | `data/weather/ecmwf_ifs/c*/` |
 | MOSMIX_S | DWD opendata | u10, v10 (FF/DD), GHI (Rad1h) | hourly issues, 120 h, 1 h | only from 2026-11-26 18Z on | `data/weather/mosmix_s/c*/` |
 | Load forecast DA | ENTSO-E A65 | total load DE-LU [MW] | 15 min | from 2023 | `data/market/load_forecast_da.parquet` |
 | Prices DA | ENTSO-E A44 | DE-LU [EUR/MWh] (target) | 60 min until 2025-09, then 15 min | from 2023 | `data/market/prices_da.parquet` |

@@ -30,12 +30,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from data_pipeline import backup_sources, balancing, commodities, entsoe_data, exaa, icon_d2, mosmix, openmeteo_runs
+from data_pipeline import backup_sources, balancing, commodities, entsoe_data, exaa, icon_d2, mosmix, openmeteo_prevday, openmeteo_runs
 from data_pipeline.config import DATA_ROOT, icon_dir, mosmix_dir
 
 ENTSOE_KINDS = ("load", "prices", "res_forecast", "generation", "load_actual")
-ALL_SOURCES = ("exaa", "icon", "icon_om", "ecmwf", "mosmix", *ENTSOE_KINDS, "energy_charts", "smard", "balancing", "commodities")
-OPENMETEO_PRIORITY = ("icon_om", "ecmwf")   # backlog order
+ALL_SOURCES = ("exaa", "icon", "icon_om", "ecmwf", "icon_om_hub", "ecmwf_hub", "icon_prevday", "mosmix", *ENTSOE_KINDS, "energy_charts", "smard", "balancing", "commodities")
+OPENMETEO_PRIORITY = ("icon_om", "ecmwf", "icon_om_hub", "ecmwf_hub")   # one backlog queue
 
 
 SOURCE_TIME_LIMIT = 25 * 60     # seconds per source (live data)
@@ -93,6 +93,13 @@ def status() -> None:
             print(f"  {label + f' {hour:02d}Z (issue)':34s} "
                   f"{describe(path, 'issue_time', lambda f, h=hour: f['issue_time'].dt.hour == h)}")
         print(f"    backlog: {openmeteo_runs.backlog(model)} runs missing since {spec.history_start}")
+        hub = openmeteo_runs.MODELS[f"{model}_hub"]
+        print(f"  {label + ' hub ' + hub.key_field[1:] + ' m':34s} "
+              f"{describe(hub.directory(5) / f'{hub.key_field}.parquet', 'issue_time')}   "
+              f"(backlog {openmeteo_runs.backlog(f'{model}_hub')} runs, "
+              f"{'/'.join(f'{h:02d}' for h in hub.run_hours)}Z)")
+    print(f"  {'ICON-D2 previous_day1 (valid time)':34s} "
+          f"{describe(openmeteo_prevday.directory(5) / 'u10.parquet', 'timestamp')}")
     print(f"  {'MOSMIX_S (issue)':34s} {describe(mosmix_dir(5) / 'u10.parquet', 'issue_time')}")
     for kind, label in (("load", "ENTSO-E load forecast DA"), ("load_actual", "ENTSO-E load actual"),
                         ("prices", "ENTSO-E prices DA"), ("res_forecast", "ENTSO-E wind/solar forecast DA"),
@@ -154,7 +161,7 @@ def main(argv: list[str] | None = None) -> int:
         ok &= _run("ICON-D2 DWD grid (00/03/06/09Z)", icon_d2.update)[0]
     if "mosmix" in sources:
         ok &= _run("MOSMIX_S", mosmix.update)[0]
-    for model in OPENMETEO_PRIORITY:
+    for model in ("icon_om", "ecmwf"):       # new runs come with all fields incl. hub height
         if model in sources:
             ok &= _run(f"{model}: recent runs", openmeteo_runs.update, model)[0]
     for kind in ENTSOE_KINDS:
@@ -173,6 +180,10 @@ def main(argv: list[str] | None = None) -> int:
                    time_limit=None if args.backfill else SOURCE_TIME_LIMIT)[0]
     if "commodities" in sources:
         ok &= _run("TTF / EUA", commodities.update, full=args.backfill)[0]
+    if "icon_prevday" in sources:
+        start = args.start or (openmeteo_prevday.HISTORY_START if args.backfill else None)
+        ok &= _run("ICON-D2 previous_day1 (Open-Meteo Previous Runs, history proxy)",
+                   openmeteo_prevday.update, start=start)[0]
 
     # 2) Open-Meteo history backlog: one queue over both models, newest runs
     #    first (shared API budget), so recent gaps close before old history

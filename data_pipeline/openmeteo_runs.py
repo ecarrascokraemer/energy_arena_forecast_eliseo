@@ -15,7 +15,10 @@ Models
              ``icon_d2.py`` only has the 06 UTC run before 2026-11-28.
 
 Variables (as Eiser et al.): ``u10``, ``v10`` [m/s], ``ASWDIR_S`` (direct),
-``ASWDIFD_S`` (diffuse) shortwave radiation [W/m2].  Open-Meteo radiation is
+``ASWDIFD_S`` (diffuse) shortwave radiation [W/m2]; plus hub-height wind
+components ``u120``/``v120`` (ICON-D2, 120 m) and ``u100``/``v100`` (ECMWF,
+100 m).  Runs stored before 2026-12-02 get the hub fields from the
+``*_hub`` backlog entries (ICON: 03Z/06Z runs only).  Open-Meteo radiation is
 the mean over the *preceding* hour; it is relabelled to the interval start.
 
 Spatial sampling: one representative point per Eiser C=25 cluster (the API
@@ -53,6 +56,9 @@ HOURLY = {
     "direct_radiation": "ASWDIR_S",
     "diffuse_radiation": "ASWDIFD_S",
 }
+# hub-height wind (modern onshore turbines: ~100-160 m); levels the models offer
+HUB_ICON = {"wind_u_component_120m": "u120", "wind_v_component_120m": "v120"}
+HUB_ECMWF = {"wind_u_component_100m": "u100", "wind_v_component_100m": "v100"}
 SOLAR = {"ASWDIR_S", "ASWDIFD_S"}
 SECONDS_BETWEEN_REQUESTS = 18.5   # 25 calls/request -> < 5,000 calls/hour
 KEYS = ["issue_time", "timestamp"]
@@ -66,14 +72,24 @@ class ModelSpec:
     history_start: date
     run_hours: tuple[int, ...]
     publish_lag_hours: float      # run time -> available at Open-Meteo (approx.)
+    hourly: tuple = tuple(HOURLY.items())     # (api name, field) pairs to fetch
+    key_field: str = "u10"        # a run counts as stored when this field has it
 
     def directory(self, n_clusters: int) -> Path:
         return WEATHER_DIR / self.folder / f"c{n_clusters}"
 
 
 MODELS = {
-    "ecmwf": ModelSpec("ecmwf_ifs", "ecmwf_ifs", 102, date(2025, 10, 1), (0,), 6.5),
-    "icon_om": ModelSpec("icon_d2", "icon_d2_openmeteo", 48, date(2026, 4, 1), (0, 3, 6, 9), 2.5),
+    "ecmwf": ModelSpec("ecmwf_ifs", "ecmwf_ifs", 102, date(2025, 10, 1), (0,), 6.5,
+                       hourly=tuple({**HOURLY, **HUB_ECMWF}.items())),
+    "icon_om": ModelSpec("icon_d2", "icon_d2_openmeteo", 48, date(2026, 4, 1), (0, 3, 6, 9), 2.5,
+                         hourly=tuple({**HOURLY, **HUB_ICON}.items())),
+    # hub-height wind for runs stored before these fields existed (same folders);
+    # ICON only for the 03Z/06Z runs that the D-1 cut-offs actually use
+    "ecmwf_hub": ModelSpec("ecmwf_ifs", "ecmwf_ifs", 102, date(2025, 10, 1), (0,), 6.5,
+                           hourly=tuple(HUB_ECMWF.items()), key_field="u100"),
+    "icon_om_hub": ModelSpec("icon_d2", "icon_d2_openmeteo", 48, date(2026, 4, 1), (3, 6), 2.5,
+                             hourly=tuple(HUB_ICON.items()), key_field="u120"),
 }
 
 
@@ -88,7 +104,7 @@ def fetch_run(spec: ModelSpec, run: pd.Timestamp,
     params = {
         "latitude": ",".join(f"{v:.2f}" for v in points["lat"]),
         "longitude": ",".join(f"{v:.2f}" for v in points["lon"]),
-        "hourly": ",".join(HOURLY),
+        "hourly": ",".join(api for api, _ in spec.hourly),
         "models": spec.api_model,
         "run": f"{run:%Y-%m-%dT%H:%M}",
         "forecast_hours": spec.forecast_hours,
@@ -107,7 +123,7 @@ def fetch_run(spec: ModelSpec, run: pd.Timestamp,
         payload = [payload]
     stamps = pd.DatetimeIndex(pd.to_datetime(payload[0]["hourly"]["time"], utc=True))
     result: dict[int, dict[str, pd.DataFrame]] = {n: {} for n in CLUSTERS}
-    for api_name, field in HOURLY.items():
+    for api_name, field in spec.hourly:
         fine = np.column_stack([
             np.array(location["hourly"][api_name], dtype=float) for location in payload
         ])  # (time x 25)
@@ -163,7 +179,7 @@ def _remember_unavailable(spec: ModelSpec, runs: list[pd.Timestamp]) -> None:
 
 
 def stored_runs(spec: ModelSpec) -> set[pd.Timestamp]:
-    return {pd.Timestamp(t) for t in existing_keys(spec.directory(25) / "u10.parquet", "issue_time")}
+    return {pd.Timestamp(t) for t in existing_keys(spec.directory(25) / f"{spec.key_field}.parquet", "issue_time")}
 
 
 def missing_runs(spec: ModelSpec, start: date, run_hours=None) -> list[pd.Timestamp]:
