@@ -111,7 +111,14 @@ def fetch_run(spec: ModelSpec, run: pd.Timestamp,
         "wind_speed_unit": "ms",
         "timezone": "GMT",
     }
-    response = (session or requests).get(URL, params=params, timeout=120)
+    for attempt in range(3):          # dropped connections happen during long backfills
+        try:
+            response = (session or requests).get(URL, params=params, timeout=120)
+            break
+        except requests.ConnectionError:
+            if attempt == 2:
+                raise
+            time.sleep(30 * (attempt + 1))
     if response.status_code == 429:
         raise RateLimited(response.text[:200])
     payload = response.json()
