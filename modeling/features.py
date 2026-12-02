@@ -14,6 +14,16 @@ prices     day D-k (newest known day), D-k-1 and D-7: same MTU, full 96-MTU
            std of the same MTU over the 7 newest known days.
 load       ENTSO-E day-ahead load forecast for D at D-1 11:00 / 12:00 (published
            <= 10:00); otherwise actual load of D-7 (always known).
+hub wind   wind speed at hub height per cluster (``hub_*``): ICON-D2 120 m from
+           the same run as the 10 m wind when ICON is used with
+           ``weather="newest"``, otherwise ECMWF 100 m (consistent history).
+balancing  control-reserve capacity auction results of the cut-off day C = D-k
+           (FCR, aFRR +/-, mFRR +/- average price of the same 4-h block); they
+           were published on C-1, so known at every cut-off.  Results for D
+           itself appear on D-1 (FCR seen at 09:05, aFRR/mFRR at 12:38 local)
+           -> not used (publication time not guaranteed before the cut-off).
+EXAA       EXAA 10:15 auction DE price of D (``p_exaa``), only at D-1 12:00
+           (results online ~10:20 on D-1).
 fuel       TTF and EUA close of the last trading day before the cut-off day,
            gas marginal cost TTF/0.55 + 0.37*EUA, TTF change over 7 days.
 targets    ``y`` (price) and ``gen_*`` (actual wind/PV, first LightGBM stage);
@@ -34,11 +44,11 @@ import holidays
 import numpy as np
 import pandas as pd
 
-from data_pipeline import backup_sources, commodities, entsoe_data, openmeteo_runs
+from data_pipeline import backup_sources, balancing, commodities, entsoe_data, exaa, openmeteo_runs
 from data_pipeline.clusters import cluster_columns
 from data_pipeline.config import TIMEZONE
 from data_pipeline.store import read_parquet
-from modeling.cutoffs import WEATHER_LAG, Cutoff
+from modeling.cutoffs import CUTOFFS, WEATHER_LAG, Cutoff
 
 MTUS = 96
 STATES = ["BB", "BE", "BW", "BY", "HB", "HE", "HH", "MV", "NI", "NW", "RP", "SH", "SL", "SN", "ST", "TH"]
@@ -127,12 +137,15 @@ def _weather(model: str, n_clusters: int, field: str) -> dict:
             for issue, part in frame.groupby("issue_time")}
 
 
-def _pick_run(model: str, n_clusters: int, info_time: pd.Timestamp, stamps: pd.DatetimeIndex):
-    """Newest run available at ``info_time`` whose horizon covers ``stamps``."""
+def _pick_run(model: str, n_clusters: int, info_time: pd.Timestamp, stamps: pd.DatetimeIndex,
+              hours: tuple[int, ...] | None = None):
+    """Newest run available at ``info_time`` whose horizon covers ``stamps``
+    (optionally only runs with issue hour in ``hours``)."""
     runs = _weather(model, n_clusters, "u10")
     lag = WEATHER_LAG[model]
     hour_start, hour_end = stamps[0].floor("h"), stamps[-1].floor("h")
-    for issue in sorted((r for r in runs if r + lag <= info_time), reverse=True)[:3]:
+    usable = (r for r in runs if r + lag <= info_time and (hours is None or r.hour in hours))
+    for issue in sorted(usable, reverse=True)[:3]:
         index = runs[issue].index
         if index.min() <= hour_start and index.max() >= hour_end:
             return issue
@@ -154,6 +167,53 @@ def _weather_block(model: str, n_clusters: int, issue, stamps: pd.DatetimeIndex)
         for c in clusters:
             out[f"{short}_{c}"] = values[c].to_numpy()
     return pd.DataFrame(out, index=stamps)
+
+
+HUB_FIELDS = {"icon_om": ("u120", "v120"), "ecmwf": ("u100", "v100")}
+
+
+def _hub_block(model: str, n_clusters: int, issue, stamps: pd.DatetimeIndex) -> pd.DataFrame:
+    """Hub-height wind speed per cluster on the 15-min ``stamps`` (NaN if the run lacks it)."""
+    clusters = cluster_columns(n_clusters)
+    u_name, v_name = HUB_FIELDS[model]
+    u_runs, v_runs = _weather(model, n_clusters, u_name), _weather(model, n_clusters, v_name)
+    if issue is None or issue not in u_runs or issue not in v_runs:
+        return pd.DataFrame(np.nan, index=stamps, columns=[f"hub_{c}" for c in clusters])
+    hourly = pd.date_range(stamps[0].floor("h"), stamps[-1].floor("h") + pd.Timedelta(hours=1), freq="h")
+    speed = np.sqrt(u_runs[issue].reindex(hourly)[clusters] ** 2 + v_runs[issue].reindex(hourly)[clusters] ** 2)
+    speed = speed.reindex(hourly.union(stamps)).interpolate(method="time", limit_area="inside").reindex(stamps)
+    return speed.set_axis([f"hub_{c}" for c in clusters], axis=1)
+
+
+BALANCING_COLUMNS = {("FCR", "negpos"): "bal_fcr", ("aFRR", "pos"): "bal_afrr_pos",
+                     ("aFRR", "neg"): "bal_afrr_neg", ("mFRR", "pos"): "bal_mfrr_pos",
+                     ("mFRR", "neg"): "bal_mfrr_neg"}
+
+
+@lru_cache(maxsize=None)
+def _balancing() -> pd.DataFrame:
+    """Capacity prices [EUR/MW/h] indexed by (local delivery date, local block start hour)."""
+    frame = read_parquet(balancing.CAPACITY_PATH)
+    if frame is None or frame.empty:
+        return pd.DataFrame(columns=list(BALANCING_COLUMNS.values()))
+    frame = frame.assign(name=[BALANCING_COLUMNS.get((t, d)) for t, d in zip(frame["product_type"], frame["direction"])])
+    frame = frame.dropna(subset=["name"])
+    local = frame["block_start"].dt.tz_convert(TIMEZONE)
+    frame = frame.assign(day=pd.to_datetime(frame["date"]).dt.normalize(), block=local.dt.hour // 4 * 4)
+    return frame.pivot_table(index=["day", "block"], columns="name", values="price_avg", aggfunc="mean")
+
+
+@lru_cache(maxsize=None)
+def _exaa_matrix() -> pd.DataFrame:
+    """EXAA 10:15 auction, DE grey power, 15-min prices: day x 96 MTU."""
+    frame = read_parquet(exaa.PATH)
+    if frame is None or frame.empty:
+        return pd.DataFrame(columns=range(MTUS))
+    frame = frame[(frame["auction"] == "grey") & (frame["market"] == "DE") & (frame["resolution"] == "15min")]
+    return daily_matrix(frame.set_index("timestamp")["price"].sort_index())
+
+
+EXAA_CUTOFFS = {"D-1_1200"}          # EXAA results (~10:20 D-1) only used at the last cut-off
 
 
 def _add_weather_aggregates(block: pd.DataFrame, n_clusters: int, prefix: str) -> pd.DataFrame:
@@ -187,8 +247,14 @@ def calendar_features(days: pd.DatetimeIndex) -> pd.DataFrame:
 # --------------------------------------------------------------------------
 # main entry
 # --------------------------------------------------------------------------
-def build(cutoff: Cutoff, n_clusters: int, start, end) -> FeatureSet:
-    """Feature table for delivery days ``start`` .. ``end`` (inclusive, local dates)."""
+def build(cutoff: Cutoff, n_clusters: int, start, end, weather: str = "newest") -> FeatureSet:
+    """Feature table for delivery days ``start`` .. ``end`` (inclusive, local dates).
+
+    ``weather="newest"``: newest ICON-D2 run available at the cut-off (updates
+    every 3 h: 03Z for 07-09:00, 06Z for 10-12:00).  ``weather="fixed00"``:
+    always the 00Z ICON-D2 run of D-1 (one fixed daily run, as Eiser et al.).
+    D-2 / D-3 use ECMWF 00Z in both modes."""
+    assert weather in ("newest", "fixed00")
     days = pd.date_range(pd.Timestamp(start), pd.Timestamp(end), freq="D")
     k = cutoff.days_ahead
     prices, pmat = _prices(), _price_matrix()
@@ -213,11 +279,21 @@ def build(cutoff: Cutoff, n_clusters: int, start, end) -> FeatureSet:
         primary = ecmwf.copy()
         record["icon_issue"] = None
         if cutoff.uses_icon:
-            icon_issue = _pick_run("icon_om", n_clusters, info, stamps)
+            icon_issue = _pick_run("icon_om", n_clusters, info, stamps,
+                                   hours=(0,) if weather == "fixed00" else None)
             record["icon_issue"] = icon_issue
             if icon_issue is not None:
                 primary = _weather_block("icon_om", n_clusters, icon_issue, stamps).combine_first(ecmwf)
         block = _add_weather_aggregates(primary, n_clusters, "")
+        # hub height: ICON 120 m (newest-run mode, D-1) else ECMWF 100 m
+        if cutoff.uses_icon and weather == "newest" and record["icon_issue"] is not None:
+            hub = _hub_block("icon_om", n_clusters, record["icon_issue"], stamps)
+            hub = hub.combine_first(_hub_block("ecmwf", n_clusters, ec_issue, stamps).set_axis(hub.columns, axis=1))
+            record["hub_source"] = "icon_120m"
+        else:
+            hub = _hub_block("ecmwf", n_clusters, ec_issue, stamps)
+            record["hub_source"] = "ecmwf_100m"
+        block = block.join(hub)
         if cutoff.uses_icon:       # ECMWF area means as a second opinion
             ec_agg = _add_weather_aggregates(ecmwf.copy(), n_clusters, "ec_")
             block = block.join(ec_agg[["ec_ws_mean", "ec_ws3_mean", "ec_rad_mean"]])
@@ -251,6 +327,22 @@ def build(cutoff: Cutoff, n_clusters: int, start, end) -> FeatureSet:
         for short, matrix in _generation_matrices().items():   # targets, never features
             block[short] = matrix.loc[day].to_numpy()[mtu] if day in matrix.index else np.nan
         block["load_daily_mean"] = np.nanmean(load)
+
+        # control reserve capacity prices of the cut-off day (published on D-k-1)
+        bal = _balancing()
+        record["balancing_day"] = last_known
+        local_hours = stamps.tz_convert(TIMEZONE).hour
+        for name in BALANCING_COLUMNS.values():
+            values = [bal[name].get((last_known, h // 4 * 4), np.nan) if name in bal else np.nan
+                      for h in local_hours]
+            block[name] = values
+        # EXAA 10:15 auction of D (only at the last cut-off)
+        record["exaa_used"] = False
+        if cutoff.name in EXAA_CUTOFFS and day in _exaa_matrix().index:
+            block["p_exaa"] = _exaa_matrix().loc[day].to_numpy()[mtu]
+            record["exaa_used"] = bool(np.isfinite(block["p_exaa"]).any())
+        else:
+            block["p_exaa"] = np.nan
 
         fuel_day = cutoff.at(day).tz_localize(None).normalize() - pd.Timedelta(days=1)
         record["fuel_date"] = fuel_day
@@ -301,5 +393,11 @@ def check_no_lookahead(features: FeatureSet, cutoff: Cutoff) -> None:
     assert (meta["fuel_date"] < cutoff_day).all(), f"{cutoff.name}: same-day fuel close used"
     if not cutoff.has_load_forecast:
         assert (meta["load_source"] != "forecast_D").all(), f"{cutoff.name}: load forecast before publication"
+    if "balancing_day" in meta:   # capacity results of day X are published on X-1
+        assert (meta["balancing_day"] <= cutoff_day).all(), f"{cutoff.name}: balancing results of D used"
+    if cutoff.name not in EXAA_CUTOFFS:
+        assert not meta["exaa_used"].any(), f"{cutoff.name}: EXAA used before 12:00 cut-off"
+    if not cutoff.uses_icon:
+        assert (meta["hub_source"] == "ecmwf_100m").all()
     p_week = features.days.index - pd.Timedelta(days=7)
     assert (p_week <= cutoff_day.reindex(features.days.index)).all()

@@ -49,7 +49,7 @@ class _MtuLasso:
         X = X.fillna(self.fill).fillna(0.0)
         self.price_cols = [c for c in X.columns if c.startswith("p_")]
         self.params = {}
-        Z = pd.DataFrame(index=X.index)
+        Z = {}
         for c in X.columns:
             values = X[c].to_numpy(dtype=float)
             if c in self.price_cols:
@@ -60,6 +60,7 @@ class _MtuLasso:
                 scale = scale if scale > 1e-9 else 1.0
                 Z[c] = (values - center) / scale
             self.params[c] = (center, scale)
+        Z = pd.DataFrame(Z, index=X.index)
         # inputs outside the training range are clipped: no linear extrapolation
         self.lo, self.hi = Z.min().to_numpy(), Z.max().to_numpy()
         self.y_center, self.y_scale = _robust(y)
