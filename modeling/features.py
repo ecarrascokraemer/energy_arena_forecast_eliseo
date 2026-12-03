@@ -44,7 +44,7 @@ import holidays
 import numpy as np
 import pandas as pd
 
-from data_pipeline import backup_sources, balancing, commodities, entsoe_data, exaa, openmeteo_runs
+from data_pipeline import backup_sources, balancing, commodities, entsoe_data, exaa, openmeteo_prevday, openmeteo_runs
 from data_pipeline.clusters import cluster_columns
 from data_pipeline.config import TIMEZONE
 from data_pipeline.store import read_parquet
@@ -169,6 +169,33 @@ def _weather_block(model: str, n_clusters: int, issue, stamps: pd.DatetimeIndex)
     return pd.DataFrame(out, index=stamps)
 
 
+@lru_cache(maxsize=None)
+def _proxy(n_clusters: int, field: str) -> pd.DataFrame | None:
+    frame = read_parquet(openmeteo_prevday.directory(n_clusters) / f"{field}.parquet")
+    return None if frame is None or frame.empty else frame.set_index("timestamp").sort_index()
+
+
+def _proxy_block(n_clusters: int, stamps: pd.DatetimeIndex) -> pd.DataFrame | None:
+    """ICON-D2 ``previous_day1`` series (training-history proxy, see
+    ``data_pipeline.openmeteo_prevday``) on the 15-min ``stamps``."""
+    clusters = cluster_columns(n_clusters)
+    hourly = pd.date_range(stamps[0].floor("h"), stamps[-1].floor("h") + pd.Timedelta(hours=1), freq="h")
+    frames = {f: _proxy(n_clusters, f) for f in ("u10", "v10", "ASWDIR_S", "ASWDIFD_S")}
+    if any(f is None for f in frames.values()):
+        return None
+    get = lambda f: frames[f].reindex(hourly)[clusters]  # noqa: E731
+    if get("u10").iloc[:-1].isna().any().any():
+        return None
+    speed = np.sqrt(get("u10") ** 2 + get("v10") ** 2)
+    speed = speed.reindex(hourly.union(stamps)).interpolate(method="time", limit_area="inside").reindex(stamps)
+    out = {f"ws_{c}": speed[c].to_numpy() for c in clusters}
+    for field, short in (("ASWDIR_S", "dir"), ("ASWDIFD_S", "dif")):
+        values = get(field).reindex(stamps, method="ffill")
+        for c in clusters:
+            out[f"{short}_{c}"] = values[c].to_numpy()
+    return pd.DataFrame(out, index=stamps)
+
+
 HUB_FIELDS = {"icon_om": ("u120", "v120"), "ecmwf": ("u100", "v100")}
 
 
@@ -247,13 +274,19 @@ def calendar_features(days: pd.DatetimeIndex) -> pd.DataFrame:
 # --------------------------------------------------------------------------
 # main entry
 # --------------------------------------------------------------------------
-def build(cutoff: Cutoff, n_clusters: int, start, end, weather: str = "newest") -> FeatureSet:
+def build(cutoff: Cutoff, n_clusters: int, start, end, weather: str = "newest",
+          icon_proxy: bool = False) -> FeatureSet:
     """Feature table for delivery days ``start`` .. ``end`` (inclusive, local dates).
 
     ``weather="newest"``: newest ICON-D2 run available at the cut-off (updates
     every 3 h: 03Z for 07-09:00, 06Z for 10-12:00).  ``weather="fixed00"``:
     always the 00Z ICON-D2 run of D-1 (one fixed daily run, as Eiser et al.).
-    D-2 / D-3 use ECMWF 00Z in both modes."""
+    D-2 / D-3 use ECMWF 00Z in both modes.
+
+    ``icon_proxy=True``: for D-1 days without any ICON-D2 single run (before
+    2026-04) use the ICON-D2 ``previous_day1`` series instead (training
+    history only; ``meta["icon_proxy"]`` marks these days - never use them as
+    test days: the stitched series contains runs up to D 21Z)."""
     assert weather in ("newest", "fixed00")
     days = pd.date_range(pd.Timestamp(start), pd.Timestamp(end), freq="D")
     k = cutoff.days_ahead
@@ -278,12 +311,16 @@ def build(cutoff: Cutoff, n_clusters: int, start, end, weather: str = "newest") 
             ecmwf = _weather_block("ecmwf", n_clusters, ec_issue, stamps)
         primary = ecmwf.copy()
         record["icon_issue"] = None
+        record["icon_proxy"] = False
         if cutoff.uses_icon:
             icon_issue = _pick_run("icon_om", n_clusters, info, stamps,
                                    hours=(0,) if weather == "fixed00" else None)
             record["icon_issue"] = icon_issue
             if icon_issue is not None:
                 primary = _weather_block("icon_om", n_clusters, icon_issue, stamps).combine_first(ecmwf)
+            elif icon_proxy and (proxy := _proxy_block(n_clusters, stamps)) is not None:
+                primary = proxy.combine_first(ecmwf)
+                record["icon_proxy"] = True
         block = _add_weather_aggregates(primary, n_clusters, "")
         # hub height: ICON 120 m (newest-run mode, D-1) else ECMWF 100 m
         if cutoff.uses_icon and weather == "newest" and record["icon_issue"] is not None:
@@ -299,6 +336,8 @@ def build(cutoff: Cutoff, n_clusters: int, start, end, weather: str = "newest") 
             block = block.join(ec_agg[["ec_ws_mean", "ec_ws3_mean", "ec_rad_mean"]])
         newest = record["icon_issue"] or ec_issue
         block["run_age_h"] = ((stamps - newest).total_seconds() / 3600) if newest is not None else np.nan
+        if record["icon_proxy"]:
+            block["run_age_h"] = 25.0          # previous_day1: ~24-27 h lead
 
         # ---- prices, load, fuel --------------------------------------------
         _, mtu = _local_day_mtu(stamps)
