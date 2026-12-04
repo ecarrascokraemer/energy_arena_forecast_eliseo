@@ -196,6 +196,18 @@ def _proxy_block(n_clusters: int, stamps: pd.DatetimeIndex) -> pd.DataFrame | No
     return pd.DataFrame(out, index=stamps)
 
 
+def _proxy_hub(n_clusters: int, stamps: pd.DatetimeIndex) -> pd.DataFrame | None:
+    """ICON-D2 ``previous_day1`` 120 m wind speed (training-history proxy only)."""
+    clusters = cluster_columns(n_clusters)
+    u, v = _proxy(n_clusters, "u120"), _proxy(n_clusters, "v120")
+    if u is None or v is None:
+        return None
+    hourly = pd.date_range(stamps[0].floor("h"), stamps[-1].floor("h") + pd.Timedelta(hours=1), freq="h")
+    speed = np.sqrt(u.reindex(hourly)[clusters] ** 2 + v.reindex(hourly)[clusters] ** 2)
+    speed = speed.reindex(hourly.union(stamps)).interpolate(method="time", limit_area="inside").reindex(stamps)
+    return speed.set_axis([f"hub_{c}" for c in clusters], axis=1)
+
+
 HUB_FIELDS = {"icon_om": ("u120", "v120"), "ecmwf": ("u100", "v100")}
 
 
@@ -327,6 +339,9 @@ def build(cutoff: Cutoff, n_clusters: int, start, end, weather: str = "newest",
             hub = _hub_block("icon_om", n_clusters, record["icon_issue"], stamps)
             hub = hub.combine_first(_hub_block("ecmwf", n_clusters, ec_issue, stamps).set_axis(hub.columns, axis=1))
             record["hub_source"] = "icon_120m"
+        elif record["icon_proxy"] and (hub := _proxy_hub(n_clusters, stamps)) is not None:
+            hub = hub.combine_first(_hub_block("ecmwf", n_clusters, ec_issue, stamps).set_axis(hub.columns, axis=1))
+            record["hub_source"] = "icon_120m_proxy"
         else:
             hub = _hub_block("ecmwf", n_clusters, ec_issue, stamps)
             record["hub_source"] = "ecmwf_100m"

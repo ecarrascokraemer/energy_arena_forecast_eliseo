@@ -70,10 +70,16 @@ class SarimaxEN(LinearEiser):
         self.half_life = half_life
         self.arma = arma
 
-    def fit(self, rows, days):
+    def _weights(self, rows) -> np.ndarray:
         last = rows.loc[rows["y"].notna(), "day"].max()
-        age = (last - rows["day"]).dt.days.to_numpy()
-        rows = rows.assign(_w=0.5 ** (age / self.half_life))
+        return 0.5 ** ((last - rows["day"]).dt.days.to_numpy() / self.half_life)
+
+    def _arma_days(self, resid: pd.DataFrame) -> pd.DataFrame:
+        return resid
+
+    def fit(self, rows, days):
+        self._prepare(rows)
+        rows = rows.assign(_w=self._weights(rows))
 
         def one(m):
             part = rows[rows["mtu"] == m]
@@ -85,7 +91,7 @@ class SarimaxEN(LinearEiser):
 
         out = Parallel(n_jobs=-1)(delayed(one)(m) for m in sorted(rows["mtu"].unique()))
         self.models = {m: model for m, model, _ in out}
-        resid = pd.DataFrame({m: r for m, _, r in out}).sort_index()
+        resid = self._arma_days(pd.DataFrame({m: r for m, _, r in out}).sort_index())
         full = pd.date_range(resid.index.min(), resid.index.max(), freq="D")
         resid = resid.reindex(full).interpolate(limit_direction="both").fillna(0.0)
         self.last_day = resid.index[-1]
