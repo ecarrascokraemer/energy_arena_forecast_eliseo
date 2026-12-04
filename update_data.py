@@ -34,7 +34,7 @@ from data_pipeline import backup_sources, balancing, commodities, entsoe_data, e
 from data_pipeline.config import DATA_ROOT, icon_dir, mosmix_dir
 
 ENTSOE_KINDS = ("load", "prices", "res_forecast", "generation", "load_actual")
-ALL_SOURCES = ("exaa", "icon", "icon_om", "ecmwf", "icon_om_hub", "ecmwf_hub", "icon_prevday", "mosmix", *ENTSOE_KINDS, "energy_charts", "smard", "balancing", "commodities")
+ALL_SOURCES = ("exaa", "exaa_history", "icon", "icon_om", "ecmwf", "icon_om_hub", "ecmwf_hub", "icon_prevday", "mosmix", *ENTSOE_KINDS, "energy_charts", "smard", "balancing", "commodities")
 OPENMETEO_PRIORITY = ("icon_om", "ecmwf", "icon_om_hub", "ecmwf_hub")   # one backlog queue
 
 
@@ -157,6 +157,9 @@ def main(argv: list[str] | None = None) -> int:
     # 1) time-critical live data first
     if "exaa" in sources:
         ok &= _run("EXAA 10:15 auction (exaa.at, newest 2 delivery days)", exaa.update, time_limit=5 * 60)[0]
+    if "exaa_history" in sources:
+        start = pd.Timestamp(args.start) if args.start else (exaa.HISTORY_START if args.backfill else None)
+        ok &= _run("EXAA 10:15 history (ENTSO-E sequence 2)", exaa.update_history, start)[0]
     if "icon" in sources:
         ok &= _run("ICON-D2 DWD grid (00/03/06/09Z)", icon_d2.update)[0]
     if "mosmix" in sources:

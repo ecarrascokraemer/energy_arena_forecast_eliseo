@@ -38,7 +38,7 @@ from data_pipeline.store import read_parquet, upsert
 
 URL = "https://previous-runs-api.open-meteo.com/v1/forecast"
 FOLDER = WEATHER_DIR / "icon_d2_prevday1"
-HISTORY_START = date(2025, 10, 1)
+HISTORY_START = date(2024, 10, 1)
 SPEED_DIR = {"10m": ("u10", "v10"), "120m": ("u120", "v120")}
 RADIATION = {"direct_radiation": "ASWDIR_S", "diffuse_radiation": "ASWDIFD_S"}
 CHUNK_DAYS = 14          # Open-Meteo counts one call per location and 2 weeks
