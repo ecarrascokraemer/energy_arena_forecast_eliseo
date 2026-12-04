@@ -41,8 +41,12 @@ def row_columns(rows: pd.DataFrame) -> list[str]:
 # LEAR
 # --------------------------------------------------------------------------
 class _MtuLasso:
-    def fit(self, X: pd.DataFrame, y: np.ndarray):
+    def _estimator(self):
         from sklearn.linear_model import LassoCV
+
+        return LassoCV(cv=5, n_alphas=40, tol=1e-3, max_iter=10_000, n_jobs=1)
+
+    def fit(self, X: pd.DataFrame, y: np.ndarray, weight: np.ndarray | None = None):
 
         self.columns = X.columns
         self.fill = X.median()
@@ -65,7 +69,7 @@ class _MtuLasso:
         self.lo, self.hi = Z.min().to_numpy(), Z.max().to_numpy()
         self.y_center, self.y_scale = _robust(y)
         target = np.arcsinh((y - self.y_center) / self.y_scale)
-        self.model = LassoCV(cv=5, n_alphas=40, tol=1e-3, max_iter=10_000, n_jobs=1).fit(Z.to_numpy(), target)
+        self.model = self._estimator().fit(Z.to_numpy(), target, sample_weight=weight)
         self.residuals = target - self.model.predict(Z.to_numpy())
         self.z_range = (target.min() - 0.5, target.max() + 0.5)
         return self

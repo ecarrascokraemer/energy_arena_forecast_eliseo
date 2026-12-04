@@ -20,6 +20,8 @@ wind are deliberately left out.
                   - thermal cost proxy gas cost x positive residual load
                   - price shape of D-k and D-7 (deviation from the daily mean)
                   - control reserve capacity prices of the cut-off day
+                  - EXAA 10:15 price (D-1 12:00 only): level, intraday shape,
+                    difference to the D-k price
 """
 
 from __future__ import annotations
@@ -33,6 +35,7 @@ PRICE = ("p_last", "p_last2", "p_week", "p_roll7_mean", "p_roll7_std",
          "p_last_mean", "p_last_min", "p_last_max", "p_last_std")
 FUEL = ("ttf", "eua", "gas_cost", "ttf_chg7")
 WEATHER_CLUSTER = ("ws_cluster_", "dir_cluster_", "dif_cluster_")
+EXAA = ("p_exaa",)        # NaN except at D-1 12:00 (modeling.features)
 WEATHER_MEANS = ("ws_mean", "rad_mean", "ec_ws_mean", "ec_rad_mean", "day_ws_mean", "day_rad_mean", "run_age_h")
 
 PARAMS_STAGE1 = dict(objective="regression", learning_rate=0.05, n_estimators=300, num_leaves=15,
@@ -49,7 +52,7 @@ def _select(rows: pd.DataFrame, prefixes) -> list[str]:
 
 def base_columns(rows: pd.DataFrame, with_cluster_weather: bool) -> list[str]:
     cols = ["mtu", "hour", "load", "load_daily_mean"]
-    cols += [c for c in PRICE + FUEL + WEATHER_MEANS if c in rows.columns]
+    cols += [c for c in PRICE + FUEL + WEATHER_MEANS + EXAA if c in rows.columns]
     cols += _select(rows, CALENDAR)
     if with_cluster_weather:
         cols += _select(rows, WEATHER_CLUSTER)
@@ -70,6 +73,10 @@ def engineered(rows: pd.DataFrame, stage1: pd.DataFrame) -> pd.DataFrame:
     out["thermal_cost"] = rows["gas_cost"] * res.clip(lower=0) / 1e4
     out["p_last_shape"] = rows["p_last"] - rows["p_last_mean"]
     out["p_week_shape"] = rows["p_week"] - rows["p_week"].groupby(day).transform("mean")
+    if "p_exaa" in rows.columns:            # EXAA shape and level shift vs. D-k
+        exaa = rows["p_exaa"]
+        out["p_exaa_shape"] = exaa - exaa.groupby(day).transform("mean")
+        out["p_exaa_vs_last"] = exaa - rows["p_last"]
     for c in _select(rows, ("bal_",)):
         out[c] = rows[c]
     return out
