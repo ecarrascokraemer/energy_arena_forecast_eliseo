@@ -5,6 +5,7 @@
 param([switch]$Live)
 
 Set-Location $PSScriptRoot
+$env:PYTHONUTF8 = "1"
 New-Item -ItemType Directory -Path (Join-Path $PSScriptRoot "logs") -Force | Out-Null
 
 Add-Type -Namespace Win32 -Name Power -MemberDefinition @"

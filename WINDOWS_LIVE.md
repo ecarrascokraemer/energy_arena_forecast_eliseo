@@ -1,59 +1,93 @@
 # Running the live pipeline on a Windows (virtual) machine
 
+All commands are for **PowerShell** (default terminal in VS Code on Windows).
 The data pipeline, both models and `live_runner.py` run on Windows 10/11 with
-Python 3.10-3.12 (64 bit).  Locks use `msvcrt` there, the per-source time
-limit of `update_data.py` (SIGALRM) is skipped (HTTP timeouts still apply).
+Python 3.10-3.12 (64 bit). Locks use `msvcrt`, the per-source time limit of
+`update_data.py` (SIGALRM) is skipped (HTTP timeouts still apply), the DWD
+ICON-D2 grid source (`icon`, needs cfgrib) is skipped automatically if cfgrib
+is missing - the live models use the Open-Meteo ICON runs.
 
-**Only one machine may run the daemon with `--live`.**  Mac and Windows VM
-would otherwise both submit to the same accounts (the last upload wins), and
-both would spend the shared Open-Meteo / ENTSO-E quotas.
+**Only one machine may run the daemon with `-Live` / `--live`.** Mac and VM
+would otherwise both submit to the same accounts and share the Open-Meteo /
+ENTSO-E quotas.
 
-## 1. Setup
+## 1. Tools (once)
 
 ```powershell
-git clone <repo> ; cd energy-arena-participate ; git checkout data-pipeline
-py -3.10 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements-live.txt
-copy <your .env> .env        # ARENA_API_KEY, ARENA_API_KEY_2, ENTSOE_API_KEY (never commit)
+winget install -e --id Git.Git
+winget install -e --id Python.Python.3.12
 ```
+Close and reopen VS Code afterwards (PATH).
 
-`requirements-live.txt` leaves out `cfgrib` / `eccodes` (DWD GRIB download,
-hard to install on Windows, not used by the live models) and `torch`.
+## 2. Clone and install
 
-## 2. Data store
+```powershell
+cd $HOME
+git clone https://github.com/ecarrascokraemer/energy_arena_forecast_eliseo.git
+cd energy_arena_forecast_eliseo
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install --upgrade pip
+.venv\Scripts\python.exe -m pip install -r requirements-live.txt
+```
 
 `data/` is in the repo (snapshot of the last commit), so cloning is enough.
-If it is missing or old, either copy the whole `data\` folder from the Mac
-(fast - ~ the last 14 months of weather runs are needed for the
-LightGBM training window and cannot all be re-downloaded in one day because of
-the Open-Meteo limit), or rebuild:
+
+## 3. `.env` (never commit)
+
+Create `.env` in the repo folder (VS Code: New File) with the same content as
+on the Mac: `ARENA_API_KEY` (account A, LightGBM), `ARENA_API_KEY_2`
+(account B, EiserPlus), `ENTSOE_API_KEY`, `ARENA_API_BASE_URL`,
+`BASELINE_DATA_SOURCE`.
+
+## 4. Test (dry run, nothing is sent)
 
 ```powershell
-.venv\Scripts\python.exe update_data.py --backfill --sources exaa_history,load,prices,generation,load_actual,energy_charts,smard,balancing,commodities,icon_prevday
-.venv\Scripts\python.exe update_data.py --sources icon_om,ecmwf,icon_om_hub,ecmwf_hub --history-chunk 400   # repeat on following days
+$env:PYTHONUTF8 = "1"
 .venv\Scripts\python.exe update_data.py --status
-```
-
-## 3. Test (dry run, nothing is sent)
-
-```powershell
+.venv\Scripts\python.exe update_data.py --exclude icon --history-chunk 0
 .venv\Scripts\python.exe live_runner.py plan
 .venv\Scripts\python.exe live_runner.py job --slot "2026-12-04 12:00" --replay
 ```
+The replay must end with payloads for accounts A and B (files under
+`data\live\payloads\`); delete that folder afterwards.
 
-## 4. Scheduled tasks
+## 5. Scheduled tasks
+
+Open an **administrator** PowerShell (Start menu -> right-click PowerShell ->
+"Run as administrator"), then:
 
 ```powershell
-# data store every 3 h (backlog / DWD); the live runner updates itself before each slot
-schtasks /Create /TN "EnergyArena Update Data" /SC HOURLY /MO 3 /ST 02:50 ^
-  /TR "powershell -NoProfile -ExecutionPolicy Bypass -File %CD%\run_update_data.ps1"
-# daemon at log on (DRY RUN); for live add  -Live  at the end of /TR
-schtasks /Create /TN "EnergyArena Live Runner" /SC ONLOGON ^
-  /TR "powershell -NoProfile -ExecutionPolicy Bypass -File %CD%\run_live_runner.ps1"
+cd $HOME\energy_arena_forecast_eliseo
+powershell -ExecutionPolicy Bypass -File install_windows_tasks.ps1          # DRY RUN
 ```
 
-In the task properties: "Run whether user is logged on or not", "Do not stop
-the task if it runs longer than ...", "Restart on failure every 5 min".
-Power plan: sleep = never, and the VM host must keep the VM running
-(no auto-suspend).  Time zone of the VM does not matter (all times are
-computed in Europe/Berlin), but the clock must be NTP-synchronised.
+This registers "EnergyArena Update Data" (8x per day) and "EnergyArena Live
+Runner" (at system start, started immediately), both running without an open
+login session, restart on failure, and disables sleep on AC power.
+
+Check: `Get-Content logs\live_*.log -Tail 20` and `data\live\heartbeat.txt`
+(updated every 30 s).
+
+**Go live** (after the dry run looked fine and the Mac is not live):
+```powershell
+powershell -ExecutionPolicy Bypass -File install_windows_tasks.ps1 -Live
+```
+
+Back to dry run: run the installer again without `-Live`.
+Remove: `Unregister-ScheduledTask -TaskName "EnergyArena*" -Confirm:$false`.
+
+## 6. VM host
+
+The VM must keep running (no auto-suspend / auto-shutdown at the host), the
+clock must be NTP-synchronised (`w32tm /query /status`). The time zone of the
+VM does not matter (all times are computed in Europe/Berlin). Closing the
+remote desktop window or signing out is fine (tasks run without login).
+
+## 7. Updates from git
+
+```powershell
+git pull
+```
+`data/` and `logs/` change all the time on the VM: commit them only now and
+then (`git add data logs ; git commit -m "data snapshot" ; git push`), never
+`.env`.

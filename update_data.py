@@ -121,6 +121,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--sources", default=",".join(ALL_SOURCES),
                         help=f"comma list out of {','.join(ALL_SOURCES)}")
+    parser.add_argument("--exclude", default="",
+                        help="comma list of sources to skip (e.g. icon on Windows without cfgrib)")
     parser.add_argument("--backfill", action="store_true",
                         help="full history: Open-Meteo until the API limit, ENTSO-E from 2023, Yahoo max")
     parser.add_argument("--history-chunk", type=int, default=45,
@@ -141,7 +143,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     sources = [s.strip() for s in args.sources.split(",") if s.strip()]
-    unknown = set(sources) - set(ALL_SOURCES)
+    excluded = {s.strip() for s in args.exclude.split(",") if s.strip()}
+    sources = [s for s in sources if s not in excluded]
+    unknown = (set(sources) | excluded) - set(ALL_SOURCES)
     if unknown:
         parser.error(f"unknown sources: {sorted(unknown)}")
 

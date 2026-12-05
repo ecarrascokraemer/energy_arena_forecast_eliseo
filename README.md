@@ -179,7 +179,7 @@ python live_runner.py daemon            # Dauerbetrieb, DRY RUN
 python live_runner.py daemon --live     # scharf: gibt ab
 ```
 
-- macOS: `scheduling/*.plist` (launchd) · Windows-VM: [WINDOWS_LIVE.md](WINDOWS_LIVE.md)
+- macOS: `scheduling/*.plist` (launchd) · Windows-VM: `install_windows_tasks.ps1`, Anleitung [WINDOWS_LIVE.md](WINDOWS_LIVE.md)
 - **Nur eine Maschine darf `--live` laufen.**
 - `.env` (nicht im Repo): `ARENA_API_KEY` (Account A), `ARENA_API_KEY_2` (Account B), `ENTSOE_API_KEY`.
 
