@@ -63,6 +63,7 @@ def fit_arma11(u: np.ndarray, weight: np.ndarray) -> tuple[float, float]:
 
 class SarimaxEN(LinearEiser):
     name = "sarimax_en"
+    mtu_model = _MtuElasticNet
 
     def __init__(self, groups=("fuel", "balancing", "exaa", "interactions"), half_life: float = 21.0,
                  arma: bool = True):
@@ -85,7 +86,7 @@ class SarimaxEN(LinearEiser):
             part = rows[rows["mtu"] == m]
             ok = part["y"].notna().to_numpy()
             X = self._matrix(rows, days, m)[ok]
-            model = _MtuElasticNet().fit(X, part["y"].to_numpy()[ok], weight=part["_w"].to_numpy()[ok])
+            model = self.mtu_model().fit(X, part["y"].to_numpy()[ok], weight=part["_w"].to_numpy()[ok])
             resid = pd.Series(model.residuals, index=part["day"].to_numpy()[ok])
             return m, model, resid.groupby(level=0).mean()      # DST day: an MTU can occur twice
 

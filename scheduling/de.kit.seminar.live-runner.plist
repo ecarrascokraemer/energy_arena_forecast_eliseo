@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Continuous Energy Arena operation (live_runner.py daemon).
+  DRY RUN as shipped: nothing is submitted.  To go live, add
+      <string>--live</string>
+  after <string>daemon</string>, then reload:
+      launchctl unload ~/Library/LaunchAgents/de.kit.seminar.live-runner.plist
+      cp scheduling/de.kit.seminar.live-runner.plist ~/Library/LaunchAgents/
+      launchctl load ~/Library/LaunchAgents/de.kit.seminar.live-runner.plist
+  caffeinate -i -s keeps the Mac from idle / system sleep while the daemon runs
+  (on battery or with the lid closed macOS may still sleep).
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>de.kit.seminar.live-runner</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/caffeinate</string>
+    <string>-i</string>
+    <string>-s</string>
+    <string>/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/bin/python</string>
+    <string>-W</string>
+    <string>ignore</string>
+    <string>-u</string>
+    <string>/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/live_runner.py</string>
+    <string>daemon</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/logs/launchd_live_runner.out</string>
+  <key>StandardErrorPath</key><string>/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/logs/launchd_live_runner.err</string>
+</dict>
+</plist>
