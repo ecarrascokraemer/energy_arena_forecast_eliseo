@@ -80,13 +80,13 @@ class ModelSpec:
 
 
 MODELS = {
-    "ecmwf": ModelSpec("ecmwf_ifs", "ecmwf_ifs", 102, date(2024, 10, 1), (0,), 6.5,
+    "ecmwf": ModelSpec("ecmwf_ifs", "ecmwf_ifs", 102, date(2025, 10, 1), (0,), 6.5,
                        hourly=tuple({**HOURLY, **HUB_ECMWF}.items())),
     "icon_om": ModelSpec("icon_d2", "icon_d2_openmeteo", 48, date(2026, 4, 1), (0, 3, 6, 9), 2.5,
                          hourly=tuple({**HOURLY, **HUB_ICON}.items())),
     # hub-height wind for runs stored before these fields existed (same folders);
     # ICON only for the 03Z/06Z runs that the D-1 cut-offs actually use
-    "ecmwf_hub": ModelSpec("ecmwf_ifs", "ecmwf_ifs", 102, date(2024, 10, 1), (0,), 6.5,
+    "ecmwf_hub": ModelSpec("ecmwf_ifs", "ecmwf_ifs", 102, date(2025, 10, 1), (0,), 6.5,
                            hourly=tuple(HUB_ECMWF.items()), key_field="u100"),
     "icon_om_hub": ModelSpec("icon_d2", "icon_d2_openmeteo", 48, date(2026, 4, 1), (3, 6), 2.5,
                              hourly=tuple(HUB_ICON.items()), key_field="u120"),

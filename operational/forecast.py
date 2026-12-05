@@ -4,7 +4,7 @@ Models
     lgb_long    two-stage LightGBM with engineered features (``modeling.gbm``),
                 expanding window from 2025-10-01 (ICON proxy only in training days)
     eiser_plus  extended Eiser LEAR + recency weights, price level, hub wind^3
-                (``modeling.eiser_plus``), 56-day window
+                (``modeling.eiser_plus``), 90-day window, recency-weighted
 
 Inputs are built by ``modeling.features`` as of the cut-off (minus 15 min):
 newest ICON-D2 / ECMWF run published by then, load forecast only from D-1
@@ -35,7 +35,7 @@ from modeling import features
 from modeling.cutoffs import Cutoff
 
 TRAIN_START = pd.Timestamp("2025-10-01")
-EISER_WINDOW = 56
+EISER_WINDOW = 90
 PRICE_FLOOR, PRICE_CAP = -500.0, 4000.0          # SDAC harmonised price limits
 DAY_FILL = ("ttf", "eua", "gas_cost", "ttf_chg7")
 MTU_FILL_PREFIX = ("bal_",)

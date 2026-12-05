@@ -21,7 +21,6 @@ Nothing here submits anything to the Energy Arena.
 from __future__ import annotations
 
 import argparse
-import fcntl
 import signal
 import sys
 import traceback
@@ -30,9 +29,11 @@ from pathlib import Path
 
 import pandas as pd
 
+from data_pipeline.locks import hold_nonblocking
 from data_pipeline import backup_sources, balancing, commodities, entsoe_data, exaa, icon_d2, mosmix, openmeteo_prevday, openmeteo_runs
 from data_pipeline.config import DATA_ROOT, icon_dir, mosmix_dir
 
+HAS_ALARM = hasattr(signal, "SIGALRM")
 ENTSOE_KINDS = ("load", "prices", "res_forecast", "generation", "load_actual")
 ALL_SOURCES = ("exaa", "exaa_history", "icon", "icon_om", "ecmwf", "icon_om_hub", "ecmwf_hub", "icon_prevday", "mosmix", *ENTSOE_KINDS, "energy_charts", "smard", "balancing", "commodities")
 OPENMETEO_PRIORITY = ("icon_om", "ecmwf", "icon_om_hub", "ecmwf_hub")   # one backlog queue
@@ -53,8 +54,9 @@ def _run(name: str, func, *args, time_limit: int | None = SOURCE_TIME_LIMIT, **k
     """Run one source; a hanging download is aborted after ``time_limit`` so the
     lock is released and the next scheduled call can run."""
     print(f"\n=== {name} ===", flush=True)
-    signal.signal(signal.SIGALRM, _alarm)
-    signal.alarm(time_limit or 0)
+    if HAS_ALARM:     # Windows has no SIGALRM: rely on the HTTP timeouts there
+        signal.signal(signal.SIGALRM, _alarm)
+        signal.alarm(time_limit or 0)
     try:
         result = func(*args, **kwargs)
         if isinstance(result, list):
@@ -64,7 +66,8 @@ def _run(name: str, func, *args, time_limit: int | None = SOURCE_TIME_LIMIT, **k
         traceback.print_exc()
         return False, None
     finally:
-        signal.alarm(0)
+        if HAS_ALARM:
+            signal.alarm(0)
 
 
 def status() -> None:
@@ -145,10 +148,8 @@ def main(argv: list[str] | None = None) -> int:
     DATA_ROOT.mkdir(parents=True, exist_ok=True)
     # an EXAA-only call (scheduled shortly after the 10:15 auction) must not be
     # blocked by a long full run; exaa.update() serialises its own writes
-    lock = open(DATA_ROOT / (".exaa_only.lock" if sources == ["exaa"] else ".update.lock"), "w")
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
+    lock = hold_nonblocking(DATA_ROOT / (".exaa_only.lock" if sources == ["exaa"] else ".update.lock"))
+    if lock is None:
         print("another update_data.py is still running - skipping this call")
         return 0
     print(f"update_data.py started {datetime.now():%Y-%m-%d %H:%M:%S}", flush=True)

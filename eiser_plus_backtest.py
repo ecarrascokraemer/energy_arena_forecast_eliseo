@@ -34,8 +34,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--test-start", default="2026-11-21")
     parser.add_argument("--test-end", default="2026-12-04")
+    parser.add_argument("--window", type=int, default=56)
+    parser.add_argument("--tag", default="")
     args = parser.parse_args()
     test_days = pd.date_range(args.test_start, args.test_end, freq="D")
+    WINDOW = args.window
     first = test_days[0] - pd.Timedelta(days=3 + WINDOW)
     preds, secs = [], []
     for cutoff in CUTOFFS:
@@ -59,7 +62,7 @@ def main() -> None:
                                              for m in ["naive_last", "eiser_ext", "eiser_plus"])
               + f"  ({time.time() - began:.0f} s)", flush=True)
     r = pd.concat(preds)
-    r.to_parquet(OUT / "eiser_plus_predictions.parquet")
+    r.to_parquet(OUT / f"eiser_plus{args.tag}_predictions.parquet")
     models = ["naive_last", "eiser_ext", "eiser_plus"]
     t = pd.DataFrame({m: r.groupby("cutoff", sort=False)[["y", m]].apply(lambda d, m=m: rmse(d[m] - d["y"]))
                       for m in models})

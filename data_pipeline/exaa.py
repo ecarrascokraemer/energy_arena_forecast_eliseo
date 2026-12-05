@@ -31,13 +31,13 @@ Blocks (base, peak, ...) -> ``data/market/exaa_blocks.parquet``.
 
 from __future__ import annotations
 
-import fcntl
 import time
 
 import pandas as pd
 import requests
 
 from data_pipeline.config import ENTSOE_AREA, MARKET_DIR, TIMEZONE, env_value
+from data_pipeline.locks import file_lock
 from data_pipeline.store import read_parquet, upsert, write_parquet
 
 URL = "https://www.exaa.at/data/trading-results"
@@ -111,8 +111,7 @@ def update() -> int:
     """Fetch every delivery day EXAA currently publishes (today and, after
     ~10:15, tomorrow) for all markets and auctions."""
     MARKET_DIR.mkdir(parents=True, exist_ok=True)
-    with open(MARKET_DIR / ".exaa.lock", "w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)          # full run and EXAA-only run may overlap
+    with file_lock(MARKET_DIR / ".exaa.lock"):     # full run and EXAA-only run may overlap
         return _update()
 
 
@@ -190,8 +189,7 @@ def update_history(start: pd.Timestamp | None = None) -> int:
     })
     frame["fetched_at"] = pd.to_datetime(frame["fetched_at"], utc=True)
     MARKET_DIR.mkdir(parents=True, exist_ok=True)
-    with open(MARKET_DIR / ".exaa.lock", "w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with file_lock(MARKET_DIR / ".exaa.lock"):
         existing = read_parquet(PATH)
         if existing is not None and not existing.empty:
             if "source" not in existing.columns:      # rows from before the history import

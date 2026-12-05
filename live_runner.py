@@ -3,15 +3,12 @@
 
 Account A (ARENA_API_KEY) gets the long-history two-stage LightGBM, account B
 (ARENA_API_KEY_2) the EiserPlus LEAR.  Slots (local time, see
-``operational.schedule``): 07:00-11:00 for D+1, 12:00 for D+1 / D+2 / D+3 /
-D+7.  Each job starts ``LEAD`` minutes early, updates the data, trains the
+``operational.schedule``): 07:00-11:00 for D+1, 12:00 for D+1 / D+2 / D+3.  Each job starts ``LEAD`` minutes early, updates the data, trains the
 models (as of the cut-off - 15 min), and uploads before the cut-off.
 
 Rules
 * D-1 12:00: final forecast = mean(model, EXAA 10:15 price); without EXAA the
   model alone (run on the 11:00 information set).
-* D-7 12:00: weekly naive (price profile of the same weekday one week before;
-  no weather forecast reaches that far).
 * stale inputs: newest available run / latest value (``operational.forecast``).
 * model fails or misses its deadline: keep the earlier submission of the day
   if there is one, otherwise upload the naive profile of D-k.
@@ -154,26 +151,22 @@ def run_target(slot, target, account, live: bool, fail: set, drop_exaa: bool, de
     day, cutoff, k = target.day, target.cutoff, target.cutoff.days_ahead
     meta = {"slot": slot.key, "cutoff": cutoff.name, "account": account.name, "model": account.model}
     try:
-        if k == 7:
-            pred, info = fc.naive(day, 7)
-            meta.update(info, source="naive_weekly")
+        model_cutoff, ex = cutoff, None
+        if cutoff.name == "D-1_1200":
+            ex = None if drop_exaa else fc.exaa(day)
+            if ex is None:
+                model_cutoff = Cutoff(1, 11)
+                log(f"  [{account.name}] EXAA for {day.date()} missing -> model alone (11:00 information set)")
+                notify(f"EXAA fehlt fuer {day.date()} - Modell ohne EXAA")
+        pred, info = compute(account.model, model_cutoff, day, deadline, account.model in fail)
+        meta.update(info)
+        if ex is not None:
+            pred = 0.5 * (pred + ex.reindex(pred.index))
+            meta.update(source="model+exaa", exaa_mean=round(float(ex.mean()), 2))
         else:
-            model_cutoff, ex = cutoff, None
-            if cutoff.name == "D-1_1200":
-                ex = None if drop_exaa else fc.exaa(day)
-                if ex is None:
-                    model_cutoff = Cutoff(1, 11)
-                    log(f"  [{account.name}] EXAA for {day.date()} missing -> model alone (11:00 information set)")
-                    notify(f"EXAA fehlt fuer {day.date()} - Modell ohne EXAA")
-            pred, info = compute(account.model, model_cutoff, day, deadline, account.model in fail)
-            meta.update(info)
-            if ex is not None:
-                pred = 0.5 * (pred + ex.reindex(pred.index))
-                meta.update(source="model+exaa", exaa_mean=round(float(ex.mean()), 2))
-            else:
-                meta.update(source="model")
-            if info.get("filled_with_latest"):
-                log(f"  [{account.name}] stale inputs replaced by latest value: {info['filled_with_latest']}")
+            meta.update(source="model")
+        if info.get("filled_with_latest"):
+            log(f"  [{account.name}] stale inputs replaced by latest value: {info['filled_with_latest']}")
         values = fc.finalize(pred, day)
     except Exception as exc:
         log(f"  [{account.name}] {day.date()} {cutoff.name}: forecast failed - {type(exc).__name__}: {exc}")
@@ -213,7 +206,7 @@ def run_job(slot, live: bool, update: bool = True, fail: set = frozenset(), drop
         deadline, update = now + pd.Timedelta(minutes=30), False
     if update and now < slot.model_deadline - pd.Timedelta(minutes=8):
         update_data(min(now + UPDATE_BUDGET, slot.model_deadline - pd.Timedelta(minutes=8)))
-    for target in slot.targets:                       # D-1 first, then D-2, D-3, D-7
+    for target in slot.targets:                       # D-1 first, then D-2, D-3
         for account in ACCOUNTS:
             try:
                 run_target(slot, target, account, live, fail, drop_exaa, deadline)

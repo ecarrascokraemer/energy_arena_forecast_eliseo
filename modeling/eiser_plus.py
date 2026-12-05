@@ -5,7 +5,8 @@ D-k / D-k-1 / D-7, 10 m wind and radiation per cluster, load, calendar) with
 
 * the extended-Eiser groups: TTF / EUA / gas cost, control reserve prices,
   EXAA (D-1 12:00), merit-order interactions (``modeling.linear`` "merit"),
-* **recency weights**: observation weight 0.5^(age / 21 days), 56-day window,
+* **recency weights**: observation weight 0.5^(age / 21 days), 90-day window
+  (operational; the weights keep the last weeks dominant),
 * **price level**: mean / min / max of D-k, 7-day moving average and std of
   the same MTU,
 * **hub-height wind^3** as additional variables: min(v_hub, 13 m/s)^3 per
@@ -31,7 +32,6 @@ GROUPS = ("fuel", "balancing", "exaa", "merit")
 class EiserPlus(SarimaxEN):
     name = "eiser_plus"
     mtu_model = _MtuLasso
-    window_days = 56
 
     def __init__(self, half_life: float = 21.0):
         super().__init__(groups=GROUPS, half_life=half_life, arma=False)

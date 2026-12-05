@@ -8,7 +8,8 @@ latest submission before each of 9 information cut-offs
 
 On every calendar day C this gives six slots (local time):
     07:00 .. 11:00   target C+1 (cut-offs D-1 07:00 .. 11:00)
-    12:00            targets C+1 (D-1 12:00), C+2 (D-2), C+3 (D-3), C+7 (D-7)
+    12:00            targets C+1 (D-1 12:00), C+2 (D-2), C+3 (D-3)
+(the D-7 12:00 information cut-off is not served - not required).
 
 A job for a slot starts ``LEAD`` before the slot (data update + feature build
 + training), model work must end ``MODEL_DEADLINE`` before the slot, and the
@@ -27,7 +28,7 @@ from modeling.cutoffs import Cutoff
 LEAD = {7: 30, 8: 30, 9: 30, 10: 30, 11: 30, 12: 45}          # minutes before the slot
 MODEL_DEADLINE = pd.Timedelta(minutes=7)
 SUBMIT_DEADLINE = pd.Timedelta(minutes=3)
-SLOT_TARGETS = {h: [1] for h in (7, 8, 9, 10, 11)} | {12: [1, 2, 3, 7]}
+SLOT_TARGETS = {h: [1] for h in (7, 8, 9, 10, 11)} | {12: [1, 2, 3]}
 
 
 @dataclass(frozen=True)

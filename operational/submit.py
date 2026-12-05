@@ -13,7 +13,6 @@ submission for the same day).
 
 from __future__ import annotations
 
-import fcntl
 import json
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -22,6 +21,7 @@ import pandas as pd
 
 from _starter_core import _load_local_env_values, submit
 from data_pipeline.config import DATA_ROOT, TIMEZONE
+from data_pipeline.locks import file_lock
 
 CHALLENGE_ID = "2"
 API_BASE_DEFAULT = "https://api.energy-arena.org"
@@ -58,8 +58,7 @@ def payload(day: pd.Timestamp, values: list[float]) -> dict:
 @contextmanager
 def _state():
     LIVE_DIR.mkdir(parents=True, exist_ok=True)
-    with open(LIVE_DIR / ".state.lock", "w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with file_lock(LIVE_DIR / ".state.lock"):
         state = json.loads(STATE.read_text()) if STATE.exists() else {}
         yield state
         tmp = STATE.with_suffix(".tmp")
