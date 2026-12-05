@@ -65,7 +65,7 @@ desktop with your own KIT account - the tasks run as that account, not as the
 admin account), then:
 
 ```powershell
-cd $HOME\energy_arena_forecast_eliseo
+cd C:\Users\<your-user>\energy_arena_forecast_eliseo   # NOT $HOME: in the admin window that is the admin account
 powershell -ExecutionPolicy Bypass -File install_windows_tasks.ps1          # DRY RUN
 ```
 
