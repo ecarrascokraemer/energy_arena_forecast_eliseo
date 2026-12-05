@@ -1,0 +1,2 @@
+cutoff,day,cutoff_time,train_days,icon_run,ecmwf_run,load,newest_price_day,fuel_close,generation_until
+D-1_1200,2026-11-29,2026-11-28 12:00:00+01:00,2026-09-30 .. 2026-11-28,2026-11-28 06:00:00+00:00,2026-11-28 00:00:00+00:00,forecast_D,2026-11-28,2026-11-27,2026-11-27
