@@ -1,0 +1,841 @@
+----- 2026-12-04 02:50:05 -----
+update_data.py started 2026-12-04 02:50:06
+
+=== EXAA 10:15 auction (exaa.at, newest 2 delivery days) ===
+  EXAA: delivery days 2026-12-04, 2026-12-03
+auction     green  grey  market_coupling
+date                                    
+2026-12-03     48   240              240
+2026-12-04     48   240              240
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+  new: 0
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-12-03 23Z: 2792 stations in domain
+  MOSMIX_S 2026-12-04 00Z: 2792 stations in domain
+  MOSMIX_S 2026-12-04 01Z: 2792 stations in domain
+  new: 3 (2026-12-03 23Z .. 2026-12-04 01Z)
+
+=== icon_om: recent runs ===
+icon_d2: 0 run(s) to fetch
+  new: 0
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2026-11-30 .. 2026-12-06: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2026-11-30 .. 2026-12-06: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2026-12-01 .. 2026-12-06: 384 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 480 values from 2026-12-01
+  SMARD smard_wind_onshore_forecast_mw: 480 values from 2026-12-01
+  SMARD smard_wind_offshore_forecast_mw: 480 values from 2026-12-01
+  SMARD smard_solar_forecast_mw: 480 values from 2026-12-01
+  SMARD smard_wind_onshore_actual_mw: 394 values from 2026-12-01
+  SMARD smard_wind_offshore_actual_mw: 394 values from 2026-12-01
+  SMARD smard_solar_actual_mw: 394 values from 2026-12-01
+  SMARD smard_load_actual_mw: 393 values from 2026-12-01
+  SMARD smard_price_eur_mwh: 480 values from 2026-12-01
+
+=== Regelleistung (regelleistung.net) ===
+  regelleistung.net up to 2026-12-01
+  regelleistung.net up to 2026-12-05
+
+=== TTF / EUA ===
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$TTF=F: possibly delisted; no price data found  (period=1mo)
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$CO2.L: possibly delisted; no price data found  (period=1mo)
+  commodities: 23 rows (1mo)
+
+=== ICON-D2 previous_day1 (Open-Meteo Previous Runs, history proxy) ===
+  ICON-D2 previous_day1 2026-11-30 .. 2026-12-04
+
+=== Open-Meteo history backlog (newest first) ===
+icon_d2+ecmwf_ifs+icon_d2+ecmwf_ifs: 45 run(s) to fetch
+  20 runs stored (last ecmwf_hub 2026-07-13 00Z)
+  40 runs stored (last ecmwf_hub 2026-07-06 00Z)
+  not available at Open-Meteo: icon_om_hub 2026-07-08 06Z (1 runs)
+  new: 44 (icon_om_hub 2026-07-19 03Z .. icon_om_hub 2026-07-04 06Z)
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-12-04  (6 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-12-04  (6 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-12-03  (183 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-12-03  (4 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-04-02 00:00 .. 2026-12-03 00:00  (245 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-04-02 03:00 .. 2026-12-03 03:00  (245 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-04-02 06:00 .. 2026-12-03 06:00  (246 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-04-02 09:00 .. 2026-12-03 09:00  (245 unique)
+    backlog: 0 runs missing since 2026-04-01
+  ICON-D2 Open-Meteo hub 120 m       2026-07-04 06:00 .. 2026-12-03 09:00  (303 unique)   (backlog 186 runs, 03/06Z)
+  ECMWF IFS Open-Meteo 00Z (issue)   2025-10-01 00:00 .. 2026-12-03 00:00  (428 unique)
+    backlog: 0 runs missing since 2025-10-01
+  ECMWF IFS Open-Meteo hub 100 m     2026-07-05 00:00 .. 2026-12-03 00:00  (152 unique)   (backlog 276 runs, 00Z)
+  ICON-D2 previous_day1 (valid time) 2025-10-01 00:00 .. 2026-12-04 23:00  (10320 unique)
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-12-04 01:00  (176 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-12-04 22:45  (137656 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-12-04 00:00  (137571 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-12-04 22:45  (65283 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-12-04 22:45  (137664 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-12-04 01:15  (137578 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-12-04 22:45  (65379 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-12-04 22:45  (137664 unique)
+  Regelleistung capacity (day)       2025-10-01 00:00 .. 2026-12-04 00:00  (430 unique)
+  Regelleistung energy (day)         2025-10-01 00:00 .. 2026-12-03 00:00  (429 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-12-03  (2324 unique)
+  EXAA 10:15 DE (delivery day)       2026-12-01 00:00 .. 2026-12-04 00:00  (4 unique)
+exit code 0
+----- 2026-12-04 05:50:03 -----
+update_data.py started 2026-12-04 05:50:04
+
+=== EXAA 10:15 auction (exaa.at, newest 2 delivery days) ===
+  EXAA: delivery days 2026-12-04, 2026-12-03
+auction     green  grey  market_coupling
+date                                    
+2026-12-03     48   240              240
+2026-12-04     48   240              240
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+  new: 0
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-12-04 02Z: 2792 stations in domain
+  MOSMIX_S 2026-12-04 03Z: 2792 stations in domain
+  MOSMIX_S 2026-12-04 04Z: 2792 stations in domain
+  new: 3 (2026-12-04 02Z .. 2026-12-04 04Z)
+
+=== icon_om: recent runs ===
+icon_d2: 1 run(s) to fetch
+  new: 1 (icon_om 2026-12-04 00Z .. icon_om 2026-12-04 00Z)
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2026-12-01 .. 2026-12-06: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2026-12-01 .. 2026-12-06: 384 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 480 values from 2026-12-01
+  SMARD smard_wind_onshore_forecast_mw: 480 values from 2026-12-01
+  SMARD smard_wind_offshore_forecast_mw: 480 values from 2026-12-01
+  SMARD smard_solar_forecast_mw: 480 values from 2026-12-01
+  SMARD smard_wind_onshore_actual_mw: 406 values from 2026-12-01
+  SMARD smard_wind_offshore_actual_mw: 406 values from 2026-12-01
+  SMARD smard_solar_actual_mw: 406 values from 2026-12-01
+  SMARD smard_load_actual_mw: 405 values from 2026-12-01
+  SMARD smard_price_eur_mwh: 480 values from 2026-12-01
+
+=== Regelleistung (regelleistung.net) ===
+  regelleistung.net up to 2026-12-01
+  regelleistung.net up to 2026-12-05
+
+=== TTF / EUA ===
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$TTF=F: possibly delisted; no price data found  (period=1mo)
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$CO2.L: possibly delisted; no price data found  (period=1mo)
+  commodities: 23 rows (1mo)
+
+=== ICON-D2 previous_day1 (Open-Meteo Previous Runs, history proxy) ===
+  ICON-D2 previous_day1 2026-12-01 .. 2026-12-04
+
+=== Open-Meteo history backlog (newest first) ===
+icon_d2+ecmwf_ifs+icon_d2+ecmwf_ifs: 45 run(s) to fetch
+  20 runs stored (last ecmwf_hub 2026-06-28 00Z)
+  40 runs stored (last ecmwf_hub 2026-06-21 00Z)
+  new: 45 (icon_om_hub 2026-07-04 03Z .. icon_om_hub 2026-06-19 03Z)
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-12-04  (6 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-12-04  (6 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-12-03  (183 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-12-03  (4 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-04-02 00:00 .. 2026-12-04 00:00  (246 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-04-02 03:00 .. 2026-12-03 03:00  (245 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-04-02 06:00 .. 2026-12-03 06:00  (246 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-04-02 09:00 .. 2026-12-03 09:00  (245 unique)
+    backlog: 0 runs missing since 2026-04-01
+  ICON-D2 Open-Meteo hub 120 m       2026-06-19 03:00 .. 2026-12-04 00:00  (335 unique)   (backlog 155 runs, 03/06Z)
+  ECMWF IFS Open-Meteo 00Z (issue)   2025-10-01 00:00 .. 2026-12-03 00:00  (428 unique)
+    backlog: 0 runs missing since 2025-10-01
+  ECMWF IFS Open-Meteo hub 100 m     2026-06-20 00:00 .. 2026-12-03 00:00  (166 unique)   (backlog 262 runs, 00Z)
+  ICON-D2 previous_day1 (valid time) 2025-10-01 00:00 .. 2026-12-04 23:00  (10320 unique)
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-12-04 04:00  (179 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-12-04 22:45  (137656 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-12-04 03:00  (137583 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-12-04 22:45  (65283 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-12-04 22:45  (137664 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-12-04 04:15  (137590 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-12-04 22:45  (65379 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-12-04 22:45  (137664 unique)
+  Regelleistung capacity (day)       2025-10-01 00:00 .. 2026-12-04 00:00  (430 unique)
+  Regelleistung energy (day)         2025-10-01 00:00 .. 2026-12-03 00:00  (429 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-12-03  (2324 unique)
+  EXAA 10:15 DE (delivery day)       2026-12-01 00:00 .. 2026-12-04 00:00  (4 unique)
+exit code 0
+----- 2026-12-04 08:50:05 -----
+update_data.py started 2026-12-04 08:50:06
+
+=== EXAA 10:15 auction (exaa.at, newest 2 delivery days) ===
+  EXAA: delivery days 2026-12-04, 2026-12-03
+auction     green  grey  market_coupling
+date                                    
+2026-12-03     48   240              240
+2026-12-04     48   240              240
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+  new: 0
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-12-04 05Z: 2792 stations in domain
+  MOSMIX_S 2026-12-04 06Z: 2792 stations in domain
+  MOSMIX_S 2026-12-04 07Z: 2792 stations in domain
+  new: 3 (2026-12-04 05Z .. 2026-12-04 07Z)
+
+=== icon_om: recent runs ===
+icon_d2: 1 run(s) to fetch
+  new: 1 (icon_om 2026-12-04 03Z .. icon_om 2026-12-04 03Z)
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 1 run(s) to fetch
+  new: 1 (ecmwf 2026-12-04 00Z .. ecmwf 2026-12-04 00Z)
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2026-12-01 .. 2026-12-06: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2026-12-01 .. 2026-12-06: 384 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 480 values from 2026-12-01
+  SMARD smard_wind_onshore_forecast_mw: 480 values from 2026-12-01
+  SMARD smard_wind_offshore_forecast_mw: 480 values from 2026-12-01
+  SMARD smard_solar_forecast_mw: 480 values from 2026-12-01
+  SMARD smard_wind_onshore_actual_mw: 417 values from 2026-12-01
+  SMARD smard_wind_offshore_actual_mw: 418 values from 2026-12-01
+  SMARD smard_solar_actual_mw: 418 values from 2026-12-01
+  SMARD smard_load_actual_mw: 417 values from 2026-12-01
+  SMARD smard_price_eur_mwh: 480 values from 2026-12-01
+
+=== Regelleistung (regelleistung.net) ===
+  regelleistung.net up to 2026-12-01
+  regelleistung.net up to 2026-12-05
+
+=== TTF / EUA ===
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$TTF=F: possibly delisted; no price data found  (period=1mo)
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$CO2.L: possibly delisted; no price data found  (period=1mo)
+  commodities: 23 rows (1mo)
+
+=== ICON-D2 previous_day1 (Open-Meteo Previous Runs, history proxy) ===
+  ICON-D2 previous_day1 2026-12-01 .. 2026-12-04
+
+=== Open-Meteo history backlog (newest first) ===
+icon_d2+ecmwf_ifs+icon_d2+ecmwf_ifs: 45 run(s) to fetch
+  20 runs stored (last icon_om_hub 2026-06-12 06Z)
+  40 runs stored (last icon_om_hub 2026-06-05 06Z)
+  new: 45 (ecmwf_hub 2026-06-19 00Z .. ecmwf_hub 2026-06-04 00Z)
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-12-04  (6 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-12-04  (6 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-12-03  (183 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-12-03  (4 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-04-02 00:00 .. 2026-12-04 00:00  (246 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-04-02 03:00 .. 2026-12-04 03:00  (246 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-04-02 06:00 .. 2026-12-03 06:00  (246 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-04-02 09:00 .. 2026-12-03 09:00  (245 unique)
+    backlog: 0 runs missing since 2026-04-01
+  ICON-D2 Open-Meteo hub 120 m       2026-06-04 03:00 .. 2026-12-04 03:00  (365 unique)   (backlog 126 runs, 03/06Z)
+  ECMWF IFS Open-Meteo 00Z (issue)   2025-10-01 00:00 .. 2026-12-04 00:00  (429 unique)
+    backlog: 0 runs missing since 2025-10-01
+  ECMWF IFS Open-Meteo hub 100 m     2026-06-04 00:00 .. 2026-12-04 00:00  (183 unique)   (backlog 246 runs, 00Z)
+  ICON-D2 previous_day1 (valid time) 2025-10-01 00:00 .. 2026-12-04 23:00  (10320 unique)
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-12-04 07:00  (182 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-12-04 22:45  (137656 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-12-04 06:00  (137595 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-12-04 22:45  (65283 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-12-04 22:45  (137664 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-12-04 07:15  (137602 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-12-04 22:45  (65379 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-12-04 22:45  (137664 unique)
+  Regelleistung capacity (day)       2025-10-01 00:00 .. 2026-12-05 00:00  (431 unique)
+  Regelleistung energy (day)         2025-10-01 00:00 .. 2026-12-03 00:00  (429 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-12-03  (2324 unique)
+  EXAA 10:15 DE (delivery day)       2026-12-01 00:00 .. 2026-12-04 00:00  (4 unique)
+exit code 0
+----- 2026-12-04 11:40:01 -----
+update_data.py started 2026-12-04 11:40:02
+
+=== EXAA 10:15 auction (exaa.at, newest 2 delivery days) ===
+  EXAA: delivery days 2026-12-04, 2026-12-03
+auction     green  grey  market_coupling
+date                                    
+2026-12-03     48   240              240
+2026-12-04     48   240              240
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+  new: 0
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-12-04 08Z: 2792 stations in domain
+  MOSMIX_S 2026-12-04 09Z: 2792 stations in domain
+  new: 2 (2026-12-04 08Z .. 2026-12-04 09Z)
+
+=== icon_om: recent runs ===
+icon_d2: 1 run(s) to fetch
+  new: 1 (icon_om 2026-12-04 06Z .. icon_om 2026-12-04 06Z)
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2026-12-01 .. 2026-12-06: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2026-12-01 .. 2026-12-06: 384 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 576 values from 2026-12-01
+  SMARD smard_wind_onshore_forecast_mw: 480 values from 2026-12-01
+  SMARD smard_wind_offshore_forecast_mw: 480 values from 2026-12-01
+  SMARD smard_solar_forecast_mw: 480 values from 2026-12-01
+  SMARD smard_wind_onshore_actual_mw: 428 values from 2026-12-01
+  SMARD smard_wind_offshore_actual_mw: 428 values from 2026-12-01
+  SMARD smard_solar_actual_mw: 428 values from 2026-12-01
+  SMARD smard_load_actual_mw: 427 values from 2026-12-01
+  SMARD smard_price_eur_mwh: 480 values from 2026-12-01
+
+=== Regelleistung (regelleistung.net) ===
+  regelleistung.net up to 2026-12-01
+  regelleistung.net up to 2026-12-05
+
+=== TTF / EUA ===
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$TTF=F: possibly delisted; no price data found  (period=1mo)
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$CO2.L: possibly delisted; no price data found  (period=1mo)
+  commodities: 23 rows (1mo)
+
+=== ICON-D2 previous_day1 (Open-Meteo Previous Runs, history proxy) ===
+  ICON-D2 previous_day1 2026-12-01 .. 2026-12-04
+
+=== Open-Meteo history backlog (newest first) ===
+icon_d2+ecmwf_ifs+icon_d2+ecmwf_ifs: 45 run(s) to fetch
+  20 runs stored (last icon_om_hub 2026-05-28 03Z)
+  40 runs stored (last icon_om_hub 2026-05-21 06Z)
+  new: 45 (icon_om_hub 2026-06-03 06Z .. ecmwf_hub 2026-05-20 00Z)
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-12-04  (6 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-12-04  (6 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-12-03  (183 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-12-03  (4 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-04-02 00:00 .. 2026-12-04 00:00  (246 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-04-02 03:00 .. 2026-12-04 03:00  (246 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-04-02 06:00 .. 2026-12-04 06:00  (247 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-04-02 09:00 .. 2026-12-03 09:00  (245 unique)
+    backlog: 0 runs missing since 2026-04-01
+  ICON-D2 Open-Meteo hub 120 m       2026-05-20 03:00 .. 2026-12-04 06:00  (396 unique)   (backlog 96 runs, 03/06Z)
+  ECMWF IFS Open-Meteo 00Z (issue)   2025-10-01 00:00 .. 2026-12-04 00:00  (429 unique)
+    backlog: 0 runs missing since 2025-10-01
+  ECMWF IFS Open-Meteo hub 100 m     2026-05-20 00:00 .. 2026-12-04 00:00  (198 unique)   (backlog 231 runs, 00Z)
+  ICON-D2 previous_day1 (valid time) 2025-10-01 00:00 .. 2026-12-04 23:00  (10320 unique)
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-12-04 09:00  (184 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-12-05 22:45  (137752 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-12-04 08:45  (137608 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-12-04 22:45  (65283 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-12-04 22:45  (137664 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-12-04 10:00  (137613 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-12-04 22:45  (65379 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-12-05 22:45  (137760 unique)
+  Regelleistung capacity (day)       2025-10-01 00:00 .. 2026-12-05 00:00  (431 unique)
+  Regelleistung energy (day)         2025-10-01 00:00 .. 2026-12-03 00:00  (429 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-12-04  (2325 unique)
+  EXAA 10:15 DE (delivery day)       2026-12-01 00:00 .. 2026-12-04 00:00  (4 unique)
+exit code 0
+----- 2026-12-04 14:50:04 -----
+update_data.py started 2026-12-04 14:50:10
+
+=== EXAA 10:15 auction (exaa.at, newest 2 delivery days) ===
+  EXAA: delivery days 2026-12-07, 2026-12-06, 2026-12-05, 2026-12-04
+auction     green  grey  market_coupling
+date                                    
+2026-12-04     48   240              240
+2026-12-05     48   240              240
+2026-12-06     48   240                0
+2026-12-07     48   240                0
+
+=== EXAA 10:15 history (ENTSO-E sequence 2) ===
+  EXAA history (ENTSO-E seq 2) 2026-11-23 .. 2026-12-06: 1248 values
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+  new: 0
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-12-04 10Z: 2792 stations in domain
+  MOSMIX_S 2026-12-04 11Z: 2792 stations in domain
+  MOSMIX_S 2026-12-04 12Z: 2792 stations in domain
+  MOSMIX_S 2026-12-04 13Z: 2792 stations in domain
+  new: 4 (2026-12-04 10Z .. 2026-12-04 13Z)
+
+=== icon_om: recent runs ===
+icon_d2: 1 run(s) to fetch
+  new: 1 (icon_om 2026-12-04 09Z .. icon_om 2026-12-04 09Z)
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-12-02 .. 2026-12-06: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2026-12-01 .. 2026-12-06: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2026-12-01 .. 2026-12-06: 480 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 576 values from 2026-12-02
+  SMARD smard_wind_onshore_forecast_mw: 480 values from 2026-12-02
+  SMARD smard_wind_offshore_forecast_mw: 480 values from 2026-12-02
+  SMARD smard_solar_forecast_mw: 480 values from 2026-12-02
+  SMARD smard_wind_onshore_actual_mw: 442 values from 2026-12-02
+  SMARD smard_wind_offshore_actual_mw: 442 values from 2026-12-02
+  SMARD smard_solar_actual_mw: 442 values from 2026-12-02
+  SMARD smard_load_actual_mw: 441 values from 2026-12-02
+  SMARD smard_price_eur_mwh: 576 values from 2026-12-02
+
+=== Regelleistung (regelleistung.net) ===
+  regelleistung.net up to 2026-12-01
+  regelleistung.net up to 2026-12-05
+
+=== TTF / EUA ===
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$TTF=F: possibly delisted; no price data found  (period=1mo)
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$CO2.L: possibly delisted; no price data found  (period=1mo)
+  commodities: 23 rows (1mo)
+
+=== ICON-D2 previous_day1 (Open-Meteo Previous Runs, history proxy) ===
+  ICON-D2 previous_day1 2026-12-01 .. 2026-12-04
+
+=== Open-Meteo history backlog (newest first) ===
+icon_d2+ecmwf_ifs+icon_d2+ecmwf_ifs: 45 run(s) to fetch
+  20 runs stored (last icon_om_hub 2026-04-03 03Z)
+  40 runs stored (last ecmwf_hub 2026-03-17 00Z)
+  new: 45 (icon_om_hub 2026-04-09 06Z .. ecmwf_hub 2026-03-12 00Z)
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-12-04  (6 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-12-04  (6 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-12-03  (183 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-12-03  (4 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-04-02 00:00 .. 2026-12-04 00:00  (246 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-04-02 03:00 .. 2026-12-04 03:00  (246 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-04-02 06:00 .. 2026-12-04 06:00  (247 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-04-02 09:00 .. 2026-12-04 09:00  (246 unique)
+    backlog: 0 runs missing since 2026-04-01
+  ICON-D2 Open-Meteo hub 120 m       2026-04-02 03:00 .. 2026-12-04 09:00  (491 unique)   (backlog 0 runs, 03/06Z)
+  ECMWF IFS Open-Meteo 00Z (issue)   2025-10-01 00:00 .. 2026-12-04 00:00  (429 unique)
+    backlog: 365 runs missing since 2024-10-01
+  ECMWF IFS Open-Meteo hub 100 m     2026-03-12 00:00 .. 2026-12-04 00:00  (267 unique)   (backlog 527 runs, 00Z)
+  ICON-D2 previous_day1 (valid time) 2024-10-01 00:00 .. 2026-12-04 23:00  (19080 unique)
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-12-04 13:00  (188 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-12-05 22:45  (137752 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-12-04 12:00  (137621 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-12-05 22:45  (65379 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-12-04 22:45  (137664 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-12-04 13:15  (137626 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-12-05 22:45  (65475 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-12-05 22:45  (137760 unique)
+  Regelleistung capacity (day)       2025-10-01 00:00 .. 2026-12-05 00:00  (431 unique)
+  Regelleistung energy (day)         2025-10-01 00:00 .. 2026-12-03 00:00  (429 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-12-04  (2325 unique)
+  EXAA 10:15 DE (delivery day)       2019-01-01 00:00 .. 2026-12-07 00:00  (2898 unique)
+exit code 0
+----- 2026-12-04 17:50:05 -----
+update_data.py started 2026-12-04 17:50:06
+
+=== EXAA 10:15 auction (exaa.at, newest 2 delivery days) ===
+  EXAA: delivery days 2026-12-07, 2026-12-06, 2026-12-05, 2026-12-04
+auction     green  grey  market_coupling
+date                                    
+2026-12-04     48   240              240
+2026-12-05     48   240              240
+2026-12-06     48   240                0
+2026-12-07     48   240                0
+
+=== EXAA 10:15 history (ENTSO-E sequence 2) ===
+  EXAA history (ENTSO-E seq 2) 2026-11-23 .. 2026-12-06: 1248 values
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+  new: 0
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-12-04 14Z: 2792 stations in domain
+  MOSMIX_S 2026-12-04 15Z: 2792 stations in domain
+  MOSMIX_S 2026-12-04 16Z: 2792 stations in domain
+  new: 3 (2026-12-04 14Z .. 2026-12-04 16Z)
+
+=== icon_om: recent runs ===
+icon_d2: 0 run(s) to fetch
+  new: 0
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-12-02 .. 2026-12-06: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-12-02 .. 2026-12-06: ok
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2026-12-01 .. 2026-12-06: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2026-12-02 .. 2026-12-06: 384 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 576 values from 2026-12-02
+  SMARD smard_wind_onshore_forecast_mw: 480 values from 2026-12-02
+  SMARD smard_wind_offshore_forecast_mw: 480 values from 2026-12-02
+  SMARD smard_solar_forecast_mw: 480 values from 2026-12-02
+  SMARD smard_wind_onshore_actual_mw: 453 values from 2026-12-02
+  SMARD smard_wind_offshore_actual_mw: 454 values from 2026-12-02
+  SMARD smard_solar_actual_mw: 453 values from 2026-12-02
+  SMARD smard_load_actual_mw: 453 values from 2026-12-02
+  SMARD smard_price_eur_mwh: 576 values from 2026-12-02
+
+=== Regelleistung (regelleistung.net) ===
+  regelleistung.net up to 2026-12-01
+  regelleistung.net up to 2026-12-05
+
+=== TTF / EUA ===
+  commodities: 23 rows (1mo)
+
+=== ICON-D2 previous_day1 (Open-Meteo Previous Runs, history proxy) ===
+  ICON-D2 previous_day1 2026-12-01 .. 2026-12-04
+
+=== Open-Meteo history backlog (newest first) ===
+icon_d2+ecmwf_ifs+icon_d2+ecmwf_ifs: 45 run(s) to fetch
+  20 runs stored (last ecmwf_hub 2026-02-20 00Z)
+  40 runs stored (last ecmwf_hub 2026-01-31 00Z)
+  new: 45 (ecmwf_hub 2026-03-11 00Z .. ecmwf_hub 2026-01-26 00Z)
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-12-04  (6 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-12-04  (6 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-12-03  (183 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-12-03  (4 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-04-02 00:00 .. 2026-12-04 00:00  (246 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-04-02 03:00 .. 2026-12-04 03:00  (246 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-04-02 06:00 .. 2026-12-04 06:00  (247 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-04-02 09:00 .. 2026-12-04 09:00  (246 unique)
+    backlog: 0 runs missing since 2026-04-01
+  ICON-D2 Open-Meteo hub 120 m       2026-04-02 03:00 .. 2026-12-04 09:00  (491 unique)   (backlog 0 runs, 03/06Z)
+  ECMWF IFS Open-Meteo 00Z (issue)   2025-10-01 00:00 .. 2026-12-04 00:00  (429 unique)
+    backlog: 365 runs missing since 2024-10-01
+  ECMWF IFS Open-Meteo hub 100 m     2026-01-26 00:00 .. 2026-12-04 00:00  (312 unique)   (backlog 482 runs, 00Z)
+  ICON-D2 previous_day1 (valid time) 2024-10-01 00:00 .. 2026-12-04 23:00  (19080 unique)
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-12-04 16:00  (191 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-12-05 22:45  (137752 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-12-04 15:00  (137633 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-12-05 22:45  (65379 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-12-04 22:45  (137664 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-12-04 16:15  (137638 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-12-05 22:45  (65475 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-12-05 22:45  (137760 unique)
+  Regelleistung capacity (day)       2025-10-01 00:00 .. 2026-12-05 00:00  (431 unique)
+  Regelleistung energy (day)         2025-10-01 00:00 .. 2026-12-03 00:00  (429 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-12-04  (2325 unique)
+  EXAA 10:15 DE (delivery day)       2019-01-01 00:00 .. 2026-12-07 00:00  (2898 unique)
+exit code 0
+----- 2026-12-04 20:50:02 -----
+update_data.py started 2026-12-04 20:50:03
+
+=== EXAA 10:15 auction (exaa.at, newest 2 delivery days) ===
+  EXAA: delivery days 2026-12-07, 2026-12-06, 2026-12-05, 2026-12-04
+auction     green  grey  market_coupling
+date                                    
+2026-12-04     48   240              240
+2026-12-05     48   240              240
+2026-12-06     48   240                0
+2026-12-07     48   240                0
+
+=== EXAA 10:15 history (ENTSO-E sequence 2) ===
+  EXAA history (ENTSO-E seq 2) 2026-11-23 .. 2026-12-06: 1248 values
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+  new: 0
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-12-04 17Z: 2792 stations in domain
+  MOSMIX_S 2026-12-04 18Z: 2792 stations in domain
+  MOSMIX_S 2026-12-04 19Z: 2792 stations in domain
+  new: 3 (2026-12-04 17Z .. 2026-12-04 19Z)
+
+=== icon_om: recent runs ===
+icon_d2: 0 run(s) to fetch
+  new: 0
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-12-02 .. 2026-12-06: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-12-02 .. 2026-12-06: ok
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2026-12-01 .. 2026-12-06: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2026-12-02 .. 2026-12-06: 384 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 576 values from 2026-12-02
+  SMARD smard_wind_onshore_forecast_mw: 576 values from 2026-12-02
+  SMARD smard_wind_offshore_forecast_mw: 576 values from 2026-12-02
+  SMARD smard_solar_forecast_mw: 576 values from 2026-12-02
+  SMARD smard_wind_onshore_actual_mw: 465 values from 2026-12-02
+  SMARD smard_wind_offshore_actual_mw: 465 values from 2026-12-02
+  SMARD smard_solar_actual_mw: 465 values from 2026-12-02
+  SMARD smard_load_actual_mw: 464 values from 2026-12-02
+  SMARD smard_price_eur_mwh: 576 values from 2026-12-02
+
+=== Regelleistung (regelleistung.net) ===
+  regelleistung.net up to 2026-12-01
+  regelleistung.net up to 2026-12-05
+
+=== TTF / EUA ===
+  commodities: 23 rows (1mo)
+
+=== ICON-D2 previous_day1 (Open-Meteo Previous Runs, history proxy) ===
+  ICON-D2 previous_day1 2026-12-01 .. 2026-12-04
+
+=== Open-Meteo history backlog (newest first) ===
+icon_d2+ecmwf_ifs+icon_d2+ecmwf_ifs: 45 run(s) to fetch
+  20 runs stored (last ecmwf_hub 2026-01-06 00Z)
+  40 runs stored (last ecmwf_hub 2025-12-17 00Z)
+  new: 45 (ecmwf_hub 2026-01-25 00Z .. ecmwf_hub 2025-12-12 00Z)
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-12-04  (6 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-12-04  (6 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-12-03  (183 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-12-03  (4 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-04-02 00:00 .. 2026-12-04 00:00  (246 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-04-02 03:00 .. 2026-12-04 03:00  (246 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-04-02 06:00 .. 2026-12-04 06:00  (247 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-04-02 09:00 .. 2026-12-04 09:00  (246 unique)
+    backlog: 0 runs missing since 2026-04-01
+  ICON-D2 Open-Meteo hub 120 m       2026-04-02 03:00 .. 2026-12-04 09:00  (491 unique)   (backlog 0 runs, 03/06Z)
+  ECMWF IFS Open-Meteo 00Z (issue)   2025-10-01 00:00 .. 2026-12-04 00:00  (429 unique)
+    backlog: 365 runs missing since 2024-10-01
+  ECMWF IFS Open-Meteo hub 100 m     2025-12-12 00:00 .. 2026-12-04 00:00  (357 unique)   (backlog 437 runs, 00Z)
+  ICON-D2 previous_day1 (valid time) 2024-10-01 00:00 .. 2026-12-04 23:00  (19080 unique)
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-12-04 19:00  (194 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-12-05 22:45  (137752 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-12-04 18:00  (137645 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-12-05 22:45  (65379 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-12-05 22:45  (137760 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-12-04 19:00  (137649 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-12-05 22:45  (65475 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-12-05 22:45  (137760 unique)
+  Regelleistung capacity (day)       2025-10-01 00:00 .. 2026-12-05 00:00  (431 unique)
+  Regelleistung energy (day)         2025-10-01 00:00 .. 2026-12-03 00:00  (429 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-12-04  (2325 unique)
+  EXAA 10:15 DE (delivery day)       2019-01-01 00:00 .. 2026-12-07 00:00  (2898 unique)
+exit code 0
+----- 2026-12-04 23:50:03 -----
+update_data.py started 2026-12-04 23:50:04
+
+=== EXAA 10:15 auction (exaa.at, newest 2 delivery days) ===
+  EXAA: delivery days 2026-12-07, 2026-12-06, 2026-12-05, 2026-12-04
+auction     green  grey  market_coupling
+date                                    
+2026-12-04     48   240              240
+2026-12-05     48   240              240
+2026-12-06     48   240                0
+2026-12-07     48   240                0
+
+=== EXAA 10:15 history (ENTSO-E sequence 2) ===
+  EXAA history (ENTSO-E seq 2) 2026-11-23 .. 2026-12-06: 1248 values
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+  new: 0
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-12-04 20Z: 2792 stations in domain
+  MOSMIX_S 2026-12-04 21Z: 2792 stations in domain
+  MOSMIX_S 2026-12-04 22Z: 2792 stations in domain
+  new: 3 (2026-12-04 20Z .. 2026-12-04 22Z)
+
+=== icon_om: recent runs ===
+icon_d2: 0 run(s) to fetch
+  new: 0
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-12-02 .. 2026-12-06: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-12-02 .. 2026-12-06: ok
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2026-12-02 .. 2026-12-06: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2026-12-01 .. 2026-12-06: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2026-12-01 .. 2026-12-06: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2026-12-02 .. 2026-12-06: 384 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 576 values from 2026-12-02
+  SMARD smard_wind_onshore_forecast_mw: 576 values from 2026-12-02
+  SMARD smard_wind_offshore_forecast_mw: 576 values from 2026-12-02
+  SMARD smard_solar_forecast_mw: 576 values from 2026-12-02
+  SMARD smard_wind_onshore_actual_mw: 477 values from 2026-12-02
+  SMARD smard_wind_offshore_actual_mw: 477 values from 2026-12-02
+  SMARD smard_solar_actual_mw: 477 values from 2026-12-02
+  SMARD smard_load_actual_mw: 476 values from 2026-12-02
+  SMARD smard_price_eur_mwh: 576 values from 2026-12-02
+
+=== Regelleistung (regelleistung.net) ===
+  regelleistung.net up to 2026-12-01
+  regelleistung.net up to 2026-12-05
+
+=== TTF / EUA ===
+  commodities: 23 rows (1mo)
+
+=== ICON-D2 previous_day1 (Open-Meteo Previous Runs, history proxy) ===
+  ICON-D2 previous_day1 2026-12-01 .. 2026-12-04
+
+=== Open-Meteo history backlog (newest first) ===
+icon_d2+ecmwf_ifs+icon_d2+ecmwf_ifs: 45 run(s) to fetch
+  20 runs stored (last ecmwf_hub 2025-11-22 00Z)
+  40 runs stored (last ecmwf_hub 2025-11-02 00Z)
+  new: 45 (ecmwf_hub 2025-12-11 00Z .. ecmwf_hub 2025-10-28 00Z)
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-12-04  (6 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-12-04  (6 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-12-03  (183 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-12-03  (4 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-04-02 00:00 .. 2026-12-04 00:00  (246 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-04-02 03:00 .. 2026-12-04 03:00  (246 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-04-02 06:00 .. 2026-12-04 06:00  (247 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-04-02 09:00 .. 2026-12-04 09:00  (246 unique)
+    backlog: 0 runs missing since 2026-04-01
+  ICON-D2 Open-Meteo hub 120 m       2026-04-02 03:00 .. 2026-12-04 09:00  (491 unique)   (backlog 0 runs, 03/06Z)
+  ECMWF IFS Open-Meteo 00Z (issue)   2025-10-01 00:00 .. 2026-12-04 00:00  (429 unique)
+    backlog: 365 runs missing since 2024-10-01
+  ECMWF IFS Open-Meteo hub 100 m     2025-10-28 00:00 .. 2026-12-04 00:00  (402 unique)   (backlog 392 runs, 00Z)
+  ICON-D2 previous_day1 (valid time) 2024-10-01 00:00 .. 2026-12-04 23:00  (19080 unique)
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-12-04 22:00  (197 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-12-05 22:45  (137752 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-12-04 21:00  (137657 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-12-05 22:45  (65379 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-12-05 22:45  (137760 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-12-04 22:00  (137661 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-12-05 22:45  (65475 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-12-05 22:45  (137760 unique)
+  Regelleistung capacity (day)       2025-10-01 00:00 .. 2026-12-05 00:00  (431 unique)
+  Regelleistung energy (day)         2025-10-01 00:00 .. 2026-12-03 00:00  (429 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-12-04  (2325 unique)
+  EXAA 10:15 DE (delivery day)       2019-01-01 00:00 .. 2026-12-07 00:00  (2898 unique)
+exit code 0

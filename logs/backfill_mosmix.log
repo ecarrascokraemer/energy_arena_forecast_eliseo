@@ -1,0 +1,60 @@
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-11-26 18Z: 2792 stations in domain
+  MOSMIX_S 2026-11-26 19Z: 2792 stations in domain
+  MOSMIX_S 2026-11-26 20Z: 2792 stations in domain
+  MOSMIX_S 2026-11-26 21Z: 2792 stations in domain
+  MOSMIX_S 2026-11-26 22Z: 2792 stations in domain
+  MOSMIX_S 2026-11-26 23Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 00Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 01Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 02Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 03Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 04Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 05Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 06Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 07Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 08Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 09Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 10Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 11Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 12Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 13Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 14Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 15Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 16Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 17Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 18Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 19Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 20Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 21Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 22Z: 2792 stations in domain
+  MOSMIX_S 2026-11-27 23Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 00Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 01Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 02Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 03Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 04Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 05Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 06Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 07Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 08Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 09Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 10Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 11Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 12Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 13Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 14Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 15Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 17Z: 2792 stations in domain
+  new: 47 (2026-11-26 18Z .. 2026-11-28 17Z)
+
+Data store coverage
+  ICON-D2 06Z (delivery_date)    2026-05-23 .. 2026-11-29  (179 unique, 4297 rows)
+  MOSMIX_S (issue_time)          2026-11-26 18:00:00+00:00 .. 2026-11-28 17:00:00+00:00  (48 unique, 5760 rows)
+  ECMWF IFS (issue_time)         2026-07-30 00:00:00+00:00 .. 2026-11-28 00:00:00+00:00  (122 unique, 12444 rows)
+  Load forecast DA               2022-12-31 23:00:00+00:00 .. 2026-11-29 22:45:00+00:00  (137176 unique, 137176 rows)
+  Prices DA                      2022-12-31 23:00:00+00:00 .. 2026-11-29 22:45:00+00:00  (64803 unique, 64803 rows)
+  TTF / EUA (date)               2017-10-23 .. 2026-11-27  (2320 unique, 2320 rows)
+    ttf_close: from 2017-10-23, last 83.20
+    eua_close: from 2021-10-18, last 80.62

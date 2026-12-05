@@ -5,11 +5,13 @@ venv/
 __pycache__/
 *.pyc
 *.pyo
-logs/
 submitted_payloads/
 
-# local data store: committed (supervisor OK) except machine-local live state and locks
-data/live/
+# data store and logs are committed; machine-local live state and locks are not
+data/live/state.json
+data/live/daemon_slots.json
+data/live/heartbeat.txt
+data/live/*.tmp
 *.lock
 .DS_Store
 .venv-tsfm/

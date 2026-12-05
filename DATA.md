@@ -1,7 +1,7 @@
 # Input data store
 
 `update_data.py` + package `data_pipeline/` build a local, leak-free store of
-all model inputs under `data/` (git-ignored). Nothing here submits to the
+all model inputs under `data/` (committed snapshot; keep it updated with the 3-h job). Nothing here submits to the
 Energy Arena.
 
 ## Sources

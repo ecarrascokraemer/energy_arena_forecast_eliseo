@@ -1,0 +1,407 @@
+----- 2026-11-28 19:03:35 -----
+update_data.py started 2026-11-28 19:03:35
+
+=== icon_om: recent runs ===
+icon_d2: 0 run(s) to fetch
+  new: 0
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+=== icon_om: history backlog ===
+icon_d2: 180 run(s) to fetch
+  20 runs stored (last 2026-11-19 00Z)
+  40 runs stored (last 2026-11-14 00Z)
+  60 runs stored (last 2026-11-09 00Z)
+  80 runs stored (last 2026-11-04 00Z)
+  100 runs stored (last 2026-10-30 00Z)
+----- 2026-11-28 19:41:52 -----
+another update_data.py is still running - skipping this call
+exit code 0
+  120 runs stored (last 2026-10-25 00Z)
+  140 runs stored (last 2026-10-20 00Z)
+  160 runs stored (last 2026-10-15 00Z)
+  180 runs stored (last 2026-10-10 00Z)
+  new: 180 (2026-11-23 09Z .. 2026-10-10 00Z)
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-11-29  (1 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-11-29  (1 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-11-29  (179 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-11-29  (1 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-10-10 00:00 .. 2026-11-28 00:00  (50 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-10-10 03:00 .. 2026-11-28 03:00  (50 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-10-10 06:00 .. 2026-11-28 06:00  (50 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-10-10 09:00 .. 2026-11-28 09:00  (50 unique)
+    backlog: 768 runs missing since 2026-04-01
+  ECMWF IFS Open-Meteo 00Z (issue)   2026-07-01 00:00 .. 2026-11-28 00:00  (151 unique)
+    backlog: 852 runs missing since 2024-03-01
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-11-28 17:00  (48 unique)
+  Load forecast DA                   2022-12-31 23:00 .. 2026-11-29 22:45  (137176 unique)
+  Prices DA                          2022-12-31 23:00 .. 2026-11-29 22:45  (64803 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-11-27  (2320 unique)
+exit code 0
+----- 2026-11-28 20:50:04 -----
+update_data.py started 2026-11-28 20:50:05
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+  new: 0
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-11-28 18Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 19Z: 2792 stations in domain
+  new: 2 (2026-11-28 18Z .. 2026-11-28 19Z)
+
+=== icon_om: recent runs ===
+icon_d2: 0 run(s) to fetch
+  new: 0
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-11-26 .. 2026-11-30: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-11-26 .. 2026-11-30: ok
+
+=== TTF / EUA ===
+  commodities: 24 rows (1mo)
+
+=== icon_om: history backlog ===
+icon_d2: 45 run(s) to fetch
+  20 runs stored (last 2026-10-05 00Z)
+  40 runs stored (last 2026-09-30 00Z)
+  new: 45 (2026-10-09 09Z .. 2026-09-28 09Z)
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-11-29  (1 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-11-29  (1 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-11-29  (179 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-11-29  (1 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-09-29 00:00 .. 2026-11-28 00:00  (61 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-09-29 03:00 .. 2026-11-28 03:00  (61 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-09-29 06:00 .. 2026-11-28 06:00  (61 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-09-28 09:00 .. 2026-11-28 09:00  (62 unique)
+    backlog: 723 runs missing since 2026-04-01
+  ECMWF IFS Open-Meteo 00Z (issue)   2026-07-01 00:00 .. 2026-11-28 00:00  (151 unique)
+    backlog: 273 runs missing since 2025-10-01
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-11-28 19:00  (50 unique)
+  Load forecast DA                   2022-12-31 23:00 .. 2026-11-29 22:45  (137176 unique)
+  Prices DA                          2022-12-31 23:00 .. 2026-11-29 22:45  (64803 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-11-27  (2320 unique)
+exit code 0
+----- 2026-11-28 21:08:48 -----
+update_data.py started 2026-11-28 21:08:49
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2023-01-01 .. 2023-02-01: ok
+  ENTSO-E res_forecast 2023-02-01 .. 2023-03-04: ok
+  ENTSO-E res_forecast 2023-03-04 .. 2023-04-04: ok
+  ENTSO-E res_forecast 2023-04-04 .. 2023-05-05: ok
+  ENTSO-E res_forecast 2023-05-05 .. 2023-06-05: ok
+  ENTSO-E res_forecast 2023-06-05 .. 2023-07-06: ok
+  ENTSO-E res_forecast 2023-07-06 .. 2023-08-06: ok
+  ENTSO-E res_forecast 2023-08-06 .. 2023-09-06: ok
+  ENTSO-E res_forecast 2023-09-06 .. 2023-10-07: ok
+  ENTSO-E res_forecast 2023-10-07 .. 2023-11-07: ok
+  ENTSO-E res_forecast 2023-11-07 .. 2023-12-08: ok
+  ENTSO-E res_forecast 2023-12-08 .. 2024-01-08: ok
+  ENTSO-E res_forecast 2024-01-08 .. 2024-02-08: ok
+  ENTSO-E res_forecast 2024-02-08 .. 2024-03-10: ok
+  ENTSO-E res_forecast 2024-03-10 .. 2024-04-10: ok
+  ENTSO-E res_forecast 2024-04-10 .. 2024-05-11: ok
+  ENTSO-E res_forecast 2024-05-11 .. 2024-06-11: ok
+  ENTSO-E res_forecast 2024-06-11 .. 2024-07-12: ok
+  ENTSO-E res_forecast 2024-07-12 .. 2024-08-12: ok
+  ENTSO-E res_forecast 2024-08-12 .. 2024-09-12: ok
+  ENTSO-E res_forecast 2024-09-12 .. 2024-10-13: ok
+  ENTSO-E res_forecast 2024-10-13 .. 2024-11-13: ok
+  ENTSO-E res_forecast 2024-11-13 .. 2024-12-14: ok
+  ENTSO-E res_forecast 2024-12-14 .. 2025-01-14: ok
+  ENTSO-E res_forecast 2025-01-14 .. 2025-02-14: ok
+  ENTSO-E res_forecast 2025-02-14 .. 2025-03-17: ok
+  ENTSO-E res_forecast 2025-03-17 .. 2025-04-17: ok
+  ENTSO-E res_forecast 2025-04-17 .. 2025-05-18: ok
+  ENTSO-E res_forecast 2025-05-18 .. 2025-06-18: ok
+  ENTSO-E res_forecast 2025-06-18 .. 2025-07-19: ok
+  ENTSO-E res_forecast 2025-07-19 .. 2025-08-19: ok
+  ENTSO-E res_forecast 2025-08-19 .. 2025-09-19: ok
+  ENTSO-E res_forecast 2025-09-19 .. 2025-10-20: ok
+  ENTSO-E res_forecast 2025-10-20 .. 2025-11-20: ok
+  ENTSO-E res_forecast 2025-11-20 .. 2025-12-21: ok
+  ENTSO-E res_forecast 2025-12-21 .. 2026-01-21: ok
+  ENTSO-E res_forecast 2026-01-21 .. 2026-02-21: ok
+  ENTSO-E res_forecast 2026-02-21 .. 2026-03-24: ok
+  ENTSO-E res_forecast 2026-03-24 .. 2026-04-24: ok
+  ENTSO-E res_forecast 2026-04-24 .. 2026-05-25: ok
+  ENTSO-E res_forecast 2026-05-25 .. 2026-06-25: ok
+  ENTSO-E res_forecast 2026-06-25 .. 2026-07-26: ok
+  ENTSO-E res_forecast 2026-07-26 .. 2026-08-26: ok
+  ENTSO-E res_forecast 2026-08-26 .. 2026-09-26: ok
+  ENTSO-E res_forecast 2026-09-26 .. 2026-10-27: ok
+  ENTSO-E res_forecast 2026-10-27 .. 2026-11-27: ok
+  ENTSO-E res_forecast 2026-11-27 .. 2026-11-30: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2023-01-01 .. 2023-02-01: ok
+  ENTSO-E generation 2023-02-01 .. 2023-03-04: ok
+  ENTSO-E generation 2023-03-04 .. 2023-04-04: ok
+  ENTSO-E generation 2023-04-04 .. 2023-05-05: ok
+  ENTSO-E generation 2023-05-05 .. 2023-06-05: ok
+  ENTSO-E generation 2023-06-05 .. 2023-07-06: ok
+  ENTSO-E generation 2023-07-06 .. 2023-08-06: ok
+  ENTSO-E generation 2023-08-06 .. 2023-09-06: ok
+  ENTSO-E generation 2023-09-06 .. 2023-10-07: ok
+  ENTSO-E generation 2023-10-07 .. 2023-11-07: ok
+  ENTSO-E generation 2023-11-07 .. 2023-12-08: ok
+  ENTSO-E generation 2023-12-08 .. 2024-01-08: ok
+  ENTSO-E generation 2024-01-08 .. 2024-02-08: ok
+  ENTSO-E generation 2024-02-08 .. 2024-03-10: ok
+  ENTSO-E generation 2024-03-10 .. 2024-04-10: ok
+  ENTSO-E generation 2024-04-10 .. 2024-05-11: ok
+  ENTSO-E generation 2024-05-11 .. 2024-06-11: ok
+  ENTSO-E generation 2024-06-11 .. 2024-07-12: ok
+  ENTSO-E generation 2024-07-12 .. 2024-08-12: ok
+  ENTSO-E generation 2024-08-12 .. 2024-09-12: ok
+  ENTSO-E generation 2024-09-12 .. 2024-10-13: ok
+  ENTSO-E generation 2024-10-13 .. 2024-11-13: ok
+  ENTSO-E generation 2024-11-13 .. 2024-12-14: ok
+  ENTSO-E generation 2024-12-14 .. 2025-01-14: ok
+  ENTSO-E generation 2025-01-14 .. 2025-02-14: ok
+  ENTSO-E generation 2025-02-14 .. 2025-03-17: ok
+  ENTSO-E generation 2025-03-17 .. 2025-04-17: ok
+  ENTSO-E generation 2025-04-17 .. 2025-05-18: ok
+  ENTSO-E generation 2025-05-18 .. 2025-06-18: ok
+  ENTSO-E generation 2025-06-18 .. 2025-07-19: ok
+  ENTSO-E generation 2025-07-19 .. 2025-08-19: ok
+  ENTSO-E generation 2025-08-19 .. 2025-09-19: ok
+  ENTSO-E generation 2025-09-19 .. 2025-10-20: ok
+  ENTSO-E generation 2025-10-20 .. 2025-11-20: ok
+  ENTSO-E generation 2025-11-20 .. 2025-12-21: ok
+  ENTSO-E generation 2025-12-21 .. 2026-01-21: ok
+  ENTSO-E generation 2026-01-21 .. 2026-02-21: ok
+  ENTSO-E generation 2026-02-21 .. 2026-03-24: ok
+  ENTSO-E generation 2026-03-24 .. 2026-04-24: ok
+  ENTSO-E generation 2026-04-24 .. 2026-05-25: ok
+  ENTSO-E generation 2026-05-25 .. 2026-06-25: ok
+  ENTSO-E generation 2026-06-25 .. 2026-07-26: ok
+  ENTSO-E generation 2026-07-26 .. 2026-08-26: ok
+  ENTSO-E generation 2026-08-26 .. 2026-09-26: ok
+  ENTSO-E generation 2026-09-26 .. 2026-10-27: ok
+  ENTSO-E generation 2026-10-27 .. 2026-11-27: ok
+  ENTSO-E generation 2026-11-27 .. 2026-11-30: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2023-01-01 .. 2023-02-01: ok
+  ENTSO-E load_actual 2023-02-01 .. 2023-03-04: ok
+  ENTSO-E load_actual 2023-03-04 .. 2023-04-04: ok
+  ENTSO-E load_actual 2023-04-04 .. 2023-05-05: ok
+  ENTSO-E load_actual 2023-05-05 .. 2023-06-05: ok
+  ENTSO-E load_actual 2023-06-05 .. 2023-07-06: ok
+  ENTSO-E load_actual 2023-07-06 .. 2023-08-06: ok
+  ENTSO-E load_actual 2023-08-06 .. 2023-09-06: ok
+  ENTSO-E load_actual 2023-09-06 .. 2023-10-07: ok
+  ENTSO-E load_actual 2023-10-07 .. 2023-11-07: ok
+  ENTSO-E load_actual 2023-11-07 .. 2023-12-08: ok
+  ENTSO-E load_actual 2023-12-08 .. 2024-01-08: ok
+  ENTSO-E load_actual 2024-01-08 .. 2024-02-08: ok
+  ENTSO-E load_actual 2024-02-08 .. 2024-03-10: ok
+  ENTSO-E load_actual 2024-03-10 .. 2024-04-10: ok
+  ENTSO-E load_actual 2024-04-10 .. 2024-05-11: ok
+  ENTSO-E load_actual 2024-05-11 .. 2024-06-11: ok
+  ENTSO-E load_actual 2024-06-11 .. 2024-07-12: ok
+  ENTSO-E load_actual 2024-07-12 .. 2024-08-12: ok
+  ENTSO-E load_actual 2024-08-12 .. 2024-09-12: ok
+  ENTSO-E load_actual 2024-09-12 .. 2024-10-13: ok
+  ENTSO-E load_actual 2024-10-13 .. 2024-11-13: ok
+  ENTSO-E load_actual 2024-11-13 .. 2024-12-14: ok
+  ENTSO-E load_actual 2024-12-14 .. 2025-01-14: ok
+  ENTSO-E load_actual 2025-01-14 .. 2025-02-14: ok
+  ENTSO-E load_actual 2025-02-14 .. 2025-03-17: ok
+  ENTSO-E load_actual 2025-03-17 .. 2025-04-17: ok
+  ENTSO-E load_actual 2025-04-17 .. 2025-05-18: ok
+  ENTSO-E load_actual 2025-05-18 .. 2025-06-18: ok
+  ENTSO-E load_actual 2025-06-18 .. 2025-07-19: ok
+  ENTSO-E load_actual 2025-07-19 .. 2025-08-19: ok
+  ENTSO-E load_actual 2025-08-19 .. 2025-09-19: ok
+  ENTSO-E load_actual 2025-09-19 .. 2025-10-20: ok
+  ENTSO-E load_actual 2025-10-20 .. 2025-11-20: ok
+  ENTSO-E load_actual 2025-11-20 .. 2025-12-21: ok
+  ENTSO-E load_actual 2025-12-21 .. 2026-01-21: ok
+  ENTSO-E load_actual 2026-01-21 .. 2026-02-21: ok
+  ENTSO-E load_actual 2026-02-21 .. 2026-03-24: ok
+  ENTSO-E load_actual 2026-03-24 .. 2026-04-24: ok
+  ENTSO-E load_actual 2026-04-24 .. 2026-05-25: ok
+  ENTSO-E load_actual 2026-05-25 .. 2026-06-25: ok
+  ENTSO-E load_actual 2026-06-25 .. 2026-07-26: ok
+  ENTSO-E load_actual 2026-07-26 .. 2026-08-26: ok
+  ENTSO-E load_actual 2026-08-26 .. 2026-09-26: ok
+  ENTSO-E load_actual 2026-09-26 .. 2026-10-27: ok
+  ENTSO-E load_actual 2026-10-27 .. 2026-11-27: ok
+  ENTSO-E load_actual 2026-11-27 .. 2026-11-30: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2023-01-01 .. 2023-02-01: 768 rows
+  Energy-Charts price 2023-02-01 .. 2023-03-04: 768 rows
+  Energy-Charts price 2023-03-04 .. 2023-04-04: 767 rows
+  Energy-Charts price 2023-04-04 .. 2023-05-05: 768 rows
+  Energy-Charts price 2023-05-05 .. 2023-06-05: 768 rows
+  Energy-Charts price 2023-06-05 .. 2023-07-06: 768 rows
+  Energy-Charts price 2023-07-06 .. 2023-08-06: 768 rows
+  Energy-Charts price 2023-08-06 .. 2023-09-06: 768 rows
+  Energy-Charts price 2023-09-06 .. 2023-10-07: 768 rows
+  Energy-Charts price 2023-10-07 .. 2023-11-07: 769 rows
+  Energy-Charts price 2023-11-07 .. 2023-12-08: 768 rows
+  Energy-Charts price 2023-12-08 .. 2024-01-08: 768 rows
+  Energy-Charts price 2024-01-08 .. 2024-02-08: 768 rows
+  Energy-Charts price 2024-02-08 .. 2024-03-10: 768 rows
+  Energy-Charts price 2024-03-10 .. 2024-04-10: 767 rows
+  Energy-Charts price 2024-04-10 .. 2024-05-11: 768 rows
+  Energy-Charts price 2024-05-11 .. 2024-06-11: 768 rows
+  Energy-Charts price 2024-06-11 .. 2024-07-12: 768 rows
+  Energy-Charts price 2024-07-12 .. 2024-08-12: 768 rows
+  Energy-Charts price 2024-08-12 .. 2024-09-12: 768 rows
+  Energy-Charts price 2024-09-12 .. 2024-10-13: 768 rows
+  Energy-Charts price 2024-10-13 .. 2024-11-13: 769 rows
+  Energy-Charts price 2024-11-13 .. 2024-12-14: 768 rows
+  Energy-Charts price 2024-12-14 .. 2025-01-14: 768 rows
+  Energy-Charts price 2025-01-14 .. 2025-02-14: 768 rows
+  Energy-Charts price 2025-02-14 .. 2025-03-17: 768 rows
+  Energy-Charts price 2025-03-17 .. 2025-04-17: 767 rows
+  Energy-Charts price 2025-04-17 .. 2025-05-18: 768 rows
+  Energy-Charts price 2025-05-18 .. 2025-06-18: 768 rows
+  Energy-Charts price 2025-06-18 .. 2025-07-19: 768 rows
+  Energy-Charts price 2025-07-19 .. 2025-08-19: 768 rows
+  Energy-Charts price 2025-08-19 .. 2025-09-19: 768 rows
+  Energy-Charts price 2025-09-19 .. 2025-10-20: 2208 rows
+  Energy-Charts price 2025-10-20 .. 2025-11-20: 3076 rows
+  Energy-Charts price 2025-11-20 .. 2025-12-21: 3072 rows
+  Energy-Charts price 2025-12-21 .. 2026-01-21: 3072 rows
+  Energy-Charts price 2026-01-21 .. 2026-02-21: 3072 rows
+  Energy-Charts price 2026-02-21 .. 2026-03-24: 3072 rows
+  Energy-Charts price 2026-03-24 .. 2026-04-24: 3068 rows
+  Energy-Charts price 2026-04-24 .. 2026-05-25: 3072 rows
+  Energy-Charts price 2026-05-25 .. 2026-06-25: 3072 rows
+  Energy-Charts price 2026-06-25 .. 2026-07-26: 3072 rows
+  Energy-Charts price 2026-07-26 .. 2026-08-26: 3072 rows
+  Energy-Charts price 2026-08-26 .. 2026-09-26: 3072 rows
+  Energy-Charts price 2026-09-26 .. 2026-10-27: 3076 rows
+  Energy-Charts price 2026-10-27 .. 2026-11-27: 3072 rows
+  Energy-Charts price 2026-11-27 .. 2026-11-30: 288 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 137760 values from 2023-01-01
+  SMARD smard_wind_onshore_forecast_mw: 137760 values from 2023-01-01
+  SMARD smard_wind_offshore_forecast_mw: 137760 values from 2023-01-01
+  SMARD smard_solar_forecast_mw: 137760 values from 2023-01-01
+  SMARD smard_wind_onshore_actual_mw: 137654 values from 2023-01-01
+  SMARD smard_wind_offshore_actual_mw: 137654 values from 2023-01-01
+  SMARD smard_solar_actual_mw: 137654 values from 2023-01-01
+  SMARD smard_load_actual_mw: 137653 values from 2023-01-01
+  SMARD smard_price_eur_mwh: 137664 values from 2023-01-01
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-11-29  (1 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-11-29  (1 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-11-29  (179 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-11-29  (1 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-09-29 00:00 .. 2026-11-28 00:00  (61 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-09-29 03:00 .. 2026-11-28 03:00  (61 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-09-29 06:00 .. 2026-11-28 06:00  (61 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-09-28 09:00 .. 2026-11-28 09:00  (62 unique)
+    backlog: 723 runs missing since 2026-04-01
+  ECMWF IFS Open-Meteo 00Z (issue)   2026-07-01 00:00 .. 2026-11-28 00:00  (151 unique)
+    backlog: 273 runs missing since 2025-10-01
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-11-28 19:00  (50 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-11-29 22:45  (137176 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-11-28 18:45  (137072 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-11-29 22:45  (64803 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-11-29 22:45  (137184 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-11-28 19:45  (137076 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-11-29 22:45  (64899 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-11-29 22:45  (137184 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-11-27  (2320 unique)
+exit code 0
+----- 2026-11-28 23:50:05 -----
+update_data.py started 2026-11-28 23:50:06
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+  new: 0
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-11-28 20Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 21Z: 2792 stations in domain
+  MOSMIX_S 2026-11-28 22Z: 2792 stations in domain
+  new: 3 (2026-11-28 20Z .. 2026-11-28 22Z)
+
+=== icon_om: recent runs ===
+icon_d2: 0 run(s) to fetch
+  new: 0
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-11-26 .. 2026-11-30: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-11-26 .. 2026-11-30: ok
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2026-11-26 .. 2026-11-30: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2026-11-25 .. 2026-11-30: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2026-11-25 .. 2026-11-30: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2026-11-26 .. 2026-11-30: 384 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 672 values from 2026-11-26
+  SMARD smard_wind_onshore_forecast_mw: 672 values from 2026-11-26
+  SMARD smard_wind_offshore_forecast_mw: 672 values from 2026-11-26
+  SMARD smard_solar_forecast_mw: 672 values from 2026-11-26
+  SMARD smard_wind_onshore_actual_mw: 573 values from 2026-11-26
+  SMARD smard_wind_offshore_actual_mw: 573 values from 2026-11-26
+  SMARD smard_solar_actual_mw: 573 values from 2026-11-26
+  SMARD smard_load_actual_mw: 572 values from 2026-11-26
+  SMARD smard_price_eur_mwh: 672 values from 2026-11-26
+
+=== TTF / EUA ===
+  commodities: 24 rows (1mo)
+
+=== icon_om: history backlog ===
+icon_d2: 45 run(s) to fetch
+  20 runs stored (last 2026-09-23 09Z)
+  40 runs stored (last 2026-09-18 09Z)
+  new: 45 (2026-09-28 06Z .. 2026-09-17 06Z)
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-11-29  (1 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-11-29  (1 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-11-29  (179 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-11-29  (1 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-09-18 00:00 .. 2026-11-28 00:00  (72 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-09-18 03:00 .. 2026-11-28 03:00  (72 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-09-17 06:00 .. 2026-11-28 06:00  (73 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-09-17 09:00 .. 2026-11-28 09:00  (73 unique)
+    backlog: 678 runs missing since 2026-04-01
+  ECMWF IFS Open-Meteo 00Z (issue)   2026-07-01 00:00 .. 2026-11-28 00:00  (151 unique)
+    backlog: 273 runs missing since 2025-10-01
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-11-28 22:00  (53 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-11-29 22:45  (137176 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-11-28 21:00  (137081 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-11-29 22:45  (64803 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-11-29 22:45  (137184 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-11-28 22:00  (137085 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-11-29 22:45  (64899 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-11-29 22:45  (137184 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-11-27  (2320 unique)
+exit code 0

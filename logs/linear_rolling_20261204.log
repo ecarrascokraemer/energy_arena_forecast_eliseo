@@ -1,0 +1,56 @@
+D-3_1200  naive_last 119.9  eiser  98.7  eiser_ext  93.5  linear_complex  81.5   (1535 s)
+D-2_1200  naive_last 121.1  eiser  89.7  eiser_ext  85.9  linear_complex  74.8   (1448 s)
+D-1_0700  naive_last  98.4  eiser  77.4  eiser_ext  72.6  linear_complex  65.4   (1194 s)
+D-1_0800  naive_last  98.4  eiser  77.4  eiser_ext  74.0  linear_complex  66.2   (1288 s)
+D-1_0900  naive_last  98.4  eiser  77.4  eiser_ext  74.0  linear_complex  66.1   (1189 s)
+D-1_1000  naive_last  98.4  eiser  77.4  eiser_ext  73.3  linear_complex  65.9   (1197 s)
+D-1_1100  naive_last  98.4  eiser  77.8  eiser_ext  73.6  linear_complex  64.8   (1147 s)
+D-1_1200  naive_last  98.4  eiser  77.8  eiser_ext  58.9  linear_complex  55.3   ( 747 s)
+
+Test RMSE [EUR/MWh], 2026-11-05 .. 2026-12-04, window 56 days
+          naive_last  eiser  eiser_ext  linear_complex
+cutoff                                                
+D-3_1200       119.9   98.7       93.5            81.5
+D-2_1200       121.1   89.7       85.9            74.8
+D-1_0700        98.4   77.4       72.6            65.4
+D-1_0800        98.4   77.4       74.0            66.2
+D-1_0900        98.4   77.4       74.0            66.1
+D-1_1000        98.4   77.4       73.3            65.9
+D-1_1100        98.4   77.8       73.6            64.8
+D-1_1200        98.4   77.8       58.9            55.3
+mean           103.9   81.7       75.7            67.5
+
+without the most extreme day (2026-12-03, max 994):
+          naive_last  eiser  eiser_ext  linear_complex
+cutoff                                                
+D-3_1200       100.1   76.7       70.1            65.2
+D-2_1200        96.4   62.9       61.7            57.2
+D-1_0700        68.4   50.8       45.6            41.9
+D-1_0800        68.4   50.8       47.0            40.9
+D-1_0900        68.4   50.8       47.0            40.8
+D-1_1000        68.4   50.8       46.8            41.3
+D-1_1100        68.4   50.4       46.4            40.6
+D-1_1200        68.4   50.4       31.5            29.3
+mean            75.9   55.5       49.5            44.7
+
+median daily RMSE over all (cut-off, day) cases:
+naive_last        52.9
+eiser             34.3
+eiser_ext         29.9
+linear_complex    30.8
+
+share of (cut-off, day) cases better than classic eiser:
+eiser_ext         0.59
+linear_complex    0.50
+
+D-1 12:00 vs. EXAA 10:15 price as forecast:
+  all days             exaa   38.1  naive_last   98.4  eiser   77.8  eiser_ext   58.9  linear_complex   55.3
+  without 2026-12-03   exaa   29.1  naive_last   68.4  eiser   50.4  eiser_ext   31.5  linear_complex   29.3
+  days on which the model beats EXAA: eiser 10%, eiser_ext 17%, linear_complex 27%
+
+ARMA(1,1) of linear_complex: phi median -0.15, theta median 0.35
+
+Training + prediction time per fit (one cut-off, one test day) [s]:
+  eiser           mean    4.7   max    7.4   total  19.0 min
+  eiser_ext       mean    4.8   max   10.3   total  19.1 min
+  linear_complex  mean   30.8   max   58.9   total 123.3 min

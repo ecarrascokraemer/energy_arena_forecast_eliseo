@@ -1,0 +1,108 @@
+
+=== ENTSO-E load ===
+  ENTSO-E load 2023-01-01 .. 2023-02-01: ok
+  ENTSO-E load 2023-02-01 .. 2023-03-04: ok
+  ENTSO-E load 2023-03-04 .. 2023-04-04: ok
+  ENTSO-E load 2023-04-04 .. 2023-05-05: ok
+  ENTSO-E load 2023-05-05 .. 2023-06-05: ok
+  ENTSO-E load 2023-06-05 .. 2023-07-06: ok
+  ENTSO-E load 2023-07-06 .. 2023-08-06: ok
+  ENTSO-E load 2023-08-06 .. 2023-09-06: ok
+  ENTSO-E load 2023-09-06 .. 2023-10-07: ok
+  ENTSO-E load 2023-10-07 .. 2023-11-07: ok
+  ENTSO-E load 2023-11-07 .. 2023-12-08: ok
+  ENTSO-E load 2023-12-08 .. 2024-01-08: ok
+  ENTSO-E load 2024-01-08 .. 2024-02-08: ok
+  ENTSO-E load 2024-02-08 .. 2024-03-10: ok
+  ENTSO-E load 2024-03-10 .. 2024-04-10: ok
+  ENTSO-E load 2024-04-10 .. 2024-05-11: ok
+  ENTSO-E load 2024-05-11 .. 2024-06-11: ok
+  ENTSO-E load 2024-06-11 .. 2024-07-12: ok
+  ENTSO-E load 2024-07-12 .. 2024-08-12: ok
+  ENTSO-E load 2024-08-12 .. 2024-09-12: ok
+  ENTSO-E load 2024-09-12 .. 2024-10-13: ok
+  ENTSO-E load 2024-10-13 .. 2024-11-13: ok
+  ENTSO-E load 2024-11-13 .. 2024-12-14: ok
+  ENTSO-E load 2024-12-14 .. 2025-01-14: ok
+  ENTSO-E load 2025-01-14 .. 2025-02-14: ok
+  ENTSO-E load 2025-02-14 .. 2025-03-17: ok
+  ENTSO-E load 2025-03-17 .. 2025-04-17: ok
+  ENTSO-E load 2025-04-17 .. 2025-05-18: ok
+  ENTSO-E load 2025-05-18 .. 2025-06-18: ok
+  ENTSO-E load 2025-06-18 .. 2025-07-19: ok
+  ENTSO-E load 2025-07-19 .. 2025-08-19: ok
+  ENTSO-E load 2025-08-19 .. 2025-09-19: ok
+  ENTSO-E load 2025-09-19 .. 2025-10-20: ok
+  ENTSO-E load 2025-10-20 .. 2025-11-20: ok
+  ENTSO-E load 2025-11-20 .. 2025-12-21: ok
+  ENTSO-E load 2025-12-21 .. 2026-01-21: ok
+  ENTSO-E load 2026-01-21 .. 2026-02-21: ok
+  ENTSO-E load 2026-02-21 .. 2026-03-24: ok
+  ENTSO-E load 2026-03-24 .. 2026-04-24: ok
+  ENTSO-E load 2026-04-24 .. 2026-05-25: ok
+  ENTSO-E load 2026-05-25 .. 2026-06-25: ok
+  ENTSO-E load 2026-06-25 .. 2026-07-26: ok
+  ENTSO-E load 2026-07-26 .. 2026-08-26: ok
+  ENTSO-E load 2026-08-26 .. 2026-09-26: ok
+  ENTSO-E load 2026-09-26 .. 2026-10-27: ok
+  ENTSO-E load 2026-10-27 .. 2026-11-27: ok
+  ENTSO-E load 2026-11-27 .. 2026-11-30: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2023-01-01 .. 2023-02-01: ok
+  ENTSO-E prices 2023-02-01 .. 2023-03-04: ok
+  ENTSO-E prices 2023-03-04 .. 2023-04-04: ok
+  ENTSO-E prices 2023-04-04 .. 2023-05-05: ok
+  ENTSO-E prices 2023-05-05 .. 2023-06-05: ok
+  ENTSO-E prices 2023-06-05 .. 2023-07-06: ok
+  ENTSO-E prices 2023-07-06 .. 2023-08-06: ok
+  ENTSO-E prices 2023-08-06 .. 2023-09-06: ok
+  ENTSO-E prices 2023-09-06 .. 2023-10-07: ok
+  ENTSO-E prices 2023-10-07 .. 2023-11-07: ok
+  ENTSO-E prices 2023-11-07 .. 2023-12-08: ok
+  ENTSO-E prices 2023-12-08 .. 2024-01-08: ok
+  ENTSO-E prices 2024-01-08 .. 2024-02-08: ok
+  ENTSO-E prices 2024-02-08 .. 2024-03-10: ok
+  ENTSO-E prices 2024-03-10 .. 2024-04-10: ok
+  ENTSO-E prices 2024-04-10 .. 2024-05-11: ok
+  ENTSO-E prices 2024-05-11 .. 2024-06-11: ok
+  ENTSO-E prices 2024-06-11 .. 2024-07-12: ok
+  ENTSO-E prices 2024-07-12 .. 2024-08-12: ok
+  ENTSO-E prices 2024-08-12 .. 2024-09-12: ok
+  ENTSO-E prices 2024-09-12 .. 2024-10-13: ok
+  ENTSO-E prices 2024-10-13 .. 2024-11-13: ok
+  ENTSO-E prices 2024-11-13 .. 2024-12-14: ok
+  ENTSO-E prices 2024-12-14 .. 2025-01-14: ok
+  ENTSO-E prices 2025-01-14 .. 2025-02-14: ok
+  ENTSO-E prices 2025-02-14 .. 2025-03-17: ok
+  ENTSO-E prices 2025-03-17 .. 2025-04-17: ok
+  ENTSO-E prices 2025-04-17 .. 2025-05-18: ok
+  ENTSO-E prices 2025-05-18 .. 2025-06-18: ok
+  ENTSO-E prices 2025-06-18 .. 2025-07-19: ok
+  ENTSO-E prices 2025-07-19 .. 2025-08-19: ok
+  ENTSO-E prices 2025-08-19 .. 2025-09-19: ok
+  ENTSO-E prices 2025-09-19 .. 2025-10-20: ok
+  ENTSO-E prices 2025-10-20 .. 2025-11-20: ok
+  ENTSO-E prices 2025-11-20 .. 2025-12-21: ok
+  ENTSO-E prices 2025-12-21 .. 2026-01-21: ok
+  ENTSO-E prices 2026-01-21 .. 2026-02-21: ok
+  ENTSO-E prices 2026-02-21 .. 2026-03-24: ok
+  ENTSO-E prices 2026-03-24 .. 2026-04-24: ok
+  ENTSO-E prices 2026-04-24 .. 2026-05-25: ok
+  ENTSO-E prices 2026-05-25 .. 2026-06-25: ok
+  ENTSO-E prices 2026-06-25 .. 2026-07-26: ok
+  ENTSO-E prices 2026-07-26 .. 2026-08-26: ok
+  ENTSO-E prices 2026-08-26 .. 2026-09-26: ok
+  ENTSO-E prices 2026-09-26 .. 2026-10-27: ok
+  ENTSO-E prices 2026-10-27 .. 2026-11-27: ok
+  ENTSO-E prices 2026-11-27 .. 2026-11-30: ok
+
+Data store coverage
+  ICON-D2 06Z (delivery_date)    2026-05-23 .. 2026-11-29  (179 unique, 4297 rows)
+  MOSMIX_S (issue_time)          2026-11-28 16:00:00+00:00 .. 2026-11-28 16:00:00+00:00  (1 unique, 120 rows)
+  ECMWF IFS (issue_time)         2026-07-30 00:00:00+00:00 .. 2026-11-28 00:00:00+00:00  (122 unique, 12444 rows)
+  Load forecast DA               2022-12-31 23:00:00+00:00 .. 2026-11-29 22:45:00+00:00  (137176 unique, 137176 rows)
+  Prices DA                      2022-12-31 23:00:00+00:00 .. 2026-11-29 22:45:00+00:00  (64803 unique, 64803 rows)
+  TTF / EUA (date)               2017-10-23 .. 2026-11-27  (2320 unique, 2320 rows)
+    ttf_close: from 2017-10-23, last 83.20
+    eua_close: from 2021-10-18, last 80.62

@@ -1,0 +1,931 @@
+----- 2026-12-02 02:50:04 -----
+update_data.py started 2026-12-02 02:50:05
+
+=== EXAA 10:15 auction (exaa.at, newest 2 delivery days) ===
+  EXAA: delivery days 2026-12-02, 2026-12-01
+auction     green  grey  market_coupling
+date                                    
+2026-12-01     48   240              240
+2026-12-02     48   240              240
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+ICON-D2 run 2026-12-02 00Z -> delivery 2026-12-03
+  ICON-D2 2026-12-02 00Z u_10m: ok
+  ICON-D2 2026-12-02 00Z v_10m: ok
+  ICON-D2 2026-12-02 00Z aswdir_s: ok
+  ICON-D2 2026-12-02 00Z aswdifd_s: ok
+  new: 1 (2026-12-03/00Z .. 2026-12-03/00Z)
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-12-01 22Z: 2792 stations in domain
+  MOSMIX_S 2026-12-01 23Z: 2792 stations in domain
+  MOSMIX_S 2026-12-02 00Z: 2792 stations in domain
+  MOSMIX_S 2026-12-02 01Z: 2792 stations in domain
+  new: 4 (2026-12-01 22Z .. 2026-12-02 01Z)
+
+=== icon_om: recent runs ===
+icon_d2: 0 run(s) to fetch
+  new: 0
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2026-11-28 .. 2026-12-04: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2026-11-28 .. 2026-12-04: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2026-11-29 .. 2026-12-04: 384 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 960 values from 2026-11-29
+  SMARD smard_wind_onshore_forecast_mw: 960 values from 2026-11-29
+  SMARD smard_wind_offshore_forecast_mw: 960 values from 2026-11-29
+  SMARD smard_solar_forecast_mw: 960 values from 2026-11-29
+  SMARD smard_wind_onshore_actual_mw: 873 values from 2026-11-29
+  SMARD smard_wind_offshore_actual_mw: 873 values from 2026-11-29
+  SMARD smard_solar_actual_mw: 873 values from 2026-11-29
+  SMARD smard_load_actual_mw: 872 values from 2026-11-29
+  SMARD smard_price_eur_mwh: 960 values from 2026-11-29
+
+=== Regelleistung (regelleistung.net) ===
+  regelleistung.net up to 2026-12-01
+  regelleistung.net up to 2026-12-03
+
+=== TTF / EUA ===
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$TTF=F: possibly delisted; no price data found  (period=1mo)
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$CO2.L: possibly delisted; no price data found  (period=1mo)
+  commodities: 22 rows (1mo)
+
+=== Open-Meteo history backlog (newest first) ===
+icon_d2+ecmwf_ifs: 45 run(s) to fetch
+  20 runs stored (last ecmwf 2025-11-19 00Z)
+  40 runs stored (last ecmwf 2025-10-30 00Z)
+  new: 45 (ecmwf 2025-12-08 00Z .. ecmwf 2025-10-25 00Z)
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-12-03  (5 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-12-02  (4 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-12-02  (182 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-12-02  (3 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-04-02 00:00 .. 2026-12-01 00:00  (243 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-04-02 03:00 .. 2026-12-01 03:00  (243 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-04-02 06:00 .. 2026-12-01 06:00  (244 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-04-02 09:00 .. 2026-12-01 09:00  (243 unique)
+    backlog: 0 runs missing since 2026-04-01
+  ECMWF IFS Open-Meteo 00Z (issue)   2025-10-25 00:00 .. 2026-12-01 00:00  (402 unique)
+    backlog: 24 runs missing since 2025-10-01
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-12-02 01:00  (128 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-12-02 22:45  (137464 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-12-02 00:00  (137381 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-12-02 22:45  (65091 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-12-02 22:45  (137472 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-12-02 01:15  (137386 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-12-02 22:45  (65187 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-12-02 22:45  (137472 unique)
+  Regelleistung capacity (day)       2025-10-01 00:00 .. 2026-12-02 00:00  (428 unique)
+  Regelleistung energy (day)         2025-10-01 00:00 .. 2026-12-01 00:00  (427 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-12-01  (2322 unique)
+  EXAA 10:15 DE (delivery day)       2026-12-01 00:00 .. 2026-12-02 00:00  (2 unique)
+exit code 0
+----- 2026-12-02 05:50:04 -----
+update_data.py started 2026-12-02 05:50:05
+
+=== EXAA 10:15 auction (exaa.at, newest 2 delivery days) ===
+  EXAA: delivery days 2026-12-02, 2026-12-01
+auction     green  grey  market_coupling
+date                                    
+2026-12-01     48   240              240
+2026-12-02     48   240              240
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+ICON-D2 run 2026-12-02 03Z -> delivery 2026-12-03
+  ICON-D2 2026-12-02 03Z u_10m: ok
+  ICON-D2 2026-12-02 03Z v_10m: ok
+  ICON-D2 2026-12-02 03Z aswdir_s: ok
+  ICON-D2 2026-12-02 03Z aswdifd_s: ok
+  new: 1 (2026-12-03/03Z .. 2026-12-03/03Z)
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-12-02 02Z: 2792 stations in domain
+  MOSMIX_S 2026-12-02 03Z: 2792 stations in domain
+  MOSMIX_S 2026-12-02 04Z: 2792 stations in domain
+  new: 3 (2026-12-02 02Z .. 2026-12-02 04Z)
+
+=== icon_om: recent runs ===
+icon_d2: 1 run(s) to fetch
+  new: 1 (icon_om 2026-12-02 00Z .. icon_om 2026-12-02 00Z)
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2026-11-29 .. 2026-12-04: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2026-11-29 .. 2026-12-04: 384 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 960 values from 2026-11-29
+  SMARD smard_wind_onshore_forecast_mw: 960 values from 2026-11-29
+  SMARD smard_wind_offshore_forecast_mw: 960 values from 2026-11-29
+  SMARD smard_solar_forecast_mw: 960 values from 2026-11-29
+  SMARD smard_wind_onshore_actual_mw: 886 values from 2026-11-29
+  SMARD smard_wind_offshore_actual_mw: 886 values from 2026-11-29
+  SMARD smard_solar_actual_mw: 886 values from 2026-11-29
+  SMARD smard_load_actual_mw: 885 values from 2026-11-29
+  SMARD smard_price_eur_mwh: 960 values from 2026-11-29
+
+=== Regelleistung (regelleistung.net) ===
+  regelleistung.net up to 2026-12-01
+  regelleistung.net up to 2026-12-03
+
+=== TTF / EUA ===
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$TTF=F: possibly delisted; no price data found  (period=1mo)
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$CO2.L: possibly delisted; no price data found  (period=1mo)
+  commodities: 22 rows (1mo)
+
+=== Open-Meteo history backlog (newest first) ===
+icon_d2+ecmwf_ifs: 24 run(s) to fetch
+  20 runs stored (last ecmwf 2025-10-05 00Z)
+  new: 24 (ecmwf 2025-10-24 00Z .. ecmwf 2025-10-01 00Z)
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-12-03  (5 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-12-03  (5 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-12-02  (182 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-12-02  (3 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-04-02 00:00 .. 2026-12-02 00:00  (244 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-04-02 03:00 .. 2026-12-01 03:00  (243 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-04-02 06:00 .. 2026-12-01 06:00  (244 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-04-02 09:00 .. 2026-12-01 09:00  (243 unique)
+    backlog: 0 runs missing since 2026-04-01
+  ECMWF IFS Open-Meteo 00Z (issue)   2025-10-01 00:00 .. 2026-12-01 00:00  (426 unique)
+    backlog: 0 runs missing since 2025-10-01
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-12-02 04:00  (131 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-12-02 22:45  (137464 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-12-02 03:00  (137393 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-12-02 22:45  (65091 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-12-02 22:45  (137472 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-12-02 04:15  (137398 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-12-02 22:45  (65187 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-12-02 22:45  (137472 unique)
+  Regelleistung capacity (day)       2025-10-01 00:00 .. 2026-12-02 00:00  (428 unique)
+  Regelleistung energy (day)         2025-10-01 00:00 .. 2026-12-01 00:00  (427 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-12-01  (2322 unique)
+  EXAA 10:15 DE (delivery day)       2026-12-01 00:00 .. 2026-12-02 00:00  (2 unique)
+exit code 0
+----- 2026-12-02 08:58:46 -----
+update_data.py started 2026-12-02 08:58:48
+
+=== EXAA 10:15 auction (exaa.at, newest 2 delivery days) ===
+  EXAA: delivery days 2026-12-02, 2026-12-01
+auction     green  grey  market_coupling
+date                                    
+2026-12-01     48   240              240
+2026-12-02     48   240              240
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+ICON-D2 run 2026-12-02 06Z -> delivery 2026-12-03
+  ICON-D2 2026-12-02 06Z u_10m: ok
+Traceback (most recent call last):
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/response.py", line 929, in _error_catcher
+    yield
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/response.py", line 1046, in _raw_read
+    data = self._fp_read(amt, read1=read1) if not fp_closed else b""
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/response.py", line 1029, in _fp_read
+    return self._fp.read(amt) if amt is not None else self._fp.read()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/http/client.py", line 465, in read
+    s = self.fp.read(amt)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1274, in recv_into
+    return self.read(nbytes, buffer)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1130, in read
+    return self._sslobj.read(len, buffer)
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/update_data.py", line 59, in _run
+    result = func(*args, **kwargs)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/data_pipeline/icon_d2.py", line 305, in update
+    append(process_run(issue, run_hour))
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/data_pipeline/icon_d2.py", line 194, in process_run
+    list(pool.map(_download, urls, targets))
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/concurrent/futures/_base.py", line 609, in result_iterator
+    yield fs.pop().result()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/concurrent/futures/_base.py", line 446, in result
+    return self.__get_result()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/concurrent/futures/_base.py", line 391, in __get_result
+    raise self._exception
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/data_pipeline/icon_d2.py", line 85, in _download
+    shutil.copyfileobj(response.raw, handle)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/shutil.py", line 195, in copyfileobj
+    buf = fsrc_read(length)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/response.py", line 1134, in read
+    data = self._raw_read(amt)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/response.py", line 1045, in _raw_read
+    with self._error_catcher():
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/response.py", line 934, in _error_catcher
+    raise ReadTimeoutError(self._pool, None, "Read timed out.") from e  # type: ignore[arg-type]
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='opendata.dwd.de', port=443): Read timed out.
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-12-02 05Z: 2792 stations in domain
+  MOSMIX_S 2026-12-02 06Z: 2792 stations in domain
+  MOSMIX_S 2026-12-02 07Z: 2792 stations in domain
+  new: 3 (2026-12-02 05Z .. 2026-12-02 07Z)
+
+=== icon_om: recent runs ===
+icon_d2: 1 run(s) to fetch
+  new: 1 (icon_om 2026-12-02 03Z .. icon_om 2026-12-02 03Z)
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 1 run(s) to fetch
+  new: 1 (ecmwf 2026-12-02 00Z .. ecmwf 2026-12-02 00Z)
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2026-11-29 .. 2026-12-04: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2026-11-29 .. 2026-12-04: 384 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 960 values from 2026-11-29
+  SMARD smard_wind_onshore_forecast_mw: 960 values from 2026-11-29
+  SMARD smard_wind_offshore_forecast_mw: 960 values from 2026-11-29
+  SMARD smard_solar_forecast_mw: 960 values from 2026-11-29
+  SMARD smard_wind_onshore_actual_mw: 898 values from 2026-11-29
+  SMARD smard_wind_offshore_actual_mw: 898 values from 2026-11-29
+  SMARD smard_solar_actual_mw: 898 values from 2026-11-29
+  SMARD smard_load_actual_mw: 897 values from 2026-11-29
+  SMARD smard_price_eur_mwh: 960 values from 2026-11-29
+
+=== Regelleistung (regelleistung.net) ===
+  regelleistung.net up to 2026-12-01
+  regelleistung.net up to 2026-12-03
+
+=== TTF / EUA ===
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$TTF=F: possibly delisted; no price data found  (period=1mo)
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$CO2.L: possibly delisted; no price data found  (period=1mo)
+  commodities: 23 rows (1mo)
+
+=== Open-Meteo history backlog (newest first) ===
+icon_d2+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-12-03  (5 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-12-03  (5 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-12-02  (182 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-12-02  (3 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-04-02 00:00 .. 2026-12-02 00:00  (244 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-04-02 03:00 .. 2026-12-02 03:00  (244 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-04-02 06:00 .. 2026-12-01 06:00  (244 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-04-02 09:00 .. 2026-12-01 09:00  (243 unique)
+    backlog: 0 runs missing since 2026-04-01
+  ECMWF IFS Open-Meteo 00Z (issue)   2025-10-01 00:00 .. 2026-12-02 00:00  (427 unique)
+    backlog: 0 runs missing since 2025-10-01
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-12-02 07:00  (134 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-12-02 22:45  (137464 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-12-02 06:15  (137406 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-12-02 22:45  (65091 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-12-02 22:45  (137472 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-12-02 07:15  (137410 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-12-02 22:45  (65187 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-12-02 22:45  (137472 unique)
+  Regelleistung capacity (day)       2025-10-01 00:00 .. 2026-12-03 00:00  (429 unique)
+  Regelleistung energy (day)         2025-10-01 00:00 .. 2026-12-01 00:00  (427 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-12-02  (2323 unique)
+  EXAA 10:15 DE (delivery day)       2026-12-01 00:00 .. 2026-12-02 00:00  (2 unique)
+exit code 1
+----- 2026-12-02 11:41:17 -----
+update_data.py started 2026-12-02 11:41:19
+
+=== EXAA 10:15 auction (exaa.at, newest 2 delivery days) ===
+  EXAA: delivery days 2026-12-02, 2026-12-01
+auction     green  grey  market_coupling
+date                                    
+2026-12-01     48   240              240
+2026-12-02     48   240              240
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+ICON-D2 run 2026-12-02 06Z -> delivery 2026-12-03
+  ICON-D2 2026-12-02 06Z u_10m: ok
+  ICON-D2 2026-12-02 06Z v_10m: ok
+  ICON-D2 2026-12-02 06Z aswdir_s: ok
+  ICON-D2 2026-12-02 06Z aswdifd_s: ok
+ICON-D2 run 2026-12-02 09Z -> delivery 2026-12-03
+  ICON-D2 2026-12-02 09Z u_10m: ok
+  ICON-D2 2026-12-02 09Z v_10m: ok
+  ICON-D2 2026-12-02 09Z aswdir_s: ok
+Traceback (most recent call last):
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/response.py", line 929, in _error_catcher
+    yield
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/response.py", line 1046, in _raw_read
+    data = self._fp_read(amt, read1=read1) if not fp_closed else b""
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/response.py", line 1029, in _fp_read
+    return self._fp.read(amt) if amt is not None else self._fp.read()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/http/client.py", line 465, in read
+    s = self.fp.read(amt)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1274, in recv_into
+    return self.read(nbytes, buffer)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1130, in read
+    return self._sslobj.read(len, buffer)
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/update_data.py", line 59, in _run
+    result = func(*args, **kwargs)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/data_pipeline/icon_d2.py", line 305, in update
+    append(process_run(issue, run_hour))
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/data_pipeline/icon_d2.py", line 194, in process_run
+    list(pool.map(_download, urls, targets))
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/concurrent/futures/_base.py", line 609, in result_iterator
+    yield fs.pop().result()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/concurrent/futures/_base.py", line 446, in result
+    return self.__get_result()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/concurrent/futures/_base.py", line 391, in __get_result
+    raise self._exception
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/data_pipeline/icon_d2.py", line 85, in _download
+    shutil.copyfileobj(response.raw, handle)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/shutil.py", line 195, in copyfileobj
+    buf = fsrc_read(length)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/response.py", line 1134, in read
+    data = self._raw_read(amt)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/response.py", line 1045, in _raw_read
+    with self._error_catcher():
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/response.py", line 934, in _error_catcher
+    raise ReadTimeoutError(self._pool, None, "Read timed out.") from e  # type: ignore[arg-type]
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='opendata.dwd.de', port=443): Read timed out.
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-12-02 08:00:00+00:00: skipped (('Connection broken: IncompleteRead(13024943 bytes read, 21620501 more expected)', IncompleteRead(13024943 bytes read, 21620501 more expected)))
+  MOSMIX_S 2026-12-02 09:00:00+00:00: skipped (('Connection broken: IncompleteRead(19267247 bytes read, 15349880 more expected)', IncompleteRead(19267247 bytes read, 15349880 more expected)))
+  MOSMIX_S 2026-12-02 10Z: 2792 stations in domain
+  new: 1 (2026-12-02 10Z .. 2026-12-02 10Z)
+
+=== icon_om: recent runs ===
+icon_d2: 2 run(s) to fetch
+  new: 2 (icon_om 2026-12-02 09Z .. icon_om 2026-12-02 06Z)
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2026-11-29 .. 2026-12-04: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2026-11-29 .. 2026-12-04: 384 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 1056 values from 2026-11-29
+  SMARD smard_wind_onshore_forecast_mw: 960 values from 2026-11-29
+  SMARD smard_wind_offshore_forecast_mw: 960 values from 2026-11-29
+  SMARD smard_solar_forecast_mw: 960 values from 2026-11-29
+  SMARD smard_wind_onshore_actual_mw: 912 values from 2026-11-29
+  SMARD smard_wind_offshore_actual_mw: 912 values from 2026-11-29
+  SMARD smard_solar_actual_mw: 912 values from 2026-11-29
+  SMARD smard_load_actual_mw: 911 values from 2026-11-29
+  SMARD smard_price_eur_mwh: 960 values from 2026-11-29
+
+=== Regelleistung (regelleistung.net) ===
+  regelleistung.net up to 2026-12-01
+  regelleistung.net up to 2026-12-03
+
+=== TTF / EUA ===
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$TTF=F: possibly delisted; no price data found  (period=1mo)
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$CO2.L: possibly delisted; no price data found  (period=1mo)
+  commodities: 23 rows (1mo)
+
+=== Open-Meteo history backlog (newest first) ===
+icon_d2+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-12-03  (5 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-12-03  (5 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-12-03  (183 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-12-02  (3 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-04-02 00:00 .. 2026-12-02 00:00  (244 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-04-02 03:00 .. 2026-12-02 03:00  (244 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-04-02 06:00 .. 2026-12-02 06:00  (245 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-04-02 09:00 .. 2026-12-02 09:00  (244 unique)
+    backlog: 0 runs missing since 2026-04-01
+  ECMWF IFS Open-Meteo 00Z (issue)   2025-10-01 00:00 .. 2026-12-02 00:00  (427 unique)
+    backlog: 0 runs missing since 2025-10-01
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-12-02 10:00  (135 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-12-03 22:45  (137560 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-12-02 09:45  (137420 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-12-02 22:45  (65091 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-12-02 22:45  (137472 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-12-02 10:45  (137424 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-12-02 22:45  (65187 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-12-03 22:45  (137568 unique)
+  Regelleistung capacity (day)       2025-10-01 00:00 .. 2026-12-03 00:00  (429 unique)
+  Regelleistung energy (day)         2025-10-01 00:00 .. 2026-12-01 00:00  (427 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-12-02  (2323 unique)
+  EXAA 10:15 DE (delivery day)       2026-12-01 00:00 .. 2026-12-02 00:00  (2 unique)
+exit code 1
+----- 2026-12-02 14:50:02 -----
+update_data.py started 2026-12-02 14:50:03
+
+=== EXAA 10:15 auction (exaa.at, newest 2 delivery days) ===
+  EXAA: delivery days 2026-12-03, 2026-12-02
+auction     green  grey  market_coupling
+date                                    
+2026-12-02     48   240              240
+2026-12-03     48   240              240
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+ICON-D2 run 2026-12-02 09Z -> delivery 2026-12-03
+  ICON-D2 2026-12-02 09Z u_10m: ok
+  ICON-D2 2026-12-02 09Z v_10m: ok
+  ICON-D2 2026-12-02 09Z aswdir_s: ok
+  ICON-D2 2026-12-02 09Z aswdifd_s: ok
+  new: 1 (2026-12-03/09Z .. 2026-12-03/09Z)
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-12-02 08Z: 2792 stations in domain
+  MOSMIX_S 2026-12-02 09Z: 2792 stations in domain
+  MOSMIX_S 2026-12-02 11Z: 2792 stations in domain
+  MOSMIX_S 2026-12-02 12Z: 2792 stations in domain
+  MOSMIX_S 2026-12-02 13Z: 2792 stations in domain
+  new: 5 (2026-12-02 08Z .. 2026-12-02 13Z)
+
+=== icon_om: recent runs ===
+icon_d2: 0 run(s) to fetch
+  new: 0
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-11-30 .. 2026-12-04: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2026-11-29 .. 2026-12-04: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2026-11-29 .. 2026-12-04: 480 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 1056 values from 2026-11-30
+  SMARD smard_wind_onshore_forecast_mw: 960 values from 2026-11-30
+  SMARD smard_wind_offshore_forecast_mw: 960 values from 2026-11-30
+  SMARD smard_solar_forecast_mw: 960 values from 2026-11-30
+  SMARD smard_wind_onshore_actual_mw: 922 values from 2026-11-30
+  SMARD smard_wind_offshore_actual_mw: 922 values from 2026-11-30
+  SMARD smard_solar_actual_mw: 922 values from 2026-11-30
+  SMARD smard_load_actual_mw: 921 values from 2026-11-30
+  SMARD smard_price_eur_mwh: 1056 values from 2026-11-30
+
+=== Regelleistung (regelleistung.net) ===
+  regelleistung.net up to 2026-12-01
+  regelleistung.net up to 2026-12-03
+
+=== TTF / EUA ===
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$TTF=F: possibly delisted; no price data found  (period=1mo)
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$CO2.L: possibly delisted; no price data found  (period=1mo)
+  commodities: 23 rows (1mo)
+
+=== Open-Meteo history backlog (newest first) ===
+icon_d2+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-12-03  (5 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-12-03  (5 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-12-03  (183 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-12-03  (4 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-04-02 00:00 .. 2026-12-02 00:00  (244 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-04-02 03:00 .. 2026-12-02 03:00  (244 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-04-02 06:00 .. 2026-12-02 06:00  (245 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-04-02 09:00 .. 2026-12-02 09:00  (244 unique)
+    backlog: 0 runs missing since 2026-04-01
+  ECMWF IFS Open-Meteo 00Z (issue)   2025-10-01 00:00 .. 2026-12-02 00:00  (427 unique)
+    backlog: 0 runs missing since 2025-10-01
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-12-02 13:00  (140 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-12-03 22:45  (137560 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-12-02 12:00  (137429 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-12-03 22:45  (65187 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-12-02 22:45  (137472 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-12-02 13:15  (137434 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-12-03 22:45  (65283 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-12-03 22:45  (137568 unique)
+  Regelleistung capacity (day)       2025-10-01 00:00 .. 2026-12-03 00:00  (429 unique)
+  Regelleistung energy (day)         2025-10-01 00:00 .. 2026-12-01 00:00  (427 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-12-02  (2323 unique)
+  EXAA 10:15 DE (delivery day)       2026-12-01 00:00 .. 2026-12-03 00:00  (3 unique)
+exit code 0
+----- 2026-12-02 17:50:05 -----
+update_data.py started 2026-12-02 17:50:06
+
+=== EXAA 10:15 auction (exaa.at, newest 2 delivery days) ===
+  EXAA: delivery days 2026-12-03, 2026-12-02
+auction     green  grey  market_coupling
+date                                    
+2026-12-02     48   240              240
+2026-12-03     48   240              240
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+  new: 0
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-12-02 14Z: 2792 stations in domain
+  MOSMIX_S 2026-12-02 15Z: 2792 stations in domain
+  MOSMIX_S 2026-12-02 16Z: 2792 stations in domain
+  new: 3 (2026-12-02 14Z .. 2026-12-02 16Z)
+
+=== icon_om: recent runs ===
+icon_d2: 0 run(s) to fetch
+  new: 0
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-11-30 .. 2026-12-04: ok
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-11-30 .. 2026-12-04: ok
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2026-11-29 .. 2026-12-04: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2026-11-30 .. 2026-12-04: 384 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 1056 values from 2026-11-30
+  SMARD smard_wind_onshore_forecast_mw: 960 values from 2026-11-30
+  SMARD smard_wind_offshore_forecast_mw: 960 values from 2026-11-30
+  SMARD smard_solar_forecast_mw: 960 values from 2026-11-30
+  SMARD smard_wind_onshore_actual_mw: 934 values from 2026-11-30
+  SMARD smard_wind_offshore_actual_mw: 934 values from 2026-11-30
+  SMARD smard_solar_actual_mw: 934 values from 2026-11-30
+  SMARD smard_load_actual_mw: 933 values from 2026-11-30
+  SMARD smard_price_eur_mwh: 1056 values from 2026-11-30
+
+=== Regelleistung (regelleistung.net) ===
+  regelleistung.net up to 2026-12-01
+  regelleistung.net up to 2026-12-03
+
+=== TTF / EUA ===
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$TTF=F: possibly delisted; no price data found  (period=1mo)
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$CO2.L: possibly delisted; no price data found  (period=1mo)
+  commodities: 23 rows (1mo)
+
+=== Open-Meteo history backlog (newest first) ===
+icon_d2+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-12-03  (5 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-12-03  (5 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-12-03  (183 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-12-03  (4 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-04-02 00:00 .. 2026-12-02 00:00  (244 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-04-02 03:00 .. 2026-12-02 03:00  (244 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-04-02 06:00 .. 2026-12-02 06:00  (245 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-04-02 09:00 .. 2026-12-02 09:00  (244 unique)
+    backlog: 0 runs missing since 2026-04-01
+  ECMWF IFS Open-Meteo 00Z (issue)   2025-10-01 00:00 .. 2026-12-02 00:00  (427 unique)
+    backlog: 0 runs missing since 2025-10-01
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-12-02 16:00  (143 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-12-03 22:45  (137560 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-12-02 15:00  (137441 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-12-03 22:45  (65187 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-12-02 22:45  (137472 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-12-02 16:15  (137446 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-12-03 22:45  (65283 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-12-03 22:45  (137568 unique)
+  Regelleistung capacity (day)       2025-10-01 00:00 .. 2026-12-03 00:00  (429 unique)
+  Regelleistung energy (day)         2025-10-01 00:00 .. 2026-12-01 00:00  (427 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-12-02  (2323 unique)
+  EXAA 10:15 DE (delivery day)       2026-12-01 00:00 .. 2026-12-03 00:00  (3 unique)
+exit code 0
+----- 2026-12-02 20:50:05 -----
+update_data.py started 2026-12-02 20:50:06
+
+=== EXAA 10:15 auction (exaa.at, newest 2 delivery days) ===
+  EXAA: delivery days 2026-12-03, 2026-12-02
+auction     green  grey  market_coupling
+date                                    
+2026-12-02     48   240              240
+2026-12-03     48   240              240
+
+=== ICON-D2 DWD grid (00/03/06/09Z) ===
+  new: 0
+
+=== MOSMIX_S ===
+  MOSMIX_S 2026-12-02 17Z: 2792 stations in domain
+  MOSMIX_S 2026-12-02 18Z: 2792 stations in domain
+  MOSMIX_S 2026-12-02 19Z: 2792 stations in domain
+  new: 3 (2026-12-02 17Z .. 2026-12-02 19Z)
+
+=== icon_om: recent runs ===
+icon_d2: 0 run(s) to fetch
+  new: 0
+
+=== ecmwf: recent runs ===
+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+=== ENTSO-E load ===
+  ENTSO-E load 2026-11-30 .. 2026-12-04: HTTPError
+
+=== ENTSO-E prices ===
+  ENTSO-E prices 2026-11-30 .. 2026-12-04: HTTPError
+
+=== ENTSO-E res_forecast ===
+  ENTSO-E res_forecast 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E generation ===
+  ENTSO-E generation 2026-11-29 .. 2026-12-04: ok
+
+=== ENTSO-E load_actual ===
+  ENTSO-E load_actual 2026-11-29 .. 2026-12-04: ok
+
+=== Energy-Charts price ===
+  Energy-Charts price 2026-11-30 .. 2026-12-04: 384 rows
+
+=== SMARD ===
+  SMARD smard_load_forecast_mw: 1056 values from 2026-11-30
+  SMARD smard_wind_onshore_forecast_mw: 960 values from 2026-11-30
+  SMARD smard_wind_offshore_forecast_mw: 960 values from 2026-11-30
+  SMARD smard_solar_forecast_mw: 960 values from 2026-11-30
+  SMARD smard_wind_onshore_actual_mw: 934 values from 2026-11-30
+  SMARD smard_wind_offshore_actual_mw: 934 values from 2026-11-30
+  SMARD smard_solar_actual_mw: 934 values from 2026-11-30
+  SMARD smard_load_actual_mw: 933 values from 2026-11-30
+  SMARD smard_price_eur_mwh: 1056 values from 2026-11-30
+
+=== Regelleistung (regelleistung.net) ===
+  regelleistung.net up to 2026-12-01
+  regelleistung.net up to 2026-12-03
+
+=== TTF / EUA ===
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$TTF=F: possibly delisted; no price data found  (period=1mo)
+Cookie/crumb fetch failed (SSLError), continuing without crumb
+$CO2.L: possibly delisted; no price data found  (period=1mo)
+  commodities: 23 rows (1mo)
+
+=== Open-Meteo history backlog (newest first) ===
+icon_d2+ecmwf_ifs: 0 run(s) to fetch
+  new: 0
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-12-03  (5 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-12-03  (5 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-12-03  (183 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-12-03  (4 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-04-02 00:00 .. 2026-12-02 00:00  (244 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-04-02 03:00 .. 2026-12-02 03:00  (244 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-04-02 06:00 .. 2026-12-02 06:00  (245 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-04-02 09:00 .. 2026-12-02 09:00  (244 unique)
+    backlog: 0 runs missing since 2026-04-01
+  ECMWF IFS Open-Meteo 00Z (issue)   2025-10-01 00:00 .. 2026-12-02 00:00  (427 unique)
+    backlog: 0 runs missing since 2025-10-01
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-12-02 19:00  (146 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-12-03 22:45  (137560 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-12-02 15:15  (137442 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-12-03 22:45  (65187 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-12-02 22:45  (137472 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-12-02 16:15  (137446 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-12-03 22:45  (65283 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-12-03 22:45  (137568 unique)
+  Regelleistung capacity (day)       2025-10-01 00:00 .. 2026-12-03 00:00  (429 unique)
+  Regelleistung energy (day)         2025-10-01 00:00 .. 2026-12-01 00:00  (427 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-12-02  (2323 unique)
+  EXAA 10:15 DE (delivery day)       2026-12-01 00:00 .. 2026-12-03 00:00  (3 unique)
+exit code 0
+----- 2026-12-02 21:26:17 -----
+update_data.py started 2026-12-02 21:26:17
+
+=== ICON-D2 previous_day1 (Open-Meteo Previous Runs, history proxy) ===
+  ICON-D2 previous_day1 2025-10-01 .. 2025-10-14
+  ICON-D2 previous_day1 2025-10-15 .. 2025-10-28
+  ICON-D2 previous_day1 2025-10-29 .. 2025-11-11
+  ICON-D2 previous_day1 2025-11-12 .. 2025-11-25
+  ICON-D2 previous_day1 2025-11-26 .. 2025-12-09
+  ICON-D2 previous_day1 2025-12-10 .. 2025-12-23
+  ICON-D2 previous_day1 2025-12-24 .. 2026-01-06
+  ICON-D2 previous_day1 2026-01-07 .. 2026-01-20
+  ICON-D2 previous_day1 2026-01-21 .. 2026-02-03
+  ICON-D2 previous_day1 2026-02-04 .. 2026-02-17
+  ICON-D2 previous_day1 2026-02-18 .. 2026-03-03
+  ICON-D2 previous_day1 2026-03-04 .. 2026-03-17
+  ICON-D2 previous_day1 2026-03-18 .. 2026-03-31
+  ICON-D2 previous_day1 2026-04-01 .. 2026-04-14
+  ICON-D2 previous_day1 2026-04-15 .. 2026-04-28
+  ICON-D2 previous_day1 2026-04-29 .. 2026-05-12
+  ICON-D2 previous_day1 2026-05-13 .. 2026-05-26
+  ICON-D2 previous_day1 2026-05-27 .. 2026-06-09
+  ICON-D2 previous_day1 2026-06-10 .. 2026-06-23
+  ICON-D2 previous_day1 2026-06-24 .. 2026-07-07
+  ICON-D2 previous_day1 2026-07-08 .. 2026-07-21
+  ICON-D2 previous_day1 2026-07-22 .. 2026-08-04
+  ICON-D2 previous_day1 2026-08-05 .. 2026-08-18
+  ICON-D2 previous_day1 2026-08-19 .. 2026-09-01
+  ICON-D2 previous_day1 2026-09-02 .. 2026-09-15
+  ICON-D2 previous_day1 2026-09-16 .. 2026-09-29
+  ICON-D2 previous_day1 2026-09-30 .. 2026-10-13
+  ICON-D2 previous_day1 2026-10-14 .. 2026-10-27
+  ICON-D2 previous_day1 2026-10-28 .. 2026-11-10
+  ICON-D2 previous_day1 2026-11-11 .. 2026-11-24
+  ICON-D2 previous_day1 2026-11-25 .. 2026-12-02
+
+=== Open-Meteo history backlog (newest first) ===
+icon_d2+ecmwf_ifs: 916 run(s) to fetch
+  20 runs stored (last icon_om_hub 2026-11-26 03Z)
+  40 runs stored (last icon_om_hub 2026-11-19 06Z)
+  60 runs stored (last ecmwf_hub 2026-11-13 00Z)
+  80 runs stored (last icon_om_hub 2026-11-06 03Z)
+  100 runs stored (last icon_om_hub 2026-10-30 06Z)
+  120 runs stored (last ecmwf_hub 2026-10-24 00Z)
+  140 runs stored (last icon_om_hub 2026-10-17 03Z)
+  160 runs stored (last icon_om_hub 2026-10-10 06Z)
+  180 runs stored (last ecmwf_hub 2026-10-04 00Z)
+  200 runs stored (last icon_om_hub 2026-09-27 03Z)
+Traceback (most recent call last):
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/http/client.py", line 1374, in getresponse
+    response.begin()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/http/client.py", line 318, in begin
+    version, status, reason = self._read_status()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/http/client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/util/util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/http/client.py", line 1374, in getresponse
+    response.begin()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/http/client.py", line 318, in begin
+    version, status, reason = self._read_status()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/http/client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/update_data.py", line 59, in _run
+    result = func(*args, **kwargs)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/data_pipeline/openmeteo_runs.py", line 231, in update_many
+    result = fetch_run(spec, run, session)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/data_pipeline/openmeteo_runs.py", line 114, in fetch_run
+    response = (session or requests).get(URL, params=params, timeout=120)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/.venv/lib/python3.10/site-packages/requests/adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+Data store coverage
+  ICON-D2 DWD 00Z (delivery)         2026-11-29 .. 2026-12-03  (5 unique)
+  ICON-D2 DWD 03Z (delivery)         2026-11-29 .. 2026-12-03  (5 unique)
+  ICON-D2 DWD 06Z (delivery)         2026-05-23 .. 2026-12-03  (183 unique)
+  ICON-D2 DWD 09Z (delivery)         2026-11-29 .. 2026-12-03  (4 unique)
+  ICON-D2 Open-Meteo 00Z (issue)     2026-04-02 00:00 .. 2026-12-02 00:00  (244 unique)
+  ICON-D2 Open-Meteo 03Z (issue)     2026-04-02 03:00 .. 2026-12-02 03:00  (244 unique)
+  ICON-D2 Open-Meteo 06Z (issue)     2026-04-02 06:00 .. 2026-12-02 06:00  (245 unique)
+  ICON-D2 Open-Meteo 09Z (issue)     2026-04-02 09:00 .. 2026-12-02 09:00  (244 unique)
+    backlog: 0 runs missing since 2026-04-01
+  ICON-D2 Open-Meteo hub 120 m       2026-09-24 06:00 .. 2026-12-02 06:00  (139 unique)   (backlog 350 runs, 03/06Z)
+  ECMWF IFS Open-Meteo 00Z (issue)   2025-10-01 00:00 .. 2026-12-02 00:00  (427 unique)
+    backlog: 0 runs missing since 2025-10-01
+  ECMWF IFS Open-Meteo hub 100 m     2026-09-25 00:00 .. 2026-12-02 00:00  (69 unique)   (backlog 358 runs, 00Z)
+  ICON-D2 previous_day1 (valid time) 2025-10-01 00:00 .. 2026-12-02 23:00  (10272 unique)
+  MOSMIX_S (issue)                   2026-11-26 18:00 .. 2026-12-02 19:00  (146 unique)
+  ENTSO-E load forecast DA           2022-12-31 23:00 .. 2026-12-03 22:45  (137560 unique)
+  ENTSO-E load actual                2022-12-31 23:00 .. 2026-12-02 15:15  (137442 unique)
+  ENTSO-E prices DA                  2022-12-31 23:00 .. 2026-12-03 22:45  (65187 unique)
+  ENTSO-E wind/solar forecast DA     2022-12-31 23:00 .. 2026-12-02 22:45  (137472 unique)
+  ENTSO-E generation actual          2022-12-31 23:00 .. 2026-12-02 16:15  (137446 unique)
+  Energy-Charts prices DA            2022-12-31 23:00 .. 2026-12-03 22:45  (65283 unique)
+  SMARD forecasts/actuals            2022-12-31 23:00 .. 2026-12-03 22:45  (137568 unique)
+  Regelleistung capacity (day)       2025-10-01 00:00 .. 2026-12-03 00:00  (429 unique)
+  Regelleistung energy (day)         2025-10-01 00:00 .. 2026-12-01 00:00  (427 unique)
+  TTF / EUA (date)                   2017-10-23 .. 2026-12-02  (2323 unique)
+  EXAA 10:15 DE (delivery day)       2026-12-01 00:00 .. 2026-12-03 00:00  (3 unique)
+exit code 1

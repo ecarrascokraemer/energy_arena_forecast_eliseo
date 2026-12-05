@@ -22,8 +22,9 @@ hard to install on Windows, not used by the live models) and `torch`.
 
 ## 2. Data store
 
-`data/` is not in git.  Either copy the whole `data\` folder from the Mac
-(fast, recommended - ~ the last 14 months of weather runs are needed for the
+`data/` is in the repo (snapshot of the last commit), so cloning is enough.
+If it is missing or old, either copy the whole `data\` folder from the Mac
+(fast - ~ the last 14 months of weather runs are needed for the
 LightGBM training window and cannot all be re-downloaded in one day because of
 the Open-Meteo limit), or rebuild:
 

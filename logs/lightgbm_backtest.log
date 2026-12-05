@@ -1,0 +1,74 @@
+D-3_1200  naive_last 141.6  lgb_direct 102.4  lgb_two_stage 114.0  lgb_two_stage_fe 105.7  lgb_two_stage_fe_winter  93.8   ( 412 s)
+D-2_1200  naive_last 150.3  lgb_direct  89.6  lgb_two_stage  88.5  lgb_two_stage_fe  91.3  lgb_two_stage_fe_winter  92.0   ( 399 s)
+D-1_0700  naive_last 121.6  lgb_direct  80.9  lgb_two_stage  88.0  lgb_two_stage_fe  79.3  lgb_two_stage_fe_winter  82.1   ( 389 s)
+D-1_0800  naive_last 121.6  lgb_direct  83.7  lgb_two_stage  87.0  lgb_two_stage_fe  84.7  lgb_two_stage_fe_winter  79.8   ( 385 s)
+D-1_0900  naive_last 121.6  lgb_direct  81.9  lgb_two_stage  87.2  lgb_two_stage_fe  83.9  lgb_two_stage_fe_winter  81.0   ( 389 s)
+D-1_1000  naive_last 121.6  lgb_direct  79.2  lgb_two_stage  81.7  lgb_two_stage_fe  79.0  lgb_two_stage_fe_winter  84.6   ( 412 s)
+D-1_1100  naive_last 121.6  lgb_direct  76.0  lgb_two_stage  79.9  lgb_two_stage_fe  75.1  lgb_two_stage_fe_winter  75.2   ( 396 s)
+D-1_1200  naive_last 121.6  lgb_direct  76.0  lgb_two_stage  79.9  lgb_two_stage_fe  75.1  lgb_two_stage_fe_winter  75.2   ( 415 s)
+
+Test RMSE [EUR/MWh], 2026-11-21 .. 2026-12-04, window 60 days
+          naive_last  lgb_direct  lgb_two_stage  lgb_two_stage_fe  lgb_two_stage_fe_winter
+cutoff                                                                                    
+D-3_1200       141.6       102.4          114.0             105.7                     93.8
+D-2_1200       150.3        89.6           88.5              91.3                     92.0
+D-1_0700       121.6        80.9           88.0              79.3                     82.1
+D-1_0800       121.6        83.7           87.0              84.7                     79.8
+D-1_0900       121.6        81.9           87.2              83.9                     81.0
+D-1_1000       121.6        79.2           81.7              79.0                     84.6
+D-1_1100       121.6        76.0           79.9              75.1                     75.2
+D-1_1200       121.6        76.0           79.9              75.1                     75.2
+mean           127.7        83.7           88.3              84.3                     83.0
+
+without the most extreme day (2026-12-03):
+          naive_last  lgb_direct  lgb_two_stage  lgb_two_stage_fe  lgb_two_stage_fe_winter
+cutoff                                                                                    
+D-3_1200       103.9        63.0           72.7              73.7                     59.3
+D-2_1200       105.8        56.7           55.5              54.2                     53.6
+D-1_0700        63.4        38.3           39.4              37.6                     36.8
+D-1_0800        63.4        38.3           35.1              38.7                     35.4
+D-1_0900        63.4        36.7           38.0              37.2                     35.3
+D-1_1000        63.4        35.3           33.5              33.4                     31.7
+D-1_1100        63.4        31.1           28.3              29.7                     29.2
+D-1_1200        63.4        31.1           28.3              29.7                     29.2
+mean            73.8        41.3           41.4              41.8                     38.8
+
+share of (cut-off, day) cases better than lgb_direct
+lgb_direct                 0.00
+lgb_two_stage              0.69
+lgb_two_stage_fe           0.67
+lgb_two_stage_fe_winter    0.62
+
+feature importance (gain share, last test day):
+  D-3_1200 lgb_direct: day_ws_mean 24%, p_week 11%, load 9%, ws_mean 7%, ws_cluster_0 6%, ws_cluster_2 6%, ttf 4%, p_last 3%
+  D-3_1200 lgb_two_stage: residual_load 58%, day_ws_mean 7%, gas_cost 3%, load_daily_mean 3%, load 3%, eua 3%, ttf 2%, p_week 2%
+  D-3_1200 lgb_two_stage_fe: thermal_cost 60%, residual_load 4%, res_share 4%, load_daily_mean 3%, res_day_min 3%, eua 3%, day_ws_mean 3%, day_rad_mean 2%
+  D-3_1200 lgb_two_stage_fe_winter: thermal_cost 70%, ttf 5%, gas_cost 2%, p_roll7_mean 2%, day_ws_mean 1%, res_share 1%, res_day_max 1%, residual_load 1%
+  D-2_1200 lgb_direct: day_ws_mean 19%, ws_cluster_0 12%, ws_mean 9%, load 9%, p_last 8%, ws_cluster_2 8%, p_week 6%, load_daily_mean 4%
+  D-2_1200 lgb_two_stage: residual_load 56%, fc_res 8%, ttf 4%, load 3%, gas_cost 3%, p_last 3%, p_last_max 2%, p_last_mean 2%
+  D-2_1200 lgb_two_stage_fe: thermal_cost 60%, residual_load 13%, ttf 2%, day_ws_mean 2%, gas_cost 2%, p_last_mean 2%, res_share 2%, p_last 2%
+  D-2_1200 lgb_two_stage_fe_winter: thermal_cost 74%, ttf 4%, p_last 2%, residual_load 2%, gas_cost 2%, res_share 2%, p_roll7_mean 1%, p_roll7_std 1%
+  D-1_0700 lgb_direct: p_last_min 17%, p_last 16%, day_ws_mean 12%, load 12%, ws_cluster_0 11%, ec_ws_mean 6%, p_week 5%, ws_mean 3%
+  D-1_0700 lgb_two_stage: residual_load 67%, p_last 6%, p_last_min 4%, day_ws_mean 3%, load 3%, ttf 2%, p_last_mean 2%, p_week 2%
+  D-1_0700 lgb_two_stage_fe: thermal_cost 52%, residual_load 24%, p_last 3%, load 2%, day_ws_mean 2%, p_week 2%, p_last_min 2%, ttf 2%
+  D-1_0700 lgb_two_stage_fe_winter: thermal_cost 62%, p_last 12%, residual_load 4%, p_last_mean 2%, day_ws_mean 2%, p_last_min 2%, res_share 2%, load 1%
+  D-1_0800 lgb_direct: p_last_min 17%, p_last 14%, ws_cluster_0 13%, load 12%, day_ws_mean 10%, ec_ws_mean 8%, p_week 4%, p_last_mean 3%
+  D-1_0800 lgb_two_stage: residual_load 64%, p_last 5%, load 5%, ttf 3%, day_ws_mean 3%, p_last_mean 3%, p_last_min 2%, p_week 2%
+  D-1_0800 lgb_two_stage_fe: thermal_cost 49%, residual_load 21%, res_share 4%, day_ws_mean 4%, p_last 3%, load 2%, p_week 2%, p_last_mean 2%
+  D-1_0800 lgb_two_stage_fe_winter: thermal_cost 62%, p_last 12%, residual_load 4%, p_last_mean 3%, res_share 2%, day_ws_mean 2%, p_week 1%, ttf 1%
+  D-1_0900 lgb_direct: p_last_min 16%, p_last 15%, ws_cluster_0 13%, load 12%, day_ws_mean 11%, ec_ws_mean 8%, p_week 4%, p_last_mean 3%
+  D-1_0900 lgb_two_stage: residual_load 66%, p_last 5%, load 5%, p_last_mean 3%, ttf 3%, day_ws_mean 3%, p_week 2%, fc_res 2%
+  D-1_0900 lgb_two_stage_fe: thermal_cost 49%, residual_load 23%, res_share 4%, p_last 3%, load 2%, day_ws_mean 2%, p_last_mean 2%, ttf 2%
+  D-1_0900 lgb_two_stage_fe_winter: thermal_cost 62%, p_last 12%, residual_load 5%, p_last_mean 3%, res_share 2%, day_ws_mean 2%, ttf 1%, load 1%
+  D-1_1000 lgb_direct: p_last_min 17%, p_last 14%, load 12%, day_ws_mean 11%, ws_cluster_0 11%, ec_ws_mean 8%, p_week 4%, ws_mean 3%
+  D-1_1000 lgb_two_stage: residual_load 66%, p_last 5%, p_last_mean 4%, p_last_min 3%, load 3%, day_ws_mean 3%, ttf 3%, p_week 2%
+  D-1_1000 lgb_two_stage_fe: thermal_cost 51%, residual_load 23%, res_share 3%, p_last 3%, p_last_mean 2%, load 2%, day_ws_mean 2%, ttf 2%
+  D-1_1000 lgb_two_stage_fe_winter: thermal_cost 62%, p_last 11%, residual_load 5%, p_last_mean 3%, res_share 2%, day_ws_mean 1%, ttf 1%, res_day_max 1%
+  D-1_1100 lgb_direct: ws_cluster_0 12%, p_last_min 12%, p_last 12%, load_daily_mean 11%, ec_ws_mean 10%, load 9%, day_ws_mean 7%, p_week 4%
+  D-1_1100 lgb_two_stage: residual_load 66%, p_last 4%, load_daily_mean 4%, p_last_min 4%, p_last_mean 3%, load 3%, ttf 2%, p_week 2%
+  D-1_1100 lgb_two_stage_fe: thermal_cost 53%, residual_load 23%, load_daily_mean 3%, p_last 2%, p_last_mean 2%, load 2%, p_week 2%, day_ws_mean 1%
+  D-1_1100 lgb_two_stage_fe_winter: thermal_cost 62%, p_last 11%, residual_load 6%, p_last_mean 3%, day_ws_mean 2%, load_daily_mean 2%, res_day_max 2%, p_week 1%
+  D-1_1200 lgb_direct: ws_cluster_0 12%, p_last_min 12%, p_last 12%, load_daily_mean 11%, ec_ws_mean 10%, load 9%, day_ws_mean 7%, p_week 4%
+  D-1_1200 lgb_two_stage: residual_load 66%, p_last 4%, load_daily_mean 4%, p_last_min 4%, p_last_mean 3%, load 3%, ttf 2%, p_week 2%
+  D-1_1200 lgb_two_stage_fe: thermal_cost 53%, residual_load 23%, load_daily_mean 3%, p_last 2%, p_last_mean 2%, load 2%, p_week 2%, day_ws_mean 1%
+  D-1_1200 lgb_two_stage_fe_winter: thermal_cost 62%, p_last 11%, residual_load 6%, p_last_mean 3%, day_ws_mean 2%, load_daily_mean 2%, res_day_max 2%, p_week 1%

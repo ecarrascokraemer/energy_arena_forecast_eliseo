@@ -1,0 +1,37 @@
+D-3_1200  naive_last  68.2  lgb_long  46.2  lgb_90d  52.6   ( 155 s)
+D-2_1200  naive_last  79.9  lgb_long  43.9  lgb_90d  46.8   ( 152 s)
+D-1_0700  naive_last  59.8  lgb_long  44.6  lgb_90d  47.0   ( 149 s)
+D-1_0800  naive_last  59.8  lgb_long  40.6  lgb_90d  44.5   ( 147 s)
+D-1_0900  naive_last  59.8  lgb_long  41.0  lgb_90d  43.8   ( 146 s)
+D-1_1000  naive_last  59.8  lgb_long  39.1  lgb_90d  41.9   ( 153 s)
+D-1_1100  naive_last  59.8  lgb_long  34.8  lgb_90d  36.6   ( 153 s)
+D-1_1200  naive_last  59.8  lgb_long  18.7  lgb_90d  18.1   ( 153 s)
+
+Test RMSE [EUR/MWh], 2026-11-23 .. 2026-11-29
+          naive_last  lgb_long  lgb_90d
+cutoff                                 
+D-3_1200        68.2      46.2     52.6
+D-2_1200        79.9      43.9     46.8
+D-1_0700        59.8      44.6     47.0
+D-1_0800        59.8      40.6     44.5
+D-1_0900        59.8      41.0     43.8
+D-1_1000        59.8      39.1     41.9
+D-1_1100        59.8      34.8     36.6
+D-1_1200        59.8      18.7     18.1
+mean            63.4      38.6     41.4
+
+training days lgb_long: 416 .. 424
+
+Training + prediction time per fit (one cut-off, one test day) [s]:
+  lgb_long  mean   11.4   max   13.2   total  10.6 min
+  lgb_90d   mean    9.3   max   10.1   total   8.6 min
+
+feature importance lgb_long (gain share, last test day):
+  D-3_1200: thermal_cost 64%, p_roll7_mean 7%, res_share 2%, residual_load 2%, eua 2%, load_daily_mean 2%, day_rad_mean 2%, ttf 1%
+  D-2_1200: thermal_cost 63%, p_roll7_mean 6%, res_share 6%, residual_load 2%, gas_cost 2%, load_daily_mean 2%, eua 2%, day_rad_mean 1%
+  D-1_0700: thermal_cost 53%, p_last 13%, res_share 7%, p_roll7_mean 5%, residual_load 3%, eua 2%, fc_res 1%, load_daily_mean 1%
+  D-1_0800: thermal_cost 54%, p_last 12%, res_share 7%, p_roll7_mean 5%, residual_load 3%, eua 2%, load_daily_mean 1%, fc_res 1%
+  D-1_0900: thermal_cost 54%, p_last 13%, res_share 7%, p_roll7_mean 5%, residual_load 3%, eua 2%, load_daily_mean 1%, fc_res 1%
+  D-1_1000: thermal_cost 54%, p_last 12%, res_share 7%, p_roll7_mean 5%, residual_load 2%, eua 2%, load_daily_mean 1%, fc_res 1%
+  D-1_1100: thermal_cost 59%, p_last 12%, residual_load 6%, p_roll7_mean 4%, res_share 3%, eua 2%, res_day_max 1%, day_rad_mean 1%
+  D-1_1200: p_exaa 74%, thermal_cost 16%, p_last 2%, p_exaa_shape 1%, p_roll7_mean 1%, residual_load 1%, ttf_chg7 1%, p_exaa_vs_last 1%

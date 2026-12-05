@@ -1,0 +1,25 @@
+D-3_1200  naive_last 141.6  eiser_ext 117.8  eiser_plus 114.0  (190 s)
+D-2_1200  naive_last 150.3  eiser_ext 107.6  eiser_plus 105.6  (164 s)
+D-1_0700  naive_last 121.6  eiser_ext  90.3  eiser_plus  87.7  (143 s)
+D-1_0800  naive_last 121.6  eiser_ext  91.6  eiser_plus  88.6  (144 s)
+D-1_0900  naive_last 121.6  eiser_ext  91.6  eiser_plus  88.5  (146 s)
+D-1_1000  naive_last 121.6  eiser_ext  89.5  eiser_plus  85.8  (151 s)
+D-1_1100  naive_last 121.6  eiser_ext  90.8  eiser_plus  84.9  (152 s)
+D-1_1200  naive_last 121.6  eiser_ext  75.3  eiser_plus  75.2  (110 s)
+          naive_last  eiser_ext  eiser_plus
+cutoff                                     
+D-3_1200       141.6      117.8       114.0
+D-2_1200       150.3      107.6       105.6
+D-1_0700       121.6       90.3        87.7
+D-1_0800       121.6       91.6        88.6
+D-1_0900       121.6       91.6        88.5
+D-1_1000       121.6       89.5        85.8
+D-1_1100       121.6       90.8        84.9
+D-1_1200       121.6       75.3        75.2
+mean           127.7       94.3        91.3
+
+mean without 03.12.: {'naive_last': 73.8, 'eiser_ext': 52.7, 'eiser_plus': 47.6}
+D-1 12:00 all: exaa 45.4  eiser_ext 75.3  eiser_plus 75.2  eiser_plus_blend 58.2
+D-1 12:00 w/o 03.12.: exaa 27.4  eiser_ext 29.5  eiser_plus 27.0  eiser_plus_blend 25.6
+
+EiserPlus fit+predict: mean 5.3 s, max 7.3 s

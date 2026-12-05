@@ -1,0 +1,46 @@
+2026-12-05 11:54:46 === slot 2026-12-04_1200 (DRY RUN), targets 2026-12-05_D-1_1200, 2026-12-06_D-2_1200, 2026-12-07_D-3_1200, 2026-12-11_D-7_1200
+2026-12-05 11:55:17   [A] 2026-12-05 D-1_1200: dry_run (model+exaa, 96 values, mean 275.4) -> D-1_1200_20261205T115517.json
+2026-12-05 11:55:40   [B] 2026-12-05 D-1_1200: dry_run (model+exaa, 96 values, mean 278.4) -> D-1_1200_20261205T115540.json
+2026-12-05 11:56:25   [A] 2026-12-06 D-2_1200: dry_run (model, 96 values, mean 263.5) -> D-2_1200_20261205T115625.json
+2026-12-05 11:56:49   [B] 2026-12-06 D-2_1200: dry_run (model, 96 values, mean 282.5) -> D-2_1200_20261205T115649.json
+2026-12-05 11:57:15   [A] 2026-12-07 D-3_1200: dry_run (model, 96 values, mean 397.9) -> D-3_1200_20261205T115715.json
+2026-12-05 11:57:36   [B] 2026-12-07 D-3_1200: dry_run (model, 96 values, mean 302.6) -> D-3_1200_20261205T115736.json
+2026-12-05 11:57:36   [A] 2026-12-11 D-7_1200: dry_run (naive_weekly, 96 values, mean 491.0) -> D-7_1200_20261205T115736.json
+2026-12-05 11:57:36   [B] 2026-12-11 D-7_1200: dry_run (naive_weekly, 96 values, mean 491.0) -> D-7_1200_20261205T115736.json
+2026-12-05 11:57:36 === slot 2026-12-04_1200 done in 170 s (submit deadline 11:57, now 11:57:36)
+2026-12-05 12:02:51 === slot 2026-12-01_1100 (DRY RUN), targets 2026-12-02_D-1_1100
+2026-12-05 12:02:52 RuntimeError: simulated model failure (--fail)
+2026-12-05 12:02:52   [A] 2026-12-02 D-1_1100: forecast failed - RuntimeError: RuntimeError: simulated model failure (--fail)
+2026-12-05 12:02:52   [A] 2026-12-02 D-1_1100: dry_run (naive_fallback, 96 values, mean 217.6) -> D-1_1100_20261205T120252.json
+2026-12-05 12:03:12   [B] 2026-12-02 D-1_1100: dry_run (model, 96 values, mean 218.2) -> D-1_1100_20261205T120312.json
+2026-12-05 12:03:12 === slot 2026-12-01_1100 done in 21 s (submit deadline 10:57, now 12:03:12)
+2026-12-05 12:08:33 === slot 2026-12-01_1200 (DRY RUN), targets 2026-12-02_D-1_1200, 2026-12-03_D-2_1200, 2026-12-04_D-3_1200, 2026-12-08_D-7_1200
+2026-12-05 12:08:34 RuntimeError: simulated model failure (--fail)
+2026-12-05 12:08:34   [A] 2026-12-02 D-1_1200: forecast failed - RuntimeError: RuntimeError: simulated model failure (--fail)
+2026-12-05 12:08:34   [A] keeping the earlier submission for 2026-12-02 (payloads/A/2026-12-02/D-1_1100_20261205T120252.json)
+2026-12-05 12:08:47   [B] 2026-12-02 D-1_1200: dry_run (model+exaa, 96 values, mean 227.4) -> D-1_1200_20261205T120847.json
+2026-12-05 12:08:47 RuntimeError: simulated model failure (--fail)
+2026-12-05 12:08:47   [A] 2026-12-03 D-2_1200: forecast failed - RuntimeError: RuntimeError: simulated model failure (--fail)
+2026-12-05 12:08:47   [A] 2026-12-03 D-2_1200: dry_run (naive_fallback, 96 values, mean 217.6) -> D-2_1200_20261205T120847.json
+2026-12-05 12:09:00   [B] 2026-12-03 D-2_1200: dry_run (model, 96 values, mean 294.3) -> D-2_1200_20261205T120900.json
+2026-12-05 12:09:00 RuntimeError: simulated model failure (--fail)
+2026-12-05 12:09:00   [A] 2026-12-04 D-3_1200: forecast failed - RuntimeError: RuntimeError: simulated model failure (--fail)
+2026-12-05 12:09:00   [A] 2026-12-04 D-3_1200: dry_run (naive_fallback, 96 values, mean 217.6) -> D-3_1200_20261205T120900.json
+2026-12-05 12:09:13   [B] 2026-12-04 D-3_1200: dry_run (model, 96 values, mean 276.7) -> D-3_1200_20261205T120913.json
+2026-12-05 12:09:13   [A] 2026-12-08 D-7_1200: dry_run (naive_weekly, 96 values, mean 217.6) -> D-7_1200_20261205T120913.json
+2026-12-05 12:09:13   [B] 2026-12-08 D-7_1200: dry_run (naive_weekly, 96 values, mean 217.6) -> D-7_1200_20261205T120913.json
+2026-12-05 12:09:13 === slot 2026-12-01_1200 done in 40 s (submit deadline 11:57, now 12:09:13)
+2026-12-05 12:13:08 === slot 2026-11-30_1200 (DRY RUN), targets 2026-12-01_D-1_1200, 2026-12-02_D-2_1200, 2026-12-03_D-3_1200, 2026-12-07_D-7_1200
+2026-12-05 12:13:08   [A] EXAA for 2026-12-01 missing -> model alone (11:00 information set)
+2026-12-05 12:13:29   [A] 2026-12-01 D-1_1200: dry_run (model, 96 values, mean 213.3) -> D-1_1200_20261205T121329.json
+2026-12-05 12:13:29   [B] EXAA for 2026-12-01 missing -> model alone (11:00 information set)
+2026-12-05 12:13:38   [B] 2026-12-01 D-1_1200: dry_run (model, 96 values, mean 212.9) -> D-1_1200_20261205T121338.json
+2026-12-05 12:13:55   [A] 2026-12-02 D-2_1200: dry_run (model, 96 values, mean 210.5) -> D-2_1200_20261205T121355.json
+2026-12-05 12:14:02   [B] 2026-12-02 D-2_1200: dry_run (model, 96 values, mean 216.6) -> D-2_1200_20261205T121402.json
+2026-12-05 12:14:20   [A] 2026-12-03 D-3_1200: dry_run (model, 96 values, mean 364.8) -> D-3_1200_20261205T121420.json
+2026-12-05 12:14:28   [B] 2026-12-03 D-3_1200: dry_run (model, 96 values, mean 283.9) -> D-3_1200_20261205T121428.json
+2026-12-05 12:14:28   [A] 2026-12-07 D-7_1200: dry_run (naive_weekly, 96 values, mean 252.3) -> D-7_1200_20261205T121428.json
+2026-12-05 12:14:28   [B] 2026-12-07 D-7_1200: dry_run (naive_weekly, 96 values, mean 252.3) -> D-7_1200_20261205T121428.json
+2026-12-05 12:14:28 === slot 2026-11-30_1200 done in 80 s (submit deadline 11:57, now 12:14:28)
+2026-12-05 12:16:16 data update finished (exit 0)
+2026-12-05 12:16:22 daemon started (DRY RUN)

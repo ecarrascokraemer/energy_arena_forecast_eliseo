@@ -1,0 +1,20 @@
+
+=== ECMWF IFS ===
+ECMWF IFS: 1001 run(s) to fetch
+  20 runs stored (last 2026-11-07 00Z)
+  40 runs stored (last 2026-10-18 00Z)
+  60 runs stored (last 2026-09-28 00Z)
+  80 runs stored (last 2026-09-08 00Z)
+  100 runs stored (last 2026-08-19 00Z)
+  120 runs stored (last 2026-07-30 00Z)
+  140 runs stored (last 2026-07-10 00Z)
+Traceback (most recent call last):
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/update_data.py", line 124, in <module>
+    sys.exit(main())
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/update_data.py", line 108, in main
+    ok &= _run("ECMWF IFS", ecmwf.update, start=start,
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/update_data.py", line 38, in _run
+    result = func(*args, **kwargs)
+  File "/Users/eliseocarrascokramer/Documents/Documents/CodeProjecte/Seminar_IIP_Code/energy-arena-participate/data_pipeline/ecmwf.py", line 160, in update
+    time.sleep(max(0.0, SECONDS_BETWEEN_REQUESTS - (time.monotonic() - started)))
+KeyboardInterrupt

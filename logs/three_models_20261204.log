@@ -1,0 +1,57 @@
+D-3_1200  naive_last 164.4  eiser_rev 143.4  sarimax_en 144.4  sarimax_en_noarma 144.4  lgb_2s_fe 121.9   ( 231 s)
+D-2_1200  naive_last 174.7  eiser_rev 134.3  sarimax_en 135.6  sarimax_en_noarma 135.5  lgb_2s_fe 114.5   ( 217 s)
+D-1_0700  naive_last 142.1  eiser_rev 114.5  sarimax_en 110.6  sarimax_en_noarma 113.4  lgb_2s_fe 101.3   ( 213 s)
+D-1_0800  naive_last 142.1  eiser_rev 115.9  sarimax_en 111.7  sarimax_en_noarma 114.8  lgb_2s_fe 102.3   ( 215 s)
+D-1_0900  naive_last 142.1  eiser_rev 115.9  sarimax_en 111.7  sarimax_en_noarma 114.8  lgb_2s_fe  98.0   ( 216 s)
+D-1_1000  naive_last 142.1  eiser_rev 114.3  sarimax_en 111.5  sarimax_en_noarma 113.6  lgb_2s_fe  97.5   ( 230 s)
+D-1_1100  naive_last 142.1  eiser_rev 115.6  sarimax_en 111.7  sarimax_en_noarma 114.3  lgb_2s_fe  89.3   ( 273 s)
+D-1_1200  naive_last 142.1  eiser_rev  94.0  sarimax_en  93.6  sarimax_en_noarma  93.2  lgb_2s_fe  76.7   ( 216 s)
+
+Test RMSE [EUR/MWh], 2026-11-25 .. 2026-12-04
+          naive_last  eiser_rev  sarimax_en  sarimax_en_noarma  lgb_2s_fe
+cutoff                                                                   
+D-3_1200       164.4      143.4       144.4              144.4      121.9
+D-2_1200       174.7      134.3       135.6              135.5      114.5
+D-1_0700       142.1      114.5       110.6              113.4      101.3
+D-1_0800       142.1      115.9       111.7              114.8      102.3
+D-1_0900       142.1      115.9       111.7              114.8       98.0
+D-1_1000       142.1      114.3       111.5              113.6       97.5
+D-1_1100       142.1      115.6       111.7              114.3       89.3
+D-1_1200       142.1       94.0        93.6               93.2       76.7
+mean           149.0      118.5       116.4              118.0      100.2
+
+without the most extreme day (2026-12-03):
+          naive_last  eiser_rev  sarimax_en  sarimax_en_noarma  lgb_2s_fe
+cutoff                                                                   
+D-3_1200       120.1       96.1        99.0               99.0       82.1
+D-2_1200       122.4       86.7        88.1               87.8       67.4
+D-1_0700        72.5       57.4        51.6               56.5       38.6
+D-1_0800        72.5       59.0        52.1               57.2       36.3
+D-1_0900        72.5       59.0        52.1               57.2       37.6
+D-1_1000        72.5       58.2        52.4               56.0       35.4
+D-1_1100        72.5       57.5        51.1               55.0       33.4
+D-1_1200        72.5       37.7        36.6               36.0       23.4
+mean            84.7       63.9        60.4               63.1       44.3
+
+RMSE per test day (mean over cut-offs):
+            naive_last  eiser_rev  sarimax_en  sarimax_en_noarma  lgb_2s_fe
+day                                                                        
+2026-11-25        24.3       21.9        23.0               22.4       13.4
+2026-11-26        58.6       59.0        62.6               63.4       58.8
+2026-11-27        43.8       51.6        50.3               53.0       39.6
+2026-11-28       115.5       23.7        28.1               27.3       22.8
+2026-11-29        57.9       17.9        21.6               19.5       18.6
+2026-11-30        74.8       27.8        25.4               26.1       27.9
+2026-12-01        42.9       14.2        15.7               15.9       17.7
+2026-12-02        43.0       24.5        22.9               23.0       20.8
+2026-12-03       393.5      320.0       317.6              319.2      284.3
+2026-12-04       169.7      165.9       151.0              160.2       95.8
+
+EXAA 10:15 alone as forecast at D-1 12:00: RMSE 52.9
+
+ARMA(1,1): phi median -0.40 [-0.50, 0.85], theta median 0.55 [-0.90, 0.65]
+
+Training + prediction time per fit (one cut-off, one test day) [s]:
+  eiser_rev  mean    4.0   max    6.7   total   5.4 min
+  sarimax_en mean    7.0   max   12.8   total   9.3 min
+  lgb_2s_fe  mean    9.6   max   12.7   total  12.8 min
