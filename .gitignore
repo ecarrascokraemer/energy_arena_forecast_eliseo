@@ -11,3 +11,4 @@ submitted_payloads/
 # local data store (Yahoo data must not be redistributed)
 data/
 .DS_Store
+.venv-tsfm/
