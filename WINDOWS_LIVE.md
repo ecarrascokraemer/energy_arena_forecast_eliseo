@@ -11,13 +11,20 @@ is missing - the live models use the Open-Meteo ICON runs.
 would otherwise both submit to the same accounts and share the Open-Meteo /
 ENTSO-E quotas.
 
-## 1. Tools (once)
+## 1. Tools (once, needs admin rights)
+
+On the KIT IIP VMs installing is blocked for the normal user (winget exit
+code 1625). Get a temporary admin login at https://commander.wiwi.kit.edu ->
+"Adminzugang freischalten" -> your VM -> "Freischalten" (user `IIP-ctl-...`
+plus password). Then: Start menu -> right-click "Windows PowerShell" -> "Run as
+administrator" -> enter that admin login, and in this admin window:
 
 ```powershell
-winget install -e --id Git.Git
-winget install -e --id Python.Python.3.12
+winget install -e --id Git.Git --scope machine
+winget install -e --id Python.Python.3.12 --scope machine
 ```
-Close and reopen VS Code afterwards (PATH).
+Close VS Code completely and reopen it (PATH), check with `git --version` and
+`py -3.12 --version` in a normal terminal.
 
 ## 2. Clone and install
 
@@ -53,8 +60,9 @@ The replay must end with payloads for accounts A and B (files under
 
 ## 5. Scheduled tasks
 
-Open an **administrator** PowerShell (Start menu -> right-click PowerShell ->
-"Run as administrator"), then:
+Open an **administrator** PowerShell as in step 1 (stay logged on at the
+desktop with your own KIT account - the tasks run as that account, not as the
+admin account), then:
 
 ```powershell
 cd $HOME\energy_arena_forecast_eliseo

@@ -3,11 +3,16 @@
 #   powershell -ExecutionPolicy Bypass -File install_windows_tasks.ps1 -Live    # daemon submits
 # Both tasks run without an open login session (S4U) and restart on failure.
 # Re-running the script replaces the tasks (e.g. to switch from dry run to -Live).
-param([switch]$Live)
+# The tasks run as the user who is logged on at the desktop (e.g. KIT\abcde),
+# also when this script is elevated with a separate admin account.
+param([switch]$Live, [string]$User = "")
 
 $root = $PSScriptRoot
-$user = "$env:USERDOMAIN\$env:USERNAME"
-$principal = New-ScheduledTaskPrincipal -UserId $user -LogonType S4U -RunLevel Highest
+if (-not $User) { $User = (Get-CimInstance Win32_ComputerSystem).UserName }
+if (-not $User) { $User = "$env:USERDOMAIN\$env:USERNAME" }
+$user = $User
+Write-Host "Tasks will run as $user"
+$principal = New-ScheduledTaskPrincipal -UserId $user -LogonType S4U -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) `
     -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 5) -StartWhenAvailable `
     -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
